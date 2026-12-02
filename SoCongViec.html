@@ -1701,6 +1701,40 @@
     .is-expanded .tl-ops { order: 0; margin-left: 0; }
     @media print { .blk-expand, .sheet-backdrop { display: none !important; } .paper-sheet { min-height: 0 !important; } .sheet-grid { display: block !important; } .sheet-side, .sheet-main, .sheet-side > .tl-card { overflow: visible !important; min-height: 0 !important; } }
 
+    /* ===== Mốc 120: Bản Theo dõi trên điện thoại: Master-Detail, header gọn, văn bản thu gọn ===== */
+    .m-back { display: none; }
+    .m-text { line-height: 1.55; }
+    .m-more { border: none; background: none; color: #1E40AF; font-weight: 700; font-size: 12.5px; padding: 2px 0; cursor: pointer; font-family: inherit; }
+    @media (max-width: 767px) {
+      html body.viewer .viewer-print[data-act="print-list"], html body.viewer [data-act="print"] { display: none !important; }
+      html body.viewer.staff-in #viewer-exit { display: none !important; }
+      html body.viewer.staff-in #staff-badge, html body.viewer.staff-in #staff-out { order: -1; font-size: 11px; padding: 3px 8px; }
+      html body.viewer header { padding: 4px 8px; row-gap: 4px; }
+      html body.viewer .top-controls { gap: 4px; }
+      html body.viewer:not(.m-detail) .col-workstation { display: none; }
+      html body.viewer.m-detail .col-list { display: none; }
+      html body.viewer.m-detail .m-back { display: block; position: sticky; top: 0; z-index: 40; background: #F8FAFC; padding: 6px 8px; border-bottom: 1px solid #E2E8F0; margin: -8px -8px 6px; }
+      html body.viewer .col-list { height: auto; display: block; }
+      html body.viewer .items-container { overflow: visible; flex: none; padding: 6px; }
+      html body.viewer .list-header { padding: 6px; }
+      html body.viewer .col-workstation { padding: 8px; }
+      html body.viewer .paper-sheet { padding: 8px; }
+      html body.viewer .sheet-grid, html body.viewer .sheet-main .sm-fill, html body.viewer .sheet-side { gap: 6px; }
+      html body.viewer .takeaway-block { padding: 8px 10px; margin: 0; }
+      html body.viewer .sheet-side .track-block { padding: 6px 8px; }
+      html body.viewer .m-text.m-clamped { max-height: calc(1.55em * 4); overflow: hidden; }
+      html body.viewer #guest-badge { display: none; }
+      html body.viewer.m-detail .filter-tabs, html body.viewer.m-detail #dash-btn, html body.viewer.m-detail #viewer-exit, html body.viewer.m-detail #staff-btn { display: none !important; }   /* màn hình chi tiết: chỉ giữ dòng tiêu đề (và dòng cán bộ) */
+    }
+
+    /* ===== Mốc 117: bảng xem trước khi hút ý kiến ===== */
+    .st-wrap { max-height: 300px; overflow: auto; border: 1px solid #E2E8F0; border-radius: 6px; }
+    .st-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .st-table th, .st-table td { border-bottom: 1px solid #E2E8F0; padding: 5px 8px; text-align: left; vertical-align: top; }
+    .st-table th { background: #F2F9F4; position: sticky; top: 0; font-size: 11.5px; }
+    .st-table td small { display: block; color: #64748B; margin-top: 2px; }
+    .st-chg { background: #ECFDF5; } .st-same, .st-no { color: #94A3B8; }
+
     /* ===== Mốc 115: Trạm ý kiến Phòng ban ===== */
     body.guest [data-act="station-open"], body.guest [data-act="station-pull"] { display: none !important; }
     .attn-own, .attn-st { white-space: pre-wrap; }
@@ -1719,10 +1753,9 @@
     /* Mốc 114: màn hình rộng, cột trái là flex-column kéo hết chiều cao phiếu, hai thẻ Chỉ đạo / Tóm tắt chia đều 50% (dài thì cuộn trong thẻ); khớp đáy với khung Vấn đề cần chú ý ở cột phải */
     @media (min-width: 901px) {
       body.viewer .sheet-main .sm-fill { display: flex; flex-direction: column; gap: 10px; }
-      body.viewer .sheet-main .sm-fill > * { flex: 1 1 50%; min-height: 0; overflow-y: auto; margin: 0; }
+      body.viewer .sheet-main .sm-fill > * { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }   /* Mốc 117: ba khung chia đều */
     }
-    body.viewer .sheet-side > .attn-block { flex: 1 1 auto; min-height: 90px; margin: 0; }
-    body.viewer .sheet-side > .attn-block .takeaway-content { max-height: none; }
+    body.viewer .sheet-side > .track-block { flex: 1 1 auto; }   /* Mốc 117: cột phải chỉ còn Theo dõi + Tài liệu trực tuyến, kéo giãn để hết khoảng trống */
     .viewer-exit { flex: none; }
 
     /* ===== Mốc 112: sửa nhanh cơ quan phối hợp; chế độ Lãnh đạo gọn; điện thoại ===== */
@@ -1735,7 +1768,6 @@
     .part-sg { border: 1px dashed #94A3B8; background: #fff; color: #334155; border-radius: 999px; padding: 1px 8px; font-size: 11px; cursor: pointer; font-family: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .part-sg:hover { border-color: var(--primary); color: var(--primary); }
     .part-btns { display: flex; gap: 6px; margin-top: 5px; }
-    body.viewer .directive-block { order: -1; }
     #side-backdrop { display: none; }
     @media (max-width: 767px) {
       html { height: auto; }
@@ -1905,6 +1937,7 @@
 
     <!-- CỘT 3: BÀN LÀM VIỆC CHI TIẾT -->
     <div class="col-workstation" id="workstation-container">
+      <div class="m-back" id="m-back"><button type="button" class="btn-action btn-outline" data-act="m-back">← Quay lại danh sách</button></div>
       <div class="paper-sheet" id="active-item-sheet"></div>
     </div>
   </div>
@@ -1959,7 +1992,7 @@
       'restore', 'restore-replace', 'restore-merge', 'import-open', 'import-ok', 'import-prompt', 'load-sample', 'wipe-open', 'wipe-backup', 'wipe-do', 'backup', 'export-go', 'seal-ok', 'restore-inet', 'inet-ok',
       'rename-dept', 'rename-save', 'toggle-public', 'public-export', 'public-export-go', 'viewer-open', 'path-auto', 'cat-manage', 'cat-apply', 'cat-alias-del', 'mtype-manage', 'mtype-save', 'src-edit', 'src-save', 'doc-del', 'doc-del-ok', 'attach-remove', 'pin-change', 'pin-change-ok', 'audit-open', 'audit-download', 'audit-clear', 'sess-del', 'sess-del-go', 'note-img-add', 'note-img-del', 'note-import', 'drive-edit', 'drive-save', 'drive-cancel', 'pin-ok', 'logout', 'lock-login', 'sched-sent', 'sched-sent-ok', 'sched-edit', 'sched-save', 'sched-clear', 'sched-confirm', 'sched-row-add', 'sched-row-del', 'toggle-priority', 'xl-open', 'xl-apply', 'notes-open', 'note-save', 'note-cancel', 'note-toggle', 'note-edit', 'note-del', 'note-export-doc', 'note-export-json', 'kpi-open', 'kpi-item', 'kpi-item-ok', 'kpi-plus', 'kpi-minus', 'kpi-del', 'kpi-cat', 'kpi-cat-add', 'kpi-cat-del', 'kpi-cat-save', 'kpi-back', 'kpi-doc', 'kpi-sent', 'kpi-sent-ok', 'kpi-unsent', 'kpi-reopen', 'kpi-auto', 'kpi-auto-apply', 'kpi-unprov', 'vault-show', 'vault-hide', 'vault-lock', 'vault-ok', 'vault-cancel', 'vault-form-unlock', 'vault-reveal', 'vault-admin', 'vault-change']);
 
-    const APP_VERSION = 'socongviec-3.23.0 (nền 5.48.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
+    const APP_VERSION = 'socongviec-3.25.0 (nền 5.50.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
     const SCHEMA = 5;                        // cấu trúc dữ liệu: 4 = source_* / delivery_type; 5 = thêm timeline (Nhật ký diễn biến)
     const PRE_KEY43 = 'SOCONGVIEC_V1_PRE_V43';  // bản dữ liệu nguyên vẹn trước khi gỡ Mã vụ việc (chỉ lưu khi đã có hồ sơ mang mã)
     const PRE_KEY42 = 'SOCONGVIEC_V1_PRE_V42';  // bản dữ liệu nguyên vẹn trước khi thêm Mã vụ việc (4.2)
@@ -2469,8 +2502,8 @@
         dept.set(i.monitoring_dept, (dept.get(i.monitoring_dept) || 0) + 1);
         cat.set(i.category, (cat.get(i.category) || 0) + 1);
       });
-      h += secHead('S:dept', 'Phòng ban theo dõi');
-      if (secOpen('S:dept')) {
+      if (!(VIEWER && STAFF)) h += secHead('S:dept', 'Phòng ban theo dõi');   // Mốc 120: cán bộ chỉ xem phòng mình nên ẩn nhóm này
+      if (!(VIEWER && STAFF) && secOpen('S:dept')) {
         [...dept.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi')).forEach(([d, n]) => {
           h += `<div class="tree-item${isActiveNav('DEPT', d)}" ${navAttr('DEPT', d)}><span class="lbl">${esc(d || '(Chưa phân)')}</span><span class="edit-pen" tabindex="0" role="button" data-act="rename-dept" data-dept="${esc(d)}" title="Đổi tên phòng này (cập nhật tất cả hồ sơ liên quan)">✏️</span><span class="tree-badge">${n}</span></div>`;
         });
@@ -2538,7 +2571,8 @@
     // Ẩn/hiện cột trái để Cột 3 rộng hơn trên màn hình nhỏ; nhớ lựa chọn trong khóa DOSSIER_UI.
     /* Mốc 112: chế độ Lãnh đạo trên điện thoại (< 768 px): cột bộ lọc thành ngăn kéo mở bằng nút ☰ */
     const mobileViewer = () => VIEWER && window.matchMedia('(max-width: 767px)').matches;
-    document.addEventListener('click', e => { if (document.body.classList.contains('side-open') && e.target.closest('#sidebar [data-act]')) setTimeout(() => document.body.classList.remove('side-open'), 0); });
+    let M_SCROLL = 0;
+    document.addEventListener('click', e => { if (e.target.closest('#sidebar [data-act]')) setTimeout(() => { document.body.classList.remove('side-open'); if (mobileViewer()) document.body.classList.remove('m-detail'); }, 0); });
     function applySide() {
       const hide = state.collapsed.has('UI:sidebar');
       $('#sidebar').classList.toggle('hidden', hide);
@@ -2583,7 +2617,7 @@
 
     function renderStorageNote() {
       const n = $('#storage-note'); if (!n) return;
-      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = '🌐 Bản Theo dõi Chỉ đạo' + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${VIEWER_INFO.count} hồ sơ` : '<br>Chưa mở Bản Theo dõi.'); return; }
+      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = '🌐 Bản Theo dõi Chỉ đạo' + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${STAFF ? state.items.length : VIEWER_INFO.count} hồ sơ${STAFF ? ' (phạm vi của bạn)' : ''}` : '<br>Chưa mở Bản Theo dõi.'); return; }
       if (GUEST) { n.className = 'storage-note'; n.innerHTML = '👁️ Chế độ tra cứu (chỉ xem)<br>Dữ liệu do quản trị viên cung cấp.'; return; }
       const last = lsGet(BACKUP_KEY);
       const stale = state.items.length > 0 && (!last || (Date.now() - Date.parse(last)) > 7 * 86400000);
@@ -2654,7 +2688,7 @@
     }
     function directiveHtml(it) {
       const vb = it.delivery_type === 'VAN_BAN_BAN_HANH';
-      if (it.directive_pending && !vb) return '<span class="directive-empty">Chưa có ý kiến chỉ đạo chính thức</span>';
+      if (it.directive_pending && !vb) { const sg = splitSec(it.directive, MK_DIR).station; return '<span class="directive-empty">Chưa có ý kiến chỉ đạo chính thức</span>' + (sg ? `<div class="attn-st"><small>Đề xuất từ Trạm phòng ban (chưa phải kết luận chính thức):</small>\n${esc(sg)}</div>` : ''); }
       if (it.is_confidential) return `<span class="conf-note">🔒 ${esc(CONF_TEXT)}</span>`;
       return esc(it.directive) || (vb ? '<span class="directive-empty">Chưa cập nhật nội dung giao việc cụ thể</span>'
         : '<span class="directive-empty">Chưa nhập nội dung kết luận. Tích "Chờ kết luận" nếu chưa có Thông báo.</span>');
@@ -2665,6 +2699,7 @@
     function applySummary() {
       const c = $('#sum-content'), b = $('#sum-toggle'); if (!c || !b) return;
       c.classList.remove('clamped'); b.classList.add('hidden');
+      if (typeof mobileViewer === 'function' && mobileViewer()) return;   // điện thoại: thu gọn bằng mClamp ở viewerRender
       const lh = parseFloat(getComputedStyle(c).lineHeight) || 25;
       if (c.scrollHeight <= lh * sumLines() + 4) return;
       const open = state.sumOpen.has(state.activeItemId);
@@ -2742,7 +2777,7 @@
           <div class="takeaway-content${conf ? ' is-conf' : ''}" id="sum-content">${conf ? '🔒 ' : ''}${esc(it.summary) || '<span class="directive-empty">Chưa có nội dung.</span>'}</div>
         </div>
         <!-- Mốc 103: Vấn đề cần chú ý nằm giữa, Nội dung chỉ đạo xuống dưới cùng cột trái -->
-        ${VIEWER ? '' : attnBlockHtml(it, conf)}
+        ${attnBlockHtml(it, conf)}
         <div class="takeaway-block directive-block${conf ? ' blk-conf' : ''}${it.directive_pending ? ' directive-wait' : ''}" data-blk="dir">
           <div class="takeaway-header">
             <span>⚖️ Nội dung chỉ đạo / Giao việc <span class="th-sub">(${FEAT_WORK && it.leader ? esc(it.leader) : (it.delivery_type === 'VAN_BAN_BAN_HANH' ? 'văn bản ban hành' : agLeader(it.agency_type))})</span></span>
@@ -2771,7 +2806,7 @@
           ${FEAT_WORK && !VIEWER ? `<div class="sched-card track-sched" id="sched-card">${schedCardHtml(it)}</div>` : ''}
         </div>
         <div class="doc-block" id="doc-block" data-id="${esc(it.id)}">${docInner(it)}</div>
-        ${VIEWER ? attnBlockHtml(it, conf) : '<div class="tl-card" data-blk="tl"><div class="tl-head" id="tl-head"></div><div class="tl-box" id="tl-box"></div></div>'}
+        ${VIEWER ? '' : '<div class="tl-card" data-blk="tl"><div class="tl-head" id="tl-head"></div><div class="tl-box" id="tl-box"></div></div>'}
         </aside>
         </div>
 
@@ -2780,7 +2815,7 @@
         </div>`;
       applySummary();
       renderTimeline();
-      if (VIEWER) viewerAttnRender(it);
+      if (VIEWER) viewerRender(it);
       if (sheetExpandItem !== it.id) { sheetExpand = ''; sheetExpandItem = it.id; }   // đổi hồ sơ thì thu nhỏ
       applyExpand();
       if (HTTPF || (FS_OK && fsRoot && fsPerm === 'granted')) scanItem(it).then(() => { if (state.activeItemId === it.id) refreshDocBlock(); scheduleUiRefresh(); });
@@ -4252,12 +4287,13 @@
     /* ===== Mốc 115: Trạm ý kiến Phòng ban (Google Sheets + Apps Script) =====
        Chỉ nội dung KHÔNG MẬT. Địa chỉ Trạm lưu theo máy (Admin) và được nhúng vào data_public.json (station_url).
        Chỉ chấp nhận địa chỉ Web App của Google (script.google.com/.../exec) để gói công khai lạ không đẩy mật khẩu cán bộ đi nơi khác. */
-    const STATION_KEY = 'HSQL_STATION_URL', STAFF_KEY = 'HSQL_STAFF', ST_MARK = '── Ý kiến Trạm phòng ban ──';
+    const STATION_KEY = 'HSQL_STATION_URL', STAFF_KEY = 'HSQL_STAFF', ST_MARK = '── Ý kiến Trạm phòng ban ──', MK_SUM = '── Cập nhật tóm tắt từ Trạm phòng ban ──', MK_DIR = '── Đề xuất chỉ đạo từ Trạm phòng ban ──';
     const stationOk = u => /^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+\/|macros\/)s\/[A-Za-z0-9_-]+\/exec$/.test(u)
       || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/\S*$/.test(u));   // địa chỉ máy nhà chỉ khi chính trang đang chạy ở máy nhà (thử nghiệm)
     const stationUrl = () => { const u = VIEWER ? str(VIEWER_INFO && VIEWER_INFO.station) : str(lsGet(STATION_KEY)); return stationOk(u) ? u : ''; };
     const cleanOp = x => str(x).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 4000);
-    function splitAttn(t) { t = str(t); const i = t.indexOf(ST_MARK); return i < 0 ? { own: t.trim(), station: '' } : { own: t.slice(0, i).trim(), station: t.slice(i + ST_MARK.length).trim() }; }
+    function splitSec(t, mk) { t = str(t); const i = t.indexOf(mk); return i < 0 ? { own: t.trim(), station: '' } : { own: t.slice(0, i).trim(), station: t.slice(i + mk.length).trim() }; }
+    const splitAttn = t => splitSec(t, ST_MARK);
     async function stationReq(url, opts, action) {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
       try {
@@ -4270,7 +4306,8 @@
     }
     const stationGet = (url, action) => stationReq(url, null, action);
     const stationPost = (url, payload) => stationReq(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-    const stationOps = g => (Array.isArray(g && g.opinions) ? g.opinions : []).map(o => ({ pb: cleanOp(o.phongBan).slice(0, 120), ng: cleanOp(o.nguoi).slice(0, 120), tg: cleanOp(o.thoiGian).slice(0, 30), nd: cleanOp(o.noiDung) })).filter(o => o.nd.trim());
+    // Mỗi ý kiến có 3 phần: ts = tóm tắt, yk = vấn đề cần chú ý / ý kiến tham mưu, cd = nội dung chỉ đạo (Trạm bản cũ chỉ có noiDung = yk)
+    const stationOps = g => (Array.isArray(g && g.opinions) ? g.opinions : []).map(o => ({ pb: cleanOp(o.phongBan).slice(0, 120), ng: cleanOp(o.nguoi).slice(0, 120), tg: cleanOp(o.thoiGian).slice(0, 30), ts: cleanOp(o.tomTat), yk: cleanOp(o.yKien !== undefined ? o.yKien : o.noiDung), cd: cleanOp(o.chiDao) })).filter(o => o.ts.trim() || o.yk.trim() || o.cd.trim());
 
     /* --- Admin: kết nối và hút ý kiến --- */
     let STATION_PENDING = [];
@@ -4296,6 +4333,7 @@
       lsSet(STATION_KEY, u); audit('Cấu hình Trạm ý kiến', u ? 'Đã lưu địa chỉ Web App' : 'Đã xóa địa chỉ');
       closeModal(); toast(u ? 'Đã lưu kết nối Trạm ý kiến. Xuất bản lại gói công khai để Lãnh đạo / cán bộ thấy.' : 'Đã xóa kết nối Trạm ý kiến.');
     }
+    const ST_FIELDS = [['summary', 'ts', MK_SUM, 'Tóm tắt'], ['attention', 'yk', ST_MARK, 'Vấn đề cần chú ý'], ['directive', 'cd', MK_DIR, 'Nội dung chỉ đạo']];
     async function stationPull() {
       const u = stationUrl();
       if (!u) return toast('Chưa kết nối Trạm ý kiến. Mở ⚙️ → 🔗 Kết nối Trạm ý kiến Phòng ban.', true);
@@ -4306,38 +4344,49 @@
       d.items.forEach(g => {
         const it = state.items.find(i => i.id === str(g.maHoSo));
         if (!it) { miss.push(str(g.maHoSo)); return; }
-        if (it.is_confidential || catIsMat(it.category)) { skipped++; return; }   // hồ sơ MẬT / chuyên đề Nội bộ, Mật: không nhận ý kiến từ ngoài
+        if (it.is_confidential || catIsMat(it.category)) { skipped++; return; }   // hồ sơ MẬT / chuyên đề Nội bộ, Mật: không nhận nội dung từ ngoài
         const ops = stationOps(g); if (!ops.length) return;
-        const own = splitAttn(it.attention).own;
-        const next = (own ? own + '\n\n' : '') + ST_MARK + '\n' + ops.map(o => `• [${o.pb} · ${o.ng} · ${o.tg}] ${o.nd.trim()}`).join('\n');
         nOp += ops.length;
-        plan.push({ id: it.id, title: it.title, next, changed: next !== str(it.attention), n: ops.length });
+        const f = {};
+        ST_FIELDS.forEach(([fld, key, mk]) => {
+          const rows = ops.filter(o => o[key].trim()); if (!rows.length) return;
+          const own = splitSec(it[fld], mk).own;   // phần Admin tự ghi giữ nguyên
+          const next = (own ? own + '\n\n' : '') + mk + '\n' + rows.map(o => `• [${o.pb} · ${o.ng} · ${o.tg}] ${o[key].trim()}`).join('\n');
+          f[fld] = { next, changed: next !== str(it[fld]), n: rows.length, snip: rows[0][key].trim().slice(0, 70) };
+        });
+        plan.push({ id: it.id, title: it.title, f, changed: Object.values(f).some(x => x.changed) });
       });
       STATION_PENDING = plan.filter(p => p.changed);
-      const list = STATION_PENDING.slice(0, 8).map(p => `<li>${esc(p.title.slice(0, 90))} <small>(${p.n} ý kiến)</small></li>`).join('');
+      const cell = x => !x ? '<td class="st-no">—</td>' : (x.changed ? `<td class="st-chg"><b>${x.n} ý kiến</b><small>${esc(x.snip)}${x.snip.length >= 70 ? '…' : ''}</small></td>` : `<td class="st-same">không đổi (${x.n})</td>`);
+      const rows = STATION_PENDING.slice(0, 12).map(p => `<tr><td>${esc(p.title.slice(0, 80))}</td>${cell(p.f.summary)}${cell(p.f.attention)}${cell(p.f.directive)}</tr>`).join('');
       openModal(modalShell('🔄 Hút ý kiến từ Trạm Phòng ban',
-        `<p>Trạm có <b>${nOp}</b> ý kiến cho <b>${plan.length}</b> hồ sơ khớp trên máy này; <b>${STATION_PENDING.length}</b> hồ sơ có thay đổi so với hiện tại.</p>
-         ${list ? `<ul class="gd-ol">${list}${STATION_PENDING.length > 8 ? `<li>… và ${STATION_PENDING.length - 8} hồ sơ khác</li>` : ''}</ul>` : ''}
+        `<p>Trạm có <b>${nOp}</b> bản cập nhật cho <b>${plan.length}</b> hồ sơ khớp trên máy này; <b>${STATION_PENDING.length}</b> hồ sơ có thay đổi so với hiện tại.</p>
+         ${rows ? `<div class="st-wrap"><table class="st-table"><thead><tr><th>Hồ sơ</th><th>📑 Tóm tắt</th><th>💡 Vấn đề cần chú ý</th><th>⚖️ Nội dung chỉ đạo</th></tr></thead><tbody>${rows}</tbody></table></div>${STATION_PENDING.length > 12 ? `<p class="field-hint">… và ${STATION_PENDING.length - 12} hồ sơ khác</p>` : ''}` : ''}
          ${miss.length ? `<p class="field-hint">${miss.length} mã hồ sơ trên Trạm không có trên máy này (bỏ qua).</p>` : ''}
-         ${skipped ? `<p class="field-hint">${skipped} hồ sơ MẬT / chuyên đề Nội bộ, Mật: không nhận ý kiến (bỏ qua).</p>` : ''}
-         <p class="field-hint">Ý kiến được ghi vào cuối khung 💡 Vấn đề cần chú ý, dưới dòng "${esc(ST_MARK)}"; phần bạn tự ghi phía trên được giữ nguyên. Hút lại lần sau sẽ thay phần này bằng bản mới nhất.</p>`,
-        `<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button>${STATION_PENDING.length ? '<button class="btn-action btn-primary" type="button" data-act="station-pull-go">Gộp vào hồ sơ</button>' : ''}`, true));
+         ${skipped ? `<p class="field-hint">${skipped} hồ sơ MẬT / chuyên đề Nội bộ, Mật: không nhận nội dung (bỏ qua).</p>` : ''}
+         <p class="field-hint">Nội dung được ghi cuối từng khung, dưới một dòng ngăn cách ("── … từ Trạm phòng ban ──"); phần bạn tự ghi phía trên được giữ nguyên. Hút lại lần sau sẽ thay phần dưới dòng ngăn cách bằng bản mới nhất. Với hồ sơ "Chờ kết luận", nội dung chỉ đạo từ phòng ban chỉ là đề xuất, hồ sơ vẫn ở trạng thái chờ.</p>`,
+        `<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button>${STATION_PENDING.length ? '<button class="btn-action btn-primary" type="button" data-act="station-pull-go">Gộp vào hồ sơ</button>' : ''}`, false));
     }
     function stationPullGo() {
       let n = 0;
-      STATION_PENDING.forEach(p => { const it = itemById(p.id); if (it && !it.is_confidential && !catIsMat(it.category)) { it.attention = p.next; n++; } });
-      const ok = persist(true); audit('Hút ý kiến từ Trạm Phòng ban', `${n} hồ sơ`); STATION_PENDING = [];
-      closeModal(); refresh(); toast(n ? `Đã gộp ý kiến vào ${n} hồ sơ.` : 'Không có gì để gộp.', !ok);
+      STATION_PENDING.forEach(p => {
+        const it = itemById(p.id); if (!it || it.is_confidential || catIsMat(it.category)) return;
+        ST_FIELDS.forEach(([fld]) => { if (p.f[fld] && p.f[fld].changed) it[fld] = p.f[fld].next; });
+        n++;
+      });
+      const ok = persist(true); audit('Hút ý kiến từ Trạm Phòng ban', `${n} hồ sơ (tóm tắt, vấn đề cần chú ý, chỉ đạo)`); STATION_PENDING = [];
+      closeModal(); refresh(); toast(n ? `Đã gộp nội dung vào ${n} hồ sơ.` : 'Không có gì để gộp.', !ok);
     }
 
     /* --- Chế độ Theo dõi: đăng nhập cán bộ, hiển thị và gửi ý kiến --- */
-    let STAFF = null, LIVE = null, STAFF_EDIT = '';
+    let STAFF = null, LIVE = null;
     try { const sj = JSON.parse(sessionStorage.getItem(STAFF_KEY) || 'null'); if (sj && sj.username && sj.password) STAFF = sj; } catch (e) { /* bỏ qua */ }
     function staffUi() {
       if (!VIEWER) return;
       const has = !!stationUrl();
       $('#staff-btn').classList.toggle('hidden', !has || !!STAFF);
       $('#staff-badge').classList.toggle('hidden', !STAFF); $('#staff-out').classList.toggle('hidden', !STAFF);
+      document.body.classList.toggle('staff-in', !!STAFF);
       if (STAFF) $('#staff-badge').textContent = `[${STAFF.hoTen} - ${STAFF.phongBan}]`;
     }
     async function liveLoad() {
@@ -4354,21 +4403,35 @@
       const catOk = cds.some(c => c !== all && fold(it.category || '').includes(c));
       return cds.includes(all) ? deptOk : (deptOk || catOk);
     }
-    function viewerAttnRender(it) {
-      const box = $('#attn-content'); if (!box) return;
-      const sp = splitAttn(it.attention), live = LIVE ? (LIVE.get(it.id) || []) : null;
-      let h = sp.own ? `<div class="attn-own">${esc(sp.own)}</div>` : '';
-      if (live && live.length) h += live.map(o => `<div class="op-row"><div class="op-meta"><b>${esc(o.pb)}</b> · ${esc(o.ng)} · ${esc(o.tg)}</div><div class="op-text">${esc(o.nd)}</div></div>`).join('');
-      else if (sp.station) h += `<div class="attn-st">${esc(sp.station)}</div>`;
-      if (!h) h = '<span class="directive-empty">Chưa có nội dung lưu ý thêm.</span>';
-      if (STAFF && stationUrl() && staffCan(it)) {
-        if (STAFF_EDIT === it.id) {
-          const mine = live ? ((live.find(o => fold(o.pb) === fold(STAFF.phongBan)) || {}).nd || '') : '';
-          h += `<div class="staff-form"><div class="op-meta">Ý kiến của ${esc(STAFF.phongBan)} (gửi lại sẽ thay nội dung cũ của phòng ban)</div><textarea id="sf-text" rows="5" maxlength="4000">${esc(mine)}</textarea><div class="staff-act"><button type="button" class="staff-btn primary" data-act="staff-send">💾 Gửi ý kiến</button><button type="button" class="staff-btn" data-act="staff-cancel">Hủy</button></div><div class="field-hint" id="sf-note"></div></div>`;
-        } else h += '<div class="staff-act"><button type="button" class="staff-btn" data-act="staff-edit">✏️ Cập nhật ý kiến tham mưu</button></div>';
-      }
-      box.innerHTML = h;
-      if (STAFF_EDIT === it.id && $('#sf-text')) $('#sf-text').focus();
+    function opsList(ops, key) { return ops.filter(o => o[key].trim()).map(o => `<div class="op-row"><div class="op-meta"><b>${esc(o.pb)}</b> · ${esc(o.ng)} · ${esc(o.tg)}</div><div class="op-text">${esc(o[key])}</div></div>`).join(''); }
+    function viewerRender(it) {
+      const live = LIVE ? (LIVE.get(it.id) || []) : null, can = !!(STAFF && stationUrl() && staffCan(it));
+      const btn = lb => can ? `<div class="staff-act"><button type="button" class="staff-btn" data-act="staff-edit">${lb}</button></div>` : '';
+      const fill = (sel, own, key, stationTxt, emptyHtml, lb, pre) => {
+        const box = $(sel); if (!box) return;
+        let h = pre || '';
+        if (own) h += `<div class="attn-own">${esc(own)}</div>`;
+        const l = live ? opsList(live, key) : '';
+        if (l) h += l; else if (stationTxt) h += `<div class="attn-st">${esc(stationTxt)}</div>`;
+        if (!h) h = emptyHtml;
+        box.innerHTML = `<div class="m-text">${h}</div>` + btn(lb);
+      };
+      const none = '<span class="directive-empty">Chưa có nội dung.</span>';
+      const sm = splitSec(it.summary, MK_SUM), at = splitSec(it.attention, ST_MARK), dr = splitSec(it.directive, MK_DIR);
+      fill('#sum-content', sm.own, 'ts', sm.station, none, '✏️ Cập nhật');
+      fill('#attn-content', at.own, 'yk', at.station, '<span class="directive-empty">Chưa có nội dung lưu ý thêm.</span>', '✏️ Cập nhật');
+      const vb = it.delivery_type === 'VAN_BAN_BAN_HANH', waiting = it.directive_pending && !vb;
+      fill('#dir-content', waiting ? '' : dr.own, 'cd', waiting ? '' : dr.station, '<span class="directive-empty">Chưa có nội dung chỉ đạo.</span>', '✏️ Cập nhật',
+        waiting ? '<span class="directive-empty">Chưa có ý kiến chỉ đạo chính thức</span>' : '');
+      applySummary();
+      if (mobileViewer()) ['#sum-content', '#attn-content', '#dir-content'].forEach(mClamp);
+    }
+    function mClamp(sel) {   // điện thoại: thu gọn văn bản dài (khoảng 4 dòng) kèm nút Xem thêm; nút Cập nhật nằm ngoài vùng bị thu gọn
+      const box = $(sel), t = box && box.querySelector('.m-text'); if (!t) return;
+      const old = box.querySelector('.m-more'); if (old) old.remove();
+      t.classList.add('m-clamped');
+      if (t.scrollHeight <= t.clientHeight + 2) { t.classList.remove('m-clamped'); return; }
+      t.insertAdjacentHTML('afterend', '<button type="button" class="m-more" data-act="m-more">Xem thêm ▼</button>');
     }
     function staffLogin() {
       if (!stationUrl()) return toast('Bản Theo dõi này chưa kết nối Trạm ý kiến.', true);
@@ -4389,23 +4452,34 @@
         if (!d || !d.ok || !d.user) { m.textContent = '⚠ ' + str(d && d.message || 'Đăng nhập không thành công.'); return; }
         STAFF = { username: str(d.user.username), password: pw, hoTen: str(d.user.hoTen), phongBan: str(d.user.phongBan), chuyenDe: str(d.user.chuyenDe) };
         try { sessionStorage.setItem(STAFF_KEY, JSON.stringify(STAFF)); } catch (e) { /* bỏ qua */ }
-        closeModal(); staffUi(); toast('Đã đăng nhập: ' + STAFF.hoTen); if (state.activeItemId) renderWorkstation();
+        closeModal(); toast('Đã đăng nhập: ' + STAFF.hoTen); viewerScope();
       } catch (e) { m.textContent = '⚠ ' + e.message; }
     }
     function staffOut() {
-      STAFF = null; STAFF_EDIT = ''; try { sessionStorage.removeItem(STAFF_KEY); } catch (e) { /* bỏ qua */ }
-      staffUi(); toast('Đã đăng xuất.'); if (state.activeItemId) renderWorkstation();
+      STAFF = null; try { sessionStorage.removeItem(STAFF_KEY); } catch (e) { /* bỏ qua */ }
+      toast('Đã đăng xuất.'); viewerScope();
+    }
+    function staffEdit() {
+      const it = itemById(state.activeItemId); if (!it || !STAFF || !staffCan(it)) return;
+      const mine = (LIVE && LIVE.get(it.id) || []).find(o => fold(o.pb) === fold(STAFF.phongBan)) || { ts: '', yk: '', cd: '' };
+      const ta = (id, lb, v, ph) => `<div class="form-field" style="margin-top:8px"><label>${lb}</label><textarea id="${id}" rows="4" maxlength="4000" placeholder="${ph}">${esc(v)}</textarea></div>`;
+      openModal(modalShell('✏️ Cập nhật nội dung hồ sơ', `<p class="field-hint" style="margin-top:0"><b>${esc(it.title.slice(0, 120))}</b><br>Gửi bằng tài khoản ${esc(STAFF.hoTen)} (${esc(STAFF.phongBan)}). Gửi lại sẽ thay nội dung cũ của phòng ban bạn; ô để trống thì không đề xuất gì cho phần đó. Trước cuộc họp: cập nhật Tóm tắt và Ý kiến tham mưu; sau cuộc họp: cập nhật Nội dung chỉ đạo.</p>`
+        + ta('sf-ts', '📑 Tóm tắt nội dung / Bối cảnh', mine.ts, 'Bổ sung hoặc cập nhật tóm tắt, bối cảnh')
+        + ta('sf-yk', '💡 Vấn đề cần chú ý / Tham gia ý kiến', mine.yk, 'Điểm vướng mắc, lưu ý, đề xuất tham mưu')
+        + ta('sf-cd', '⚖️ Nội dung chỉ đạo / Giao việc', mine.cd, 'Kết luận chỉ đạo, nhiệm vụ được giao')
+        + '<div class="field-hint" id="sf-note"></div>',
+        '<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button><button class="btn-action btn-primary" type="button" data-act="staff-send">💾 Gửi cập nhật lên Trạm</button>', false));
     }
     async function staffSend() {
-      const it = itemById(state.activeItemId), ta = $('#sf-text'), note = $('#sf-note'); if (!it || !STAFF || !ta) return;
-      const text = ta.value.trim();
-      if (!text) { note.textContent = 'Hãy nhập nội dung ý kiến.'; return; }
+      const it = itemById(state.activeItemId), note = $('#sf-note'); if (!it || !STAFF || !note) return;
+      const ts = $('#sf-ts').value.trim(), yk = $('#sf-yk').value.trim(), cd = $('#sf-cd').value.trim();
+      if (!ts && !yk && !cd) { note.textContent = 'Hãy nhập nội dung ít nhất một phần.'; return; }
       if (!staffCan(it)) { note.textContent = '⚠ Hồ sơ này không thuộc phòng ban / chuyên đề được giao.'; return; }
       note.textContent = 'Đang gửi...';
       try {
-        const d = await stationPost(stationUrl(), { action: 'submit', username: STAFF.username, password: STAFF.password, maHoSo: it.id, tieuDeHoSo: it.title, noiDungYKien: text });
+        const d = await stationPost(stationUrl(), { action: 'submit', username: STAFF.username, password: STAFF.password, maHoSo: it.id, tieuDeHoSo: it.title, tomTat: ts, yKien: yk, noiDungYKien: yk, chiDao: cd });
         if (!d || !d.ok) { note.textContent = '⚠ ' + str(d && d.message || 'Không gửi được.'); return; }
-        STAFF_EDIT = ''; toast('Đã gửi ý kiến.'); await liveLoad();
+        closeModal(); toast('Đã gửi cập nhật lên Trạm.'); await liveLoad();
       } catch (e) { note.textContent = '⚠ ' + e.message; }
     }
     function updateTrack(field, value, id) {
@@ -6542,11 +6616,13 @@ QUY TẮC TỪNG TRƯỜNG:
 
     // Chế độ Lãnh đạo: dữ liệu CHỈ lấy từ Bản Theo dõi (không đọc dữ liệu làm việc trong trình duyệt), lọc lại Công khai + không MẬT, không ghi gì.
     let VIEWER_INFO = null;
+    let VIEWER_FULL = null;
     function loadPublicPack(d, src) {
       if (!isPublicPack(d) || !Array.isArray(d.sessions) || !Array.isArray(d.items)) return false;
       const n = normalizeAll(d.sessions, d.items.filter(i => i && i.public === true && i.is_confidential !== true));
       state.sessions = n.sessions; state.items = n.items.filter(i => i.public && !i.is_confidential); guestScrub();
       VIEWER_INFO = { src, at: str(d.system_info.exported_at).slice(0, 10), count: state.items.length, station: str(d.system_info.station_url) };
+      VIEWER_FULL = { sessions: state.sessions.slice(), items: state.items.slice() };   // Mốc 120: bản đầy đủ để lọc theo cán bộ rồi khôi phục khi đăng xuất
       return true;
     }
     async function viewerBoot() {
@@ -6556,7 +6632,22 @@ QUY TẮC TỪNG TRƯỜNG:
       }
       return false;
     }
-    function viewerShow() { openLatestSession(); state.nav = { type: 'ALL', value: '' }; state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; viewerOpenGroup(); refresh(); staffUi(); liveLoad(); }
+    /* Mốc 120: cán bộ đăng nhập chỉ thấy hồ sơ thuộc phạm vi được giao (staffCan); đăng xuất thì trở lại toàn bộ hồ sơ công khai */
+    function viewerCapture() { if (VIEWER && !VIEWER_FULL) VIEWER_FULL = { sessions: state.sessions.slice(), items: state.items.slice() }; }
+    function scopeData() {
+      if (!VIEWER || !VIEWER_FULL) return;
+      const its = STAFF ? VIEWER_FULL.items.filter(staffCan) : VIEWER_FULL.items.slice(), sids = new Set(its.map(i => i.session_id));
+      state.items = its; state.sessions = VIEWER_FULL.sessions.filter(x => sids.has(x.session_id));
+    }
+    function viewerScope() {
+      if (!VIEWER) return;
+      viewerCapture(); scopeData();
+      state.nav = { type: 'ALL', value: '' }; state.agency = 'ALL'; state.search = ''; const sb = $('#search-box'); if (sb) sb.value = '';
+      state.activeItemId = state.items.length ? getFilteredItems()[0].id : null;
+      viewerOpenGroup(); document.body.classList.remove('m-detail');
+      refresh(); staffUi();
+    }
+    function viewerShow() { viewerCapture(); openLatestSession(); state.nav = { type: 'ALL', value: '' }; state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; viewerOpenGroup(); if (STAFF) scopeData(); state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; refresh(); staffUi(); liveLoad(); }
     // Mốc 113: Bản Theo dõi luôn mở sẵn nhóm đợt họp của hồ sơ đang chọn (bỏ trạng thái gập đã nhớ từ chế độ Admin)
     function viewerOpenGroup() { const it = VIEWER && itemById(state.activeItemId); if (it) state.collapsed.delete('L:' + it.session_id); }
     function viewerPick() { const f = $('#file-public'); if (f) { f.value = ''; f.click(); } }
@@ -6597,7 +6688,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'toggle-dash': () => { state.view = state.view === 'dash' ? 'list' : 'dash'; applyView(); },
       'dash-open': el => openFromDash(el.dataset.id),
       'toggle-sess': el => { const k = el.dataset.key; state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); renderItemsList(); },
-      'part-more': partMore, 'station-open': openStation, 'station-test': stationTest, 'station-save': stationSave, 'station-pull': stationPull, 'station-pull-go': stationPullGo, 'staff-login': staffLogin, 'staff-do': staffDo, 'staff-logout': staffOut, 'staff-edit': () => { STAFF_EDIT = state.activeItemId; const it = itemById(STAFF_EDIT); if (it) viewerAttnRender(it); }, 'staff-cancel': () => { STAFF_EDIT = ''; const it = itemById(state.activeItemId); if (it) viewerAttnRender(it); }, 'staff-send': staffSend, 'part-edit': partEdit, 'part-save': partSave, 'part-cancel': partCancel, 'part-pick': partPick, 'toggle-sum': () => { const id = state.activeItemId; state.sumOpen.has(id) ? state.sumOpen.delete(id) : state.sumOpen.add(id); applySummary(); },
+      'part-more': partMore, 'm-back': () => { document.body.classList.remove('m-detail'); setTimeout(() => window.scrollTo(0, M_SCROLL || 0), 0); }, 'm-more': el => { const t = el.previousElementSibling; if (!t) return; const on = t.classList.toggle('m-clamped'); el.textContent = on ? 'Xem thêm ▼' : 'Thu gọn ▲'; }, 'station-open': openStation, 'station-test': stationTest, 'station-save': stationSave, 'station-pull': stationPull, 'station-pull-go': stationPullGo, 'staff-login': staffLogin, 'staff-do': staffDo, 'staff-logout': staffOut, 'staff-edit': staffEdit, 'staff-send': staffSend, 'part-edit': partEdit, 'part-save': partSave, 'part-cancel': partCancel, 'part-pick': partPick, 'toggle-sum': () => { const id = state.activeItemId; state.sumOpen.has(id) ? state.sumOpen.delete(id) : state.sumOpen.add(id); applySummary(); },
       'fs-settings': () => { syncTotal = 0; openFsSettings(); },
       'fs-pick': async () => {
         const inp = $('#fs-base'); if (inp) applyBase(inp.value);
@@ -6634,7 +6725,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'attach-connect': async () => { if (await connectFolder()) updateAttachHint(); },
       'toggle-side': () => { if (mobileViewer()) { document.body.classList.toggle('side-open'); return; } const k = 'UI:sidebar'; state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); applySide(); },
       toggle: el => { const k = el.dataset.key; state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); renderSidebar(); },
-      select: el => { state.activeItemId = el.dataset.id; renderItemsList(); renderWorkstation(); if (mobileViewer()) setTimeout(() => { const w = $('#workstation-container'); if (w) w.scrollIntoView({ block: 'start' }); }, 0); },
+      select: el => { state.activeItemId = el.dataset.id; renderItemsList(); renderWorkstation(); if (mobileViewer()) { M_SCROLL = window.scrollY; document.body.classList.add('m-detail'); window.scrollTo(0, 0); ['#sum-content', '#attn-content', '#dir-content'].forEach(mClamp); } },
       quick: () => openQuick(null),
       edit: () => { const it = itemById(state.activeItemId); if (it) openQuick(it); },
       'edit-directive': openDirective,
@@ -6943,7 +7034,8 @@ QUY TẮC TỪNG TRƯỜNG:
         <li>Rời bàn làm việc: bấm <b>🚪 Thoát quyền Admin (Khóa máy)</b> trong nhóm <b>Bảo mật &amp; Quản trị</b> (cột phải) của menu này.</li>
         <li><b>Menu ⚙️ Dữ liệu &amp; Công cụ</b> chia 2 cột: bên trái <b>Báo cáo &amp; Nghiệp vụ</b> (KPI, In danh sách, Xuất CSV), <b>Danh mục hệ thống</b> (Chuyên đề, Hình thức nguồn), <b>Hỗ trợ &amp; Phát triển</b> (Hướng dẫn, Ghi chú để hoàn thiện); bên phải <b>Dữ liệu &amp; Đồng bộ</b> (Nạp JSON, Nhập Excel, Xuất bản Bản Theo dõi, Sao lưu, Khôi phục, ô Loại trừ hồ sơ MẬT) và <b>Bảo mật &amp; Quản trị</b> (Đổi PIN, Mật khẩu hồ sơ MẬT, Nhật ký thao tác, Thoát quyền Admin). Nút đỏ <b>🧹 Xóa trắng</b> nằm riêng ở đáy menu, có kẻ ngang ngăn cách.</li>
         <li><b>Phiếu chi tiết</b> chia 2 cột, mỗi cột 3 khung. <b>Trái</b> (nội dung, tham mưu): 📑 Tóm tắt nội dung / Bối cảnh → <b>💡 Vấn đề cần chú ý / Tham gia ý kiến</b> (ghi điểm vướng mắc, lưu ý pháp lý, đề xuất tham mưu của cá nhân; bấm <b>＋ Thêm nội dung</b> / <b>✏️ Sửa</b>; có khi in phiếu, <b>không</b> đưa vào Bản Theo dõi Chỉ đạo; hồ sơ MẬT không dùng khung này) → ⚖️ Nội dung chỉ đạo / Giao việc. <b>Phải</b> (thực hiện, lưu trữ): 📊 Theo dõi thực hiện (phía dưới đường kẻ đứt là 🗓️ Lịch báo cáo: đặt lịch, kỳ kế tiếp, ✅ Đã gửi kỳ này, mục KPI) → 📁 Thư mục &amp; File đính kèm (chưa kết nối thư mục gốc thì hiện đường dẫn tương đối chuẩn) → 🗓️ Nhật ký diễn biến (＋ Thêm mốc). Khung dài (Tóm tắt, Vấn đề cần chú ý, Chỉ đạo, Nhật ký diễn biến) có nút <b>⤢ Mở rộng</b>: hiện to giữa màn hình để đọc và sửa thoải mái (mọi nút vẫn dùng được); bấm <b>⤡ Thu nhỏ</b>, bấm vào nền tối hoặc nhấn <b>Esc</b> để thu về. Cửa sổ đủ cao (từ khoảng 920 px) thì cả phiếu <b>vừa một màn hình, không phải cuộn trang</b>, khung nào dài hơn thì cuộn bên trong khung; cửa sổ thấp hơn thì phiếu cuộn như thường. <b>Dòng cuối phiếu:</b> <b>Nguồn căn cứ</b> tự lấy từ tên nguồn (kỳ họp / đợt văn bản), số và ngày văn bản của mục, số thứ tự mục (VD "Giấy mời số 1999/GM-VP ngày 16/11/2026 … · văn bản số 16436/STC-TCĐT ngày 13/11/2026 · mục 2"), dùng cho cả hồ sơ nạp JSON, nhập tay và nhập Excel; <b>Mã định danh</b> lấy từ mã <code>id</code> trong file JSON (mã nguồn theo ngày + số thứ tự mục), <b>không phụ thuộc tên file</b> bạn đặt.</li>
-        <li><b>Trạm ý kiến Phòng ban</b> (menu ⚙️): <b>🔗 Kết nối Trạm ý kiến Phòng ban</b> để dán địa chỉ Web App Google Apps Script; <b>🔄 Hút ý kiến từ Trạm Phòng ban</b> để xem trước và gộp ý kiến của cán bộ vào khung 💡 Vấn đề cần chú ý. Cán bộ đăng nhập ở Chế độ Theo dõi (🔑 Đăng nhập Cán bộ) và chỉ sửa được hồ sơ thuộc phòng ban / chuyên đề được giao. Chỉ dùng cho nội dung không mật.</li>
+        <li><b>Trạm ý kiến Phòng ban</b> (menu ⚙️): <b>🔗 Kết nối Trạm ý kiến Phòng ban</b> để dán địa chỉ Web App Google Apps Script; <b>🔄 Hút ý kiến từ Trạm Phòng ban</b> để xem trước và gộp ý kiến của cán bộ vào khung 💡 Vấn đề cần chú ý. Cán bộ đăng nhập ở Chế độ Theo dõi (🔑 Đăng nhập Cán bộ), bấm ✏️ Cập nhật để sửa cả 3 phần (Tóm tắt, Vấn đề cần chú ý, Nội dung chỉ đạo) của hồ sơ thuộc phòng ban / chuyên đề được giao; hút về có bảng xem trước. Chỉ dùng cho nội dung không mật.</li>
+        <li><b>Cán bộ đăng nhập</b> chỉ thấy hồ sơ thuộc phòng ban / chuyên đề được giao (số đếm và Tổng quan theo phạm vi đó); đăng xuất thì trở lại toàn bộ hồ sơ công khai. Trên điện thoại, Bản Theo dõi hiện danh sách trước, chạm một hồ sơ để xem phiếu, bấm <b>← Quay lại danh sách</b> để về.</li>
         <li><b>Sửa nhanh cơ quan phối hợp</b>: bấm <b>✏️ Sửa</b> cạnh các thẻ nhãn, nhập các đơn vị cách nhau dấu phẩy (có gợi ý từ cơ quan đã có), bấm <b>Lưu</b> hoặc Enter; Esc để thoát. Trong chế độ Lãnh đạo không có nút này.</li>
         <li><b>Khung 📊 Theo dõi thực hiện</b> xếp từ cơ quan đến cá nhân: Tiến độ | Hạn → <b>Cơ quan / Đơn vị chủ trì</b> | Lãnh đạo chỉ đạo → <b>Cơ quan / Đơn vị phối hợp</b> (thẻ nhãn nhỏ, hơn 3 đơn vị thì gập lại, bấm <b>+n đơn vị</b> để xem đủ) → Phòng ban theo dõi | Chuyên viên phụ trách. Các ô này sửa nhanh ngay trong khung và tự lưu. Lãnh đạo xem thấy cơ quan chủ trì, phối hợp nhưng không thấy chuyên viên phụ trách.</li>
         <li><b>📝 Ghi chú để hoàn thiện</b> (menu này): ghi lại lỗi, góp ý, ý tưởng khi đang dùng rồi bấm <b>📄 Xuất Word</b> để gửi cho người hỗ trợ hoàn thiện ứng dụng. Có thể <b>chèn ảnh minh họa</b> (tối đa 6 ảnh / ghi chú): chụp màn hình rồi bấm <b>Ctrl+V</b> vào ô Nội dung, hoặc bấm <b>🖼️ Chèn ảnh</b>, hoặc kéo thả ảnh vào khung; file Word xuất ra có <b>Phụ lục ảnh minh họa</b> (Hình 1, 2... ghi rõ thuộc ghi chú nào). Ghi chú và ảnh lưu trên máy này (không nằm trong file sao lưu hồ sơ), không bị mất khi Xóa trắng dữ liệu. <b>Sang máy khác:</b> ở máy cũ bấm <b>💾 Tải JSON</b> (kèm ảnh), ở máy mới bấm <b>📂 Nạp ghi chú (JSON)</b>; chỉ thêm ghi chú chưa có, nạp lại không bị trùng.</li>
@@ -7049,7 +7141,7 @@ QUY TẮC TỪNG TRƯỜNG:
     if (GUEST) { guestScrub(); $('#guest-badge').classList.remove('hidden'); }
     if (VIEWER) {
       $('#guest-badge').textContent = '👁️ Chế độ Theo dõi'; $('#guest-badge').title = 'Chế độ Theo dõi: chỉ xem các hồ sơ được công khai';
-      $('#viewer-exit').classList.remove('hidden'); staffUi(); liveLoad();
+      $('#viewer-exit').classList.remove('hidden'); viewerCapture(); if (STAFF) scopeData(); staffUi(); liveLoad();
       $('#search-box').placeholder = 'Tìm số văn bản, nội dung, đơn vị...';
     }
     openLatestSession();
