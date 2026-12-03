@@ -1710,8 +1710,9 @@
     /* ===== Mốc 122: màn hình đăng nhập gọn, tiêu đề 1 dòng trên điện thoại ===== */
     .vlogin .lock-card h2 { margin: 6px 0 12px; }
 
-    /* ===== Mốc 123: nhóm Đảng ủy UBND TP; nút lọc gọn trên điện thoại ===== */
+    /* ===== Mốc 123: nhóm Đảng ủy UBND; nút lọc gọn trên điện thoại ===== */
     .badge-du { background: #FFF7ED; color: #C2410C; }
+
     @media (max-width: 767px) {
       html body.viewer .filter-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; overflow: visible; padding: 3px; box-sizing: border-box; }
       html body.viewer .filter-tabs .tab-btn { max-width: none; min-width: 0; padding: 6px 4px; font-size: 11.5px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1747,6 +1748,36 @@
       html body.viewer .m-text.m-clamped { max-height: calc(1.55em * 4); overflow: hidden; }
       html body.viewer #guest-badge { display: none; }
       html body.viewer.m-detail .filter-tabs, html body.viewer.m-detail #dash-btn, html body.viewer.m-detail #viewer-exit, html body.viewer.m-detail #staff-btn { display: none !important; }   /* màn hình chi tiết: chỉ giữ dòng tiêu đề (và dòng cán bộ) */
+    }
+
+    /* ===== Mốc 124: Bản Theo dõi: ẩn khung Theo dõi thực hiện, 3 thẻ rộng 100%; điện thoại gọn một khung nhìn ===== */
+    .pill-badge.pb-ag2 { background: #F1F5F9; color: #334155; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pill-badge.pb-dl { background: #FEF3C7; color: #92400E; }
+    .m-crumb { display: none; }
+    html body.viewer .sheet-side .track-block { display: none !important; }
+    html body.viewer .sheet-grid { grid-template-columns: minmax(0, 1fr); }
+    html body.viewer .sheet-side { flex-direction: column; }
+    html body.viewer .sheet-side .doc-block { flex: 0 0 auto; }
+    @media (min-width: 768px) { html body.viewer .col-workstation { align-items: stretch; } html body.viewer .paper-sheet { max-width: none; width: auto; } }   /* 3 thẻ chiếm trọn bề ngang vùng xem chi tiết */
+    @media (max-width: 767px) {
+      html body.viewer.m-detail .m-back { align-self: stretch; width: auto; display: flex; align-items: center; gap: 8px; padding: 4px 8px; margin: -8px -8px 4px; }
+      html body.viewer .m-back .btn-action { padding: 4px 9px; font-size: 12px; flex: none; }
+      html body.viewer .m-crumb { display: block; flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      html body.viewer .sheet-breadcrumb, html body.viewer .sheet-foot, html body.viewer .sheet-actions { display: none; }
+      html body.viewer .paper-sheet { padding: 4px 2px; }
+      html body.viewer .sheet-title { font-size: 15.5px; line-height: 1.3; margin: 2px 0 4px; }
+      html body.viewer .meta-badges-row { gap: 3px; margin-bottom: 4px; }
+      html body.viewer .meta-badges-row .pill-badge { font-size: 10.5px; padding: 1px 6px; }
+      html body.viewer .meta-badges-row .meta-date { font-size: 10.5px; }
+      html body.viewer .sheet-grid, html body.viewer .sheet-main .sm-fill, html body.viewer .sheet-side { gap: 4px; margin-bottom: 0; }
+      html body.viewer .takeaway-block { padding: 5px 8px; }
+      html body.viewer .takeaway-header { margin-bottom: 2px; font-size: 11.5px; }
+      html body.viewer .takeaway-content, html body.viewer #dir-content, html body.viewer .m-text { font-size: 12.5px; }
+      html body.viewer .m-text { line-height: 1.4; }
+      html body.viewer .m-text.m-clamped { max-height: calc(1.4em * 3); }
+      html body.viewer .staff-act { margin-top: 2px; }
+      html body.viewer .m-more { padding: 0; font-size: 12px; }
+      html body.viewer .sheet-side .doc-block { padding: 4px 8px; }
     }
 
     /* ===== Mốc 117: bảng xem trước khi hút ý kiến ===== */
@@ -1900,7 +1931,7 @@
               <div class="tools-head" aria-hidden="true">Danh mục hệ thống</div>
               <button type="button" class="tools-item" role="menuitem" data-act="cat-manage" title="Xem tất cả chuyên đề và số hồ sơ; đổi tên hoặc gộp nhiều chuyên đề về một tên chuẩn">🏷️ Quản lý &amp; Gộp Chuyên đề</button>
               <button type="button" class="tools-item" role="menuitem" data-act="mtype-manage" title="Sửa, xóa các hình thức nguồn tự thêm">📋 Danh mục Hình thức nguồn</button>
-              <button type="button" class="tools-item" role="menuitem" data-act="du-migrate" title="Chuyển các nguồn đang thuộc Thành ủy nhưng tên có &quot;Đảng ủy UBND&quot; sang nhóm Đảng ủy UBND TP (chạy lại được bất cứ lúc nào)">🔀 Chuyển nhóm Đảng ủy UBND TP</button>
+              <button type="button" class="tools-item" role="menuitem" data-act="du-migrate" title="Chuyển các nguồn đang thuộc Thành ủy nhưng tên có &quot;Đảng ủy UBND&quot; sang nhóm Đảng ủy UBND (chạy lại được bất cứ lúc nào)">🔀 Chuyển nhóm Đảng ủy UBND</button>
             </div>
             <div class="tools-group" role="group" aria-label="Hỗ trợ &amp; Phát triển">
               <div class="tools-head" aria-hidden="true">Hỗ trợ &amp; Phát triển</div>
@@ -1959,7 +1990,7 @@
 
     <!-- CỘT 3: BÀN LÀM VIỆC CHI TIẾT -->
     <div class="col-workstation" id="workstation-container">
-      <div class="m-back" id="m-back"><button type="button" class="btn-action btn-outline" data-act="m-back">← Quay lại danh sách</button></div>
+      <div class="m-back" id="m-back"><button type="button" class="btn-action btn-outline" data-act="m-back">← Danh sách</button><span class="m-crumb" id="m-crumb"></span></div>
       <div class="paper-sheet" id="active-item-sheet"></div>
     </div>
   </div>
@@ -2026,7 +2057,7 @@
       'restore', 'restore-replace', 'restore-merge', 'import-open', 'import-ok', 'import-prompt', 'load-sample', 'wipe-open', 'wipe-backup', 'wipe-do', 'backup', 'export-go', 'seal-ok', 'restore-inet', 'inet-ok',
       'rename-dept', 'rename-save', 'toggle-public', 'public-export', 'public-export-go', 'viewer-open', 'path-auto', 'cat-manage', 'cat-apply', 'cat-alias-del', 'mtype-manage', 'mtype-save', 'src-edit', 'src-save', 'doc-del', 'doc-del-ok', 'attach-remove', 'pin-change', 'pin-change-ok', 'audit-open', 'audit-download', 'audit-clear', 'sess-del', 'sess-del-go', 'note-img-add', 'note-img-del', 'note-import', 'drive-edit', 'drive-save', 'drive-cancel', 'pin-ok', 'logout', 'lock-login', 'sched-sent', 'sched-sent-ok', 'sched-edit', 'sched-save', 'sched-clear', 'sched-confirm', 'sched-row-add', 'sched-row-del', 'toggle-priority', 'xl-open', 'xl-apply', 'notes-open', 'note-save', 'note-cancel', 'note-toggle', 'note-edit', 'note-del', 'note-export-doc', 'note-export-json', 'kpi-open', 'kpi-item', 'kpi-item-ok', 'kpi-plus', 'kpi-minus', 'kpi-del', 'kpi-cat', 'kpi-cat-add', 'kpi-cat-del', 'kpi-cat-save', 'kpi-back', 'kpi-doc', 'kpi-sent', 'kpi-sent-ok', 'kpi-unsent', 'kpi-reopen', 'kpi-auto', 'kpi-auto-apply', 'kpi-unprov', 'vault-show', 'vault-hide', 'vault-lock', 'vault-ok', 'vault-cancel', 'vault-form-unlock', 'vault-reveal', 'vault-admin', 'vault-change']);
 
-    const APP_VERSION = 'socongviec-3.28.0 (nền 5.53.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
+    const APP_VERSION = 'socongviec-3.29.0 (nền 5.54.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
     const SCHEMA = 5;                        // cấu trúc dữ liệu: 4 = source_* / delivery_type; 5 = thêm timeline (Nhật ký diễn biến)
     const PRE_KEY43 = 'SOCONGVIEC_V1_PRE_V43';  // bản dữ liệu nguyên vẹn trước khi gỡ Mã vụ việc (chỉ lưu khi đã có hồ sơ mang mã)
     const PRE_KEY42 = 'SOCONGVIEC_V1_PRE_V42';  // bản dữ liệu nguyên vẹn trước khi thêm Mã vụ việc (4.2)
@@ -2044,7 +2075,7 @@
     const PROGRESS = ['Chờ họp', 'Đang xử lý', 'Đã hoàn thành', 'Quá hạn'];
     const PROG_CLASS = { 'Chờ họp': 'prog-wait', 'Đang xử lý': 'prog-doing', 'Đã hoàn thành': 'prog-done', 'Quá hạn': 'prog-late' };
     const AGENCY_LABEL = { THANH_UY: 'Thành ủy Đà Nẵng', DANG_UY_UBND: 'Đảng ủy UBND thành phố Đà Nẵng', UBND: 'UBND thành phố Đà Nẵng' };
-    const AGENCY_SHORT = { THANH_UY: 'THÀNH ỦY', DANG_UY_UBND: 'ĐẢNG ỦY UBND TP', UBND: 'UBND TP' };
+    const AGENCY_SHORT = { THANH_UY: 'THÀNH ỦY', DANG_UY_UBND: 'ĐẢNG ỦY UBND', UBND: 'UBND TP' };
 
     /* ---------- Tiện ích ---------- */
     const $ = (s, r) => (r || document).querySelector(s);
@@ -2090,8 +2121,9 @@
     // Bản trước 4.0 dùng tên cũ (meeting_*, presentation_type): luôn đọc được cả hai, chỉ ghi ra tên mới.
     const alias = (r, n, o) => (r[n] !== undefined ? r[n] : r[o]);
     // Khối cơ quan là chuỗi tự do: hai mã sẵn có THANH_UY / UBND (giữ tương thích dữ liệu cũ), mọi cơ quan khác lưu bằng chính tên của nó.
-    const AGENCY_NAME = { THANH_UY: 'Thành ủy', DANG_UY_UBND: 'Đảng ủy UBND TP', UBND: 'UBND thành phố' };
-    const AGENCY_TAB = { THANH_UY: 'Thành ủy', DANG_UY_UBND: 'Đảng ủy UBND TP', UBND: 'UBND TP' };
+    const AGENCY_NAME = { THANH_UY: 'Thành ủy', DANG_UY_UBND: 'Đảng ủy UBND', UBND: 'UBND thành phố' };
+    const AGENCY_TAB = { THANH_UY: 'Thành ủy', DANG_UY_UBND: 'Đảng ủy UBND', UBND: 'UBND TP' };
+    const V_OPEN = new Set();   // Mốc 124: Chế độ Theo dõi: chỉ các nhóm người dùng tự bấm mở (mặc định rỗng = thu gọn tất cả, cả máy tính lẫn điện thoại)
     const STD_AG = ['THANH_UY', 'DANG_UY_UBND', 'UBND'];   // Mốc 123: ba nhóm cơ quan chuẩn
     function agKey(v) {
       const t = str(v).trim().replace(/\s+/g, ' ').slice(0, 120);
@@ -2107,8 +2139,8 @@
     const agName = k => AGENCY_NAME[k] || k;
     const agTab = k => AGENCY_TAB[k] || k;
     const agPrefix = k => (k === 'THANH_UY' ? 'TU' : (k === 'DANG_UY_UBND' ? 'DU' : (k === 'UBND' ? 'UB' : 'NG')));
-    const agLeader = k => (k === 'THANH_UY' ? 'Thường vụ Thành ủy' : (k === 'DANG_UY_UBND' ? 'Ban Thường vụ Đảng ủy UBND TP' : (k === 'UBND' ? 'Thường trực UBND TP' : 'Lãnh đạo cơ quan')));
-    const agBlock = k => (k === 'THANH_UY' ? 'Khối Thành ủy' : (k === 'DANG_UY_UBND' ? 'Khối Đảng ủy UBND TP' : (k === 'UBND' ? 'Khối UBND Thành phố' : k)));
+    const agLeader = k => (k === 'THANH_UY' ? 'Thường vụ Thành ủy' : (k === 'DANG_UY_UBND' ? 'Ban Thường vụ Đảng ủy UBND' : (k === 'UBND' ? 'Thường trực UBND TP' : 'Lãnh đạo cơ quan')));
+    const agBlock = k => (k === 'THANH_UY' ? 'Khối Thành ủy' : (k === 'DANG_UY_UBND' ? 'Khối Đảng ủy UBND' : (k === 'UBND' ? 'Khối UBND Thành phố' : k)));
     const agTone = k => (k === 'THANH_UY' ? { bg: '#FEF2F2', fg: '#DC2626', dot: '🔴', ico: '🏛️', cls: 'badge-tu' }
       : (k === 'DANG_UY_UBND' ? { bg: '#FFF7ED', fg: '#C2410C', dot: '🟠', ico: '🚩', cls: 'badge-du' }
       : (k === 'UBND' ? { bg: '#EFF6FF', fg: '#2563EB', dot: '🔵', ico: '🏢', cls: 'badge-ub' } : { bg: '#F5F3FF', fg: '#6D28D9', dot: '🟣', ico: '🏷️', cls: 'badge-ot' })));
@@ -2126,11 +2158,11 @@
       const hit = agencyKeys().find(k => [k, agName(k), agShort(k), agLabel(k), agTab(k)].some(x => fold(x) === f));
       return hit || agKey(t);
     }
-    // Mốc 123: tiêu đề / hình thức / tên nguồn có "Đảng ủy UBND" hoặc "Đảng ủy Ủy ban nhân dân" thì thuộc nhóm Đảng ủy UBND TP.
+    // Mốc 123: tiêu đề / hình thức / tên nguồn có "Đảng ủy UBND" hoặc "Đảng ủy Ủy ban nhân dân" thì thuộc nhóm Đảng ủy UBND.
     const DU_RE = /dang uy (ubnd|uy ban nhan dan)/;
     const duText = x => fold([x.source_title, x.meeting_title, x.source_type, x.meeting_type, x.agency_name].map(str).join(' '));
     function autoDangUy(type, x) { return ((!type || type === 'THANH_UY') && DU_RE.test(duText(x || {}))) ? 'DANG_UY_UBND' : type; }
-    // Chuyển các nguồn đang ở nhóm Thành ủy nhưng tên nguồn chứa "Đảng ủy UBND" (kèm hồ sơ của chúng) sang nhóm Đảng ủy UBND TP. Trả về số nguồn và số hồ sơ đã chuyển.
+    // Chuyển các nguồn đang ở nhóm Thành ủy nhưng tên nguồn chứa "Đảng ủy UBND" (kèm hồ sơ của chúng) sang nhóm Đảng ủy UBND. Trả về số nguồn và số hồ sơ đã chuyển.
     function reclassDangUy(sessions, items) {
       const ids = new Set();
       sessions.forEach(x => {
@@ -2145,8 +2177,8 @@
     function duMigrate() {
       const r = reclassDangUy(state.sessions, state.items);
       if (!r.s) return toast('Không có nguồn nào cần chuyển: chưa thấy nguồn thuộc Thành ủy mà tên chứa "Đảng ủy UBND".');
-      const ok = persist(true); audit('Chuyển nhóm cơ quan', `${r.s} nguồn, ${r.i} hồ sơ sang nhóm Đảng ủy UBND TP`);
-      refresh(); toast(`Đã chuyển ${r.s} nguồn (${r.i} hồ sơ) sang nhóm Đảng ủy UBND TP.` + (ok ? '' : ' (Chưa lưu được vào trình duyệt)'));
+      const ok = persist(true); audit('Chuyển nhóm cơ quan', `${r.s} nguồn, ${r.i} hồ sơ sang nhóm Đảng ủy UBND`);
+      refresh(); toast(`Đã chuyển ${r.s} nguồn (${r.i} hồ sơ) sang nhóm Đảng ủy UBND.` + (ok ? '' : ' (Chưa lưu được vào trình duyệt)'));
     }
     function normalizeSession(r) {
       const type = agKey(r.agency_type) || agKey(r.agency_name) || 'UBND';
@@ -2679,7 +2711,7 @@
 
     function renderStorageNote() {
       const n = $('#storage-note'); if (!n) return;
-      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = '🌐 Bản Theo dõi Chỉ đạo' + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${STAFF ? state.items.length : VIEWER_INFO.count} hồ sơ${STAFF ? ' (phạm vi của bạn)' : ''}` : '<br>Chưa mở Bản Theo dõi.'); return; }
+      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = '🌐 Bản Theo dõi Chỉ đạo · ' + esc(APP_VERSION) + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${STAFF ? state.items.length : VIEWER_INFO.count} hồ sơ${STAFF ? ' (phạm vi của bạn)' : ''}` : '<br>Chưa mở Bản Theo dõi.'); return; }
       if (GUEST) { n.className = 'storage-note'; n.innerHTML = '👁️ Chế độ tra cứu (chỉ xem)<br>Dữ liệu do quản trị viên cung cấp.'; return; }
       const last = lsGet(BACKUP_KEY);
       const stale = state.items.length > 0 && (!last || (Date.now() - Date.parse(last)) > 7 * 86400000);
@@ -2711,7 +2743,7 @@
         if (it.session_id !== cur) {
           cur = it.session_id;
           const s = sessById(cur), key = 'L:' + cur;
-          folded = state.collapsed.has(key);
+          folded = VIEWER ? !V_OPEN.has(key) : state.collapsed.has(key);
           h += `<div class="session-sticky-header" data-act="toggle-sess" data-key="${esc(key)}" role="button" aria-expanded="${!folded}" title="${folded ? 'Bấm để xổ danh sách' : 'Bấm để thu gọn danh sách'}">
             <span class="sh-arrow">${folded ? '▸' : '▾'}</span>
             <span class="sh-title">${isDocSession(s) ? '📜 ' : ''}${esc(s ? (FEAT_WORK ? (s.source_title || s.source_type) : s.source_type + ' — ' + fmtDate(s.source_date)) : cur)}${s && s.is_ad_hoc && !isDocSession(s) ? ' ⚡' : ''}</span>
@@ -2823,6 +2855,7 @@
           ${it.category ? `<span class="pill-badge pb-cat">${esc(it.category)}</span>` : ''}
           ${it.monitoring_dept ? `<span class="pill-badge pb-dept">${esc(it.monitoring_dept)}</span>` : ''}
           ${presPill(it)}
+          ${VIEWER ? progPill(it) + (it.reporting_agency ? `<span class="pill-badge pb-ag2" title="Cơ quan / đơn vị chủ trì">🏢 ${esc(it.reporting_agency)}</span>` : '') + (it.deadline ? `<span class="pill-badge pb-dl" title="Hạn hoàn thành">⏰ Hạn ${esc(fmtDate(it.deadline))}</span>` : '') : ''}
           ${it.priority ? '<span class="pill-badge pb-prio">⭐ Trọng tâm</span>' : ''}
           ${FEAT_WORK && isRecurring(it) ? '<span class="pill-badge pb-rec">🔁 Định kỳ</span>' : ''}
           ${conf ? '<span class="pill-badge pb-conf">🔒 Hồ sơ MẬT</span>' : ''}
@@ -4497,6 +4530,7 @@
     }
     function opsList(ops, key) { return ops.filter(o => o[key].trim()).map(o => `<div class="op-row"><div class="op-meta"><b>${esc(o.pb)}</b> · ${esc(o.ng)} · ${esc(o.tg)}</div><div class="op-text">${esc(o[key])}</div></div>`).join(''); }
     function viewerRender(it) {
+      { const mc = $('#m-crumb'), ss = sessById(it.session_id); if (mc) mc.textContent = (ss ? (ss.source_title || ss.source_type) : '') + ' › Mục ' + it.order; }   // Mốc 124: điện thoại: đường dẫn nằm cùng hàng với nút quay lại
       const live = LIVE ? (LIVE.get(it.id) || []) : null, can = !!(STAFF && stationUrl() && staffCan(it));
       const btn = (lb, key) => can ? `<div class="staff-act"><button type="button" class="staff-btn" data-act="staff-edit" data-f="${key}">${lb}</button></div>` : '';
       const fill = (sel, own, key, stationTxt, emptyHtml, lb, pre) => {
@@ -6824,7 +6858,7 @@ QUY TẮC TỪNG TRƯỜNG:
     }
     function viewerShow() { viewerCapture(); openLatestSession(); state.nav = { type: 'ALL', value: '' }; state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; viewerOpenGroup(); if (STAFF) scopeData(); state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; refresh(); staffUi(); liveLoad(); }
     // Mốc 123: Bản Theo dõi mở trang / đăng nhập xong thì THU GỌN tất cả các nhóm đợt họp / văn bản; bấm thanh tiêu đề nhóm nào mới xổ nhóm đó.
-    function viewerOpenGroup() { if (!VIEWER) return; const all = (VIEWER_FULL ? VIEWER_FULL.sessions : []).concat(state.sessions); all.forEach(x => state.collapsed.add('L:' + x.session_id)); }
+    function viewerOpenGroup() { if (!VIEWER) return; V_OPEN.clear(); const all = (VIEWER_FULL ? VIEWER_FULL.sessions : []).concat(state.sessions); all.forEach(x => state.collapsed.add('L:' + x.session_id)); }
     function viewerPick() { const f = $('#file-public'); if (f) { f.value = ''; f.click(); } }
     function viewerFile(file) {
       const rd = new FileReader();
@@ -6841,7 +6875,7 @@ QUY TẮC TỪNG TRƯỜNG:
     /* ---------- Sự kiện ---------- */
     const ACTIONS = {
       tab: el => { state.agency = el.dataset.v; refresh(); },
-      nav: el => { state.nav = { type: el.dataset.navType, value: el.dataset.navValue }; if (VIEWER && state.nav.type === 'SESSION') state.collapsed.delete('L:' + state.nav.value); if (state.view === 'dash') { state.view = 'list'; applyView(); } else refresh(); },
+      nav: el => { state.nav = { type: el.dataset.navType, value: el.dataset.navValue }; if (VIEWER && state.nav.type === 'SESSION') V_OPEN.add('L:' + state.nav.value); if (state.view === 'dash') { state.view = 'list'; applyView(); } else refresh(); },
       'pin-ok': pinOk, 'pin-cancel': () => { PIN_PENDING = null; closeModal2(); },
       'pin-change': openPinChange, 'pin-change-ok': savePinChange,
       'audit-open': openAudit, 'audit-download': downloadAudit, 'audit-clear': clearAudit,
@@ -6861,7 +6895,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'guide-open': () => openGuide('admin'), 'guide-tab': el => openGuide(el.dataset.t), 'lock-login': lockLogin, 'lock-guest': gotoGuest, 'logout': doLogout, 'goto-login': gotoLogin,
       'toggle-dash': () => { state.view = state.view === 'dash' ? 'list' : 'dash'; applyView(); },
       'dash-open': el => openFromDash(el.dataset.id),
-      'toggle-sess': el => { const k = el.dataset.key; state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); renderItemsList(); },
+      'toggle-sess': el => { const k = el.dataset.key; if (VIEWER) { V_OPEN.has(k) ? V_OPEN.delete(k) : V_OPEN.add(k); renderItemsList(); return; } state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); renderItemsList(); },
       'part-more': partMore, 'st-keygen': stKeyGen, 'st-keycopy': stKeyCopy, 'st-keycheck': stKeyCheck, 'm-back': () => { document.body.classList.remove('m-detail'); setTimeout(() => window.scrollTo(0, M_SCROLL || 0), 0); }, 'm-more': el => { const t = el.previousElementSibling; if (!t) return; const on = t.classList.toggle('m-clamped'); el.textContent = on ? 'Xem thêm ▼' : 'Thu gọn ▲'; }, 'station-open': openStation, 'station-test': stationTest, 'station-save': stationSave, 'station-pull': stationPull, 'station-pull-go': stationPullGo, 'staff-logout': staffOut, 'vl-login': vgLogin, 'staff-edit': staffEdit, 'du-migrate': duMigrate, 'staff-send': staffSend, 'part-edit': partEdit, 'part-save': partSave, 'part-cancel': partCancel, 'part-pick': partPick, 'toggle-sum': () => { const id = state.activeItemId; state.sumOpen.has(id) ? state.sumOpen.delete(id) : state.sumOpen.add(id); applySummary(); },
       'fs-settings': () => { syncTotal = 0; openFsSettings(); },
       'fs-pick': async () => {
@@ -7209,7 +7243,8 @@ QUY TẮC TỪNG TRƯỜNG:
         <li><b>Menu ⚙️ Dữ liệu &amp; Công cụ</b> chia 2 cột: bên trái <b>Báo cáo &amp; Nghiệp vụ</b> (KPI, In danh sách, Xuất CSV), <b>Danh mục hệ thống</b> (Chuyên đề, Hình thức nguồn), <b>Hỗ trợ &amp; Phát triển</b> (Hướng dẫn, Ghi chú để hoàn thiện); bên phải <b>Dữ liệu &amp; Đồng bộ</b> (Nạp JSON, Nhập Excel, Xuất bản Bản Theo dõi, Sao lưu, Khôi phục, ô Loại trừ hồ sơ MẬT) và <b>Bảo mật &amp; Quản trị</b> (Đổi PIN, Mật khẩu hồ sơ MẬT, Nhật ký thao tác, Thoát quyền Admin). Nút đỏ <b>🧹 Xóa trắng</b> nằm riêng ở đáy menu, có kẻ ngang ngăn cách.</li>
         <li><b>Phiếu chi tiết</b> chia 2 cột, mỗi cột 3 khung. <b>Trái</b> (nội dung, tham mưu): 📑 Tóm tắt nội dung / Bối cảnh → <b>💡 Vấn đề cần chú ý / Tham gia ý kiến</b> (ghi điểm vướng mắc, lưu ý pháp lý, đề xuất tham mưu của cá nhân; bấm <b>＋ Thêm nội dung</b> / <b>✏️ Sửa</b>; có khi in phiếu, <b>không</b> đưa vào Bản Theo dõi Chỉ đạo; hồ sơ MẬT không dùng khung này) → ⚖️ Nội dung chỉ đạo / Giao việc. <b>Phải</b> (thực hiện, lưu trữ): 📊 Theo dõi thực hiện (phía dưới đường kẻ đứt là 🗓️ Lịch báo cáo: đặt lịch, kỳ kế tiếp, ✅ Đã gửi kỳ này, mục KPI) → 📁 Thư mục &amp; File đính kèm (chưa kết nối thư mục gốc thì hiện đường dẫn tương đối chuẩn) → 🗓️ Nhật ký diễn biến (＋ Thêm mốc). Khung dài (Tóm tắt, Vấn đề cần chú ý, Chỉ đạo, Nhật ký diễn biến) có nút <b>⤢ Mở rộng</b>: hiện to giữa màn hình để đọc và sửa thoải mái (mọi nút vẫn dùng được); bấm <b>⤡ Thu nhỏ</b>, bấm vào nền tối hoặc nhấn <b>Esc</b> để thu về. Cửa sổ đủ cao (từ khoảng 920 px) thì cả phiếu <b>vừa một màn hình, không phải cuộn trang</b>, khung nào dài hơn thì cuộn bên trong khung; cửa sổ thấp hơn thì phiếu cuộn như thường. <b>Dòng cuối phiếu:</b> <b>Nguồn căn cứ</b> tự lấy từ tên nguồn (kỳ họp / đợt văn bản), số và ngày văn bản của mục, số thứ tự mục (VD "Giấy mời số 1999/GM-VP ngày 16/11/2026 … · văn bản số 16436/STC-TCĐT ngày 13/11/2026 · mục 2"), dùng cho cả hồ sơ nạp JSON, nhập tay và nhập Excel; <b>Mã định danh</b> lấy từ mã <code>id</code> trong file JSON (mã nguồn theo ngày + số thứ tự mục), <b>không phụ thuộc tên file</b> bạn đặt.</li>
         <li><b>Trạm cập nhật nghiệp vụ</b> (menu ⚙️): <b>🔗 Kết nối Trạm cập nhật nghiệp vụ</b> để dán địa chỉ Web App Google Apps Script; <b>🔄 Hút cập nhật từ Trạm nghiệp vụ</b> để xem trước và gộp ý kiến của cán bộ vào khung 💡 Vấn đề cần chú ý. Cán bộ đăng nhập ở Chế độ Theo dõi (🔑 Đăng nhập Cán bộ), bấm ✏️ Cập nhật để sửa cả 3 phần (Tóm tắt, Vấn đề cần chú ý, Nội dung chỉ đạo) của hồ sơ thuộc phòng ban / chuyên đề được giao; hút về có bảng xem trước. Chỉ dùng cho nội dung không mật.</li>
-        <li><b>Ba nhóm cơ quan (Mốc 123)</b>: thanh lọc có <b>Thành ủy</b>, <b>Đảng ủy UBND TP</b>, <b>UBND TP</b>. Nguồn thuộc Thành ủy mà tên có "Đảng ủy UBND" được chuyển sang nhóm Đảng ủy UBND TP (tự động một lần khi mở bản Admin; hoặc bấm ⚙️ &rarr; <b>🔀 Chuyển nhóm Đảng ủy UBND TP</b>). Ở Chế độ Theo dõi, các nhóm kỳ họp luôn <b>thu gọn</b> khi đăng nhập; bấm thanh tiêu đề nào mới xổ ra.</li>
+        <li><b>Bản Theo dõi gọn hơn (Mốc 124)</b>: khi đăng nhập, mọi nhóm kỳ họp đều <b>thu gọn</b> (máy tính lẫn điện thoại), bấm thanh tiêu đề mới xổ ra. Khung <b>Theo dõi thực hiện</b> được ẩn; tiến độ, cơ quan chủ trì và hạn nằm ngay trên dòng nhãn dưới tiêu đề. Nhóm thứ ba hiển thị là <b>Đảng ủy UBND</b>. Trên điện thoại, mở một hồ sơ là thấy đủ 3 thẻ gần như không phải cuộn.</li>
+        <li><b>Ba nhóm cơ quan (Mốc 123)</b>: thanh lọc có <b>Thành ủy</b>, <b>Đảng ủy UBND</b>, <b>UBND TP</b>. Nguồn thuộc Thành ủy mà tên có "Đảng ủy UBND" được chuyển sang nhóm Đảng ủy UBND (tự động một lần khi mở bản Admin; hoặc bấm ⚙️ &rarr; <b>🔀 Chuyển nhóm Đảng ủy UBND</b>). Ở Chế độ Theo dõi, các nhóm kỳ họp luôn <b>thu gọn</b> khi đăng nhập; bấm thanh tiêu đề nào mới xổ ra.</li>
         <li><b>Cập nhật theo từng thẻ (Mốc 122)</b>: Cán bộ theo dõi bấm <b>✏️ Cập nhật</b> ở thẻ nào thì hộp thoại chỉ có đúng ô của thẻ đó (nạp sẵn nội dung cũ của đơn vị). Gửi lên Trạm chỉ thay phần đó, hai phần còn lại giữ nguyên. Trạm bản 4 có tab <code>NhatKyThaoTac</code> ghi ai đăng nhập, ai cập nhật, khi nào (không ghi mật khẩu và nội dung).</li>
         <li><b>Đăng nhập bắt buộc và mã hóa gói</b>: mở link Chế độ Theo dõi phải đăng nhập (Lãnh đạo xem toàn bộ, chỉ xem; cán bộ chỉ thấy hồ sơ của phòng mình). Để mã hóa file <code>data_public.json</code>, vào 🔗 Kết nối Trạm cập nhật nghiệp vụ, bấm <b>🎲 Tạo khóa ngẫu nhiên</b>, <b>Lưu</b>, dán đúng khóa vào tab <code>CauHinh</code> của bảng tính Trạm, <b>Kiểm tra khóa trên Trạm</b>, rồi xuất bản lại gói. Nút <b>🚪 Đăng xuất</b> xóa phiên.</li>
         <li><b>Cán bộ đăng nhập</b> chỉ thấy hồ sơ thuộc phòng ban / chuyên đề được giao (số đếm và Tổng quan theo phạm vi đó); đăng xuất thì trở lại toàn bộ hồ sơ công khai. Trên điện thoại, Bản Theo dõi hiện danh sách trước, chạm một hồ sơ để xem phiếu, bấm <b>← Quay lại danh sách</b> để về.</li>
@@ -7322,7 +7357,7 @@ QUY TẮC TỪNG TRƯỜNG:
       ['#vl-user', '#vl-pass'].forEach(q => $(q).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); vgLogin(); } }));
       $('#search-box').placeholder = 'Tìm số văn bản, nội dung, đơn vị...';
     }
-    if (!VIEWER && !GUEST && !lsGet('HSQL_DU_MIG1')) { const mr = reclassDangUy(state.sessions, state.items); lsSet('HSQL_DU_MIG1', '1'); if (mr.s) { persist(true); audit('Chuyển nhóm cơ quan (tự động)', `${mr.s} nguồn, ${mr.i} hồ sơ sang nhóm Đảng ủy UBND TP`); setTimeout(() => toast(`Đã tự chuyển ${mr.s} nguồn (${mr.i} hồ sơ) sang nhóm Đảng ủy UBND TP.`), 600); } }
+    if (!VIEWER && !GUEST && !lsGet('HSQL_DU_MIG1')) { const mr = reclassDangUy(state.sessions, state.items); lsSet('HSQL_DU_MIG1', '1'); if (mr.s) { persist(true); audit('Chuyển nhóm cơ quan (tự động)', `${mr.s} nguồn, ${mr.i} hồ sơ sang nhóm Đảng ủy UBND`); setTimeout(() => toast(`Đã tự chuyển ${mr.s} nguồn (${mr.i} hồ sơ) sang nhóm Đảng ủy UBND.`), 600); } }
     openLatestSession();
     if (!GUEST && STORE_MODE === 'ls' && !lsGet(STORE_KEY)) { storageOK = false; }
     state.activeItemId = state.items.length ? getFilteredItems()[0].id : null;
