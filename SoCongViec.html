@@ -1701,6 +1701,13 @@
     .is-expanded .tl-ops { order: 0; margin-left: 0; }
     @media print { .blk-expand, .sheet-backdrop { display: none !important; } .paper-sheet { min-height: 0 !important; } .sheet-grid { display: block !important; } .sheet-side, .sheet-main, .sheet-side > .tl-card { overflow: visible !important; min-height: 0 !important; } }
 
+    /* ===== Mốc 121: màn hình đăng nhập bắt buộc ở Bản Theo dõi ===== */
+    .vlogin { background: #0F2A1C; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .vlogin .lock-card { max-width: 380px; }
+    .vlogin .vl-in { width: 100%; box-sizing: border-box; padding: 11px 12px; margin-bottom: 8px; font-size: 15px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; }
+    .vlogin .vl-in:focus { outline: 2px solid #2E6F40; border-color: #2E6F40; }
+    body.v-locked .main-workspace, body.v-locked header .top-controls, body.v-locked #sidebar { visibility: hidden; }
+
     /* ===== Mốc 120: Bản Theo dõi trên điện thoại: Master-Detail, header gọn, văn bản thu gọn ===== */
     .m-back { display: none; }
     .m-text { line-height: 1.55; }
@@ -1859,7 +1866,6 @@
       <button type="button" class="btn-action btn-outline viewer-print" data-act="print-list">🖨️ In danh sách</button>
       <span class="guest-badge hidden" id="guest-badge" title="Chế độ Khách: chỉ xem, không sửa được dữ liệu">👁️ Tra cứu hồ sơ</span>
       <button type="button" class="btn-action btn-outline viewer-exit hidden" id="viewer-exit" data-act="goto-login" title="Thoát Chế độ Theo dõi, quay về màn hình đăng nhập chính">🚪 Thoát</button>
-      <button type="button" class="btn-action btn-outline hidden" id="staff-btn" data-act="staff-login" title="Đăng nhập tài khoản cán bộ phòng ban để cập nhật ý kiến tham mưu">🔑 Đăng nhập Cán bộ</button>
       <span class="guest-badge hidden" id="staff-badge" title="Cán bộ đang đăng nhập"></span>
       <button type="button" class="btn-action btn-outline hidden" id="staff-out" data-act="staff-logout" title="Đăng xuất tài khoản cán bộ">🚪 Đăng xuất</button>
       <button class="btn-action btn-outline" id="fs-btn" data-act="fs-settings" title="Kết nối thư mục lưu trữ tài liệu trên máy chủ / ổ mạng LAN">📁 <span class="lbl-long">Chọn thư mục tài liệu</span><span class="lbl-short">Thư mục tài liệu</span></button>
@@ -1960,6 +1966,18 @@
       <div class="lock-hint">Quyền Khách tự động ẩn hồ sơ MẬT và không sửa được dữ liệu.</div>
     </div>
   </div>
+  <div class="lock-root vlogin hidden" id="vlogin" role="dialog" aria-modal="true" aria-label="Đăng nhập Hệ thống Theo dõi Chỉ đạo">
+    <div class="lock-card">
+      <div class="lock-ico">🔐</div>
+      <h2>Đăng nhập Hệ thống Theo dõi Chỉ đạo</h2>
+      <p id="vl-msg">Nhập tên đăng nhập và mật khẩu do văn phòng cấp.</p>
+      <input type="text" id="vl-user" class="vl-in vl-form" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <input type="password" id="vl-pass" class="vl-in vl-form" placeholder="Mật khẩu" autocomplete="current-password">
+      <div class="lock-err" id="vl-err" role="alert"></div>
+      <button type="button" class="btn-action btn-primary vl-form" id="vl-ok" data-act="vl-login">🔑 Đăng nhập</button>
+      <button type="button" class="btn-action btn-outline hidden" id="vl-pick" data-act="viewer-pick">📂 Chọn file data_public.json</button>
+    </div>
+  </div>
   <div class="toast-wrap" id="toast-wrap"></div>
   <datalist id="dl-dept"></datalist>
   <datalist id="dl-cat"></datalist>
@@ -1988,11 +2006,11 @@
     document.body.classList.toggle('guest', GUEST);
     document.body.classList.toggle('viewer', VIEWER);
     // Lớp phòng thủ thứ hai: dù nút bị ẩn, mọi thao tác ghi đều bị chặn ở chế độ Khách.
-    const GUEST_BLOCK = new Set(['station-open', 'station-test', 'station-save', 'station-pull', 'station-pull-go', 'part-edit', 'part-save', 'part-pick', 'quick', 'quick-save', 'edit', 'edit-directive', 'edit-summary', 'summary-save', 'edit-attn', 'attn-save', 'directive-save', 'delete', 'delete-ok', 'tl-add', 'tl-save', 'tl-edit', 'tl-del', 'tl-del-ok',
+    const GUEST_BLOCK = new Set(['st-keygen', 'st-keycopy', 'st-keycheck', 'station-open', 'station-test', 'station-save', 'station-pull', 'station-pull-go', 'part-edit', 'part-save', 'part-pick', 'quick', 'quick-save', 'edit', 'edit-directive', 'edit-summary', 'summary-save', 'edit-attn', 'attn-save', 'directive-save', 'delete', 'delete-ok', 'tl-add', 'tl-save', 'tl-edit', 'tl-del', 'tl-del-ok',
       'restore', 'restore-replace', 'restore-merge', 'import-open', 'import-ok', 'import-prompt', 'load-sample', 'wipe-open', 'wipe-backup', 'wipe-do', 'backup', 'export-go', 'seal-ok', 'restore-inet', 'inet-ok',
       'rename-dept', 'rename-save', 'toggle-public', 'public-export', 'public-export-go', 'viewer-open', 'path-auto', 'cat-manage', 'cat-apply', 'cat-alias-del', 'mtype-manage', 'mtype-save', 'src-edit', 'src-save', 'doc-del', 'doc-del-ok', 'attach-remove', 'pin-change', 'pin-change-ok', 'audit-open', 'audit-download', 'audit-clear', 'sess-del', 'sess-del-go', 'note-img-add', 'note-img-del', 'note-import', 'drive-edit', 'drive-save', 'drive-cancel', 'pin-ok', 'logout', 'lock-login', 'sched-sent', 'sched-sent-ok', 'sched-edit', 'sched-save', 'sched-clear', 'sched-confirm', 'sched-row-add', 'sched-row-del', 'toggle-priority', 'xl-open', 'xl-apply', 'notes-open', 'note-save', 'note-cancel', 'note-toggle', 'note-edit', 'note-del', 'note-export-doc', 'note-export-json', 'kpi-open', 'kpi-item', 'kpi-item-ok', 'kpi-plus', 'kpi-minus', 'kpi-del', 'kpi-cat', 'kpi-cat-add', 'kpi-cat-del', 'kpi-cat-save', 'kpi-back', 'kpi-doc', 'kpi-sent', 'kpi-sent-ok', 'kpi-unsent', 'kpi-reopen', 'kpi-auto', 'kpi-auto-apply', 'kpi-unprov', 'vault-show', 'vault-hide', 'vault-lock', 'vault-ok', 'vault-cancel', 'vault-form-unlock', 'vault-reveal', 'vault-admin', 'vault-change']);
 
-    const APP_VERSION = 'socongviec-3.25.0 (nền 5.50.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
+    const APP_VERSION = 'socongviec-3.26.0 (nền 5.51.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
     const SCHEMA = 5;                        // cấu trúc dữ liệu: 4 = source_* / delivery_type; 5 = thêm timeline (Nhật ký diễn biến)
     const PRE_KEY43 = 'SOCONGVIEC_V1_PRE_V43';  // bản dữ liệu nguyên vẹn trước khi gỡ Mã vụ việc (chỉ lưu khi đã có hồ sơ mang mã)
     const PRE_KEY42 = 'SOCONGVIEC_V1_PRE_V42';  // bản dữ liệu nguyên vẹn trước khi thêm Mã vụ việc (4.2)
@@ -2502,8 +2520,8 @@
         dept.set(i.monitoring_dept, (dept.get(i.monitoring_dept) || 0) + 1);
         cat.set(i.category, (cat.get(i.category) || 0) + 1);
       });
-      if (!(VIEWER && STAFF)) h += secHead('S:dept', 'Phòng ban theo dõi');   // Mốc 120: cán bộ chỉ xem phòng mình nên ẩn nhóm này
-      if (!(VIEWER && STAFF) && secOpen('S:dept')) {
+      if (!(VIEWER && STAFF && STAFF.vaiTro !== 'lanhdao')) h += secHead('S:dept', 'Phòng ban theo dõi');   // Mốc 120: cán bộ chỉ xem phòng mình nên ẩn nhóm này
+      if (!(VIEWER && STAFF && STAFF.vaiTro !== 'lanhdao') && secOpen('S:dept')) {
         [...dept.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi')).forEach(([d, n]) => {
           h += `<div class="tree-item${isActiveNav('DEPT', d)}" ${navAttr('DEPT', d)}><span class="lbl">${esc(d || '(Chưa phân)')}</span><span class="edit-pen" tabindex="0" role="button" data-act="rename-dept" data-dept="${esc(d)}" title="Đổi tên phòng này (cập nhật tất cả hồ sơ liên quan)">✏️</span><span class="tree-badge">${n}</span></div>`;
         });
@@ -4312,13 +4330,31 @@
     /* --- Admin: kết nối và hút ý kiến --- */
     let STATION_PENDING = [];
     function openStation() {
-      const cur = str(lsGet(STATION_KEY));
+      const cur = str(lsGet(STATION_KEY)), curKey = str(lsGet(PACK_KEY_LS));
       openModal(modalShell('🔗 Kết nối Trạm ý kiến Phòng ban (Google Sheets)',
-        `<p>Dán địa chỉ <b>Web App</b> của Google Apps Script (kết thúc bằng <code>/exec</code>). Cán bộ phòng ban đăng nhập ở Chế độ Theo dõi để gửi ý kiến; bạn hút về bằng <b>🔄 Hút ý kiến từ Trạm Phòng ban</b>.</p>
+        `<p>Dán địa chỉ <b>Web App</b> của Google Apps Script (kết thúc bằng <code>/exec</code>). Cán bộ và Lãnh đạo đăng nhập ở Bản Theo dõi; bạn hút ý kiến về bằng <b>🔄 Hút ý kiến từ Trạm Phòng ban</b>.</p>
          <div class="form-field"><label>Địa chỉ Web App</label><input type="text" id="st-url" value="${esc(cur)}" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
          <div class="field-hint" id="st-msg"></div>
-         <p class="field-hint">Địa chỉ này được nhúng vào <code>${PUBLIC_FILE}</code> khi xuất bản (cần xuất bản lại sau khi đổi). Chỉ dùng cho nội dung <b>không mật</b>: không ghi nội dung MẬT, Nội bộ vào bảng tính Trạm.</p>`,
-        '<button class="btn-action btn-outline" type="button" data-act="modal-close">Đóng</button><button class="btn-action btn-outline" type="button" data-act="station-test">Kiểm tra kết nối</button><button class="btn-action btn-primary" type="button" data-act="station-save">💾 Lưu</button>', true));
+         <div class="form-field" style="margin-top:12px"><label>🔐 Khóa bảo mật gói công khai (Passphrase)</label><input type="text" id="st-key" value="${esc(curKey)}" placeholder="Để trống = không mã hóa gói" autocomplete="off" spellcheck="false"></div>
+         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn-action btn-outline" type="button" data-act="st-keygen">🎲 Tạo khóa ngẫu nhiên</button><button class="btn-action btn-outline" type="button" data-act="st-keycopy">📋 Sao chép khóa</button><button class="btn-action btn-outline" type="button" data-act="st-keycheck">Kiểm tra khóa trên Trạm</button></div>
+         <div class="field-hint" id="st-keymsg"></div>
+         <p class="field-hint"><b>Bật mã hóa:</b> (1) bấm Tạo khóa ngẫu nhiên, (2) bấm Lưu, (3) dán <b>đúng khóa này</b> vào bảng tính Trạm, tab <code>CauHinh</code>, ô cột B của dòng <code>KhoaGiaiMa</code> (tab tự có sau lần gọi đầu của mã Trạm bản 3), (4) bấm Kiểm tra khóa trên Trạm, (5) xuất bản lại gói công khai. Khóa này lưu trên máy bạn và chỉ trả cho người đăng nhập đúng tài khoản. Để trống khóa thì gói <b>không</b> mã hóa.</p>
+         <p class="field-hint">Địa chỉ Trạm được ghi kèm trong <code>${PUBLIC_FILE}</code> (không mã hóa) để màn hình đăng nhập biết gọi về đâu. Chỉ dùng cho nội dung <b>không mật</b>.</p>`,
+        '<button class="btn-action btn-outline" type="button" data-act="modal-close">Đóng</button><button class="btn-action btn-outline" type="button" data-act="station-test">Kiểm tra kết nối</button><button class="btn-action btn-primary" type="button" data-act="station-save">💾 Lưu</button>', false));
+    }
+    function stKeyGen() { const b = crypto.getRandomValues(new Uint8Array(24)); $('#st-key').value = b64e(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); $('#st-keymsg').textContent = 'Đã tạo khóa mới. Bấm Lưu, rồi dán đúng khóa này vào tab CauHinh của bảng tính Trạm.'; }
+    async function stKeyCopy() { const v = $('#st-key').value.trim(), m = $('#st-keymsg'); if (!v) { m.textContent = 'Chưa có khóa.'; return; } try { await navigator.clipboard.writeText(v); m.textContent = '✓ Đã sao chép khóa.'; } catch (e) { $('#st-key').select(); m.textContent = 'Không tự sao chép được: khóa đã được chọn sẵn, bấm Ctrl+C.'; } }
+    async function stKeyCheck() {
+      const u = $('#st-url').value.trim(), k = $('#st-key').value.trim(), m = $('#st-keymsg');
+      if (!stationOk(u)) { m.textContent = '⚠ Nhập địa chỉ Web App ở trên trước.'; return; }
+      if (!k) { m.textContent = 'Chưa nhập khóa.'; return; }
+      m.textContent = 'Đang kiểm tra...';
+      try {
+        const d = await stationPost(u, { action: 'checkKey', adminKey: k });
+        if (!d || !d.ok) m.textContent = /không hợp lệ/i.test(str(d && d.message)) ? '⚠ Trạm chưa cập nhật mã bản 3 (Code.gs). Dán mã mới rồi triển khai Phiên bản mới.' : '⚠ ' + str(d && d.message);
+        else if (!d.enabled) m.textContent = '⚠ Trạm chưa có khóa: dán khóa vào tab CauHinh, ô cột B của dòng KhoaGiaiMa.';
+        else m.textContent = d.match ? '✓ Khóa khớp với khóa trên Trạm.' : '⚠ Khóa KHÔNG khớp với khóa đang có trên Trạm.';
+      } catch (e) { m.textContent = '⚠ ' + e.message; }
     }
     async function stationTest() {
       const u = $('#st-url').value.trim(), m = $('#st-msg');
@@ -4328,17 +4364,27 @@
       catch (e) { m.textContent = '⚠ ' + e.message; }
     }
     function stationSave() {
-      const u = $('#st-url').value.trim();
+      const u = $('#st-url').value.trim(), k = $('#st-key').value.trim();
       if (u && !stationOk(u)) { $('#st-msg').textContent = '⚠ Địa chỉ phải có dạng https://script.google.com/macros/s/…/exec'; return; }
-      lsSet(STATION_KEY, u); audit('Cấu hình Trạm ý kiến', u ? 'Đã lưu địa chỉ Web App' : 'Đã xóa địa chỉ');
-      closeModal(); toast(u ? 'Đã lưu kết nối Trạm ý kiến. Xuất bản lại gói công khai để Lãnh đạo / cán bộ thấy.' : 'Đã xóa kết nối Trạm ý kiến.');
+      if (k && (k.length < 16 || /\s/.test(k))) { $('#st-keymsg').textContent = '⚠ Khóa phải từ 16 ký tự trở lên và không có khoảng trắng (nên bấm Tạo khóa ngẫu nhiên).'; return; }
+      lsSet(STATION_KEY, u); lsSet(PACK_KEY_LS, k);
+      audit('Cấu hình Trạm ý kiến', (u ? 'Đã lưu địa chỉ Web App' : 'Đã xóa địa chỉ') + (k ? '; bật khóa mã hóa gói' : '; không mã hóa gói'));
+      closeModal(); toast(u ? 'Đã lưu kết nối Trạm.' + (k ? ' Nhớ dán khóa vào tab CauHinh rồi xuất bản lại gói.' : ' Xuất bản lại gói công khai để Lãnh đạo / cán bộ thấy.') : 'Đã xóa kết nối Trạm ý kiến.');
+    }
+    // Hút về: khi đã có khóa thì chứng minh bằng khóa của Admin (Trạm bản 3 không cho đọc danh sách ý kiến nếu chưa đăng nhập)
+    async function stationList(u) {
+      const k = str(lsGet(PACK_KEY_LS));
+      if (!k) return stationGet(u, 'list');
+      const d = await stationPost(u, { action: 'list', adminKey: k });
+      if (d && !d.ok && /không hợp lệ/i.test(str(d.message))) return stationGet(u, 'list');   // Trạm bản cũ
+      return d;
     }
     const ST_FIELDS = [['summary', 'ts', MK_SUM, 'Tóm tắt'], ['attention', 'yk', ST_MARK, 'Vấn đề cần chú ý'], ['directive', 'cd', MK_DIR, 'Nội dung chỉ đạo']];
     async function stationPull() {
       const u = stationUrl();
       if (!u) return toast('Chưa kết nối Trạm ý kiến. Mở ⚙️ → 🔗 Kết nối Trạm ý kiến Phòng ban.', true);
       toast('Đang hút ý kiến từ Trạm...');
-      let d; try { d = await stationGet(u, 'list'); } catch (e) { return toast('Không hút được: ' + e.message, true); }
+      let d; try { d = await stationList(u); } catch (e) { return toast('Không hút được: ' + e.message, true); }
       if (!d || !d.ok || !Array.isArray(d.items)) return toast('Trạm trả về dữ liệu không đúng' + (d && d.message ? ': ' + str(d.message) : '.'), true);
       const plan = [], miss = []; let skipped = 0, nOp = 0;
       d.items.forEach(g => {
@@ -4383,20 +4429,22 @@
     try { const sj = JSON.parse(sessionStorage.getItem(STAFF_KEY) || 'null'); if (sj && sj.username && sj.password) STAFF = sj; } catch (e) { /* bỏ qua */ }
     function staffUi() {
       if (!VIEWER) return;
-      const has = !!stationUrl();
-      $('#staff-btn').classList.toggle('hidden', !has || !!STAFF);
       $('#staff-badge').classList.toggle('hidden', !STAFF); $('#staff-out').classList.toggle('hidden', !STAFF);
+      $('#viewer-exit').classList.toggle('hidden', !!STAFF || !VG_LOCAL);
       document.body.classList.toggle('staff-in', !!STAFF);
-      if (STAFF) $('#staff-badge').textContent = `[${STAFF.hoTen} - ${STAFF.phongBan}]`;
+      if (STAFF) $('#staff-badge').textContent = `[${STAFF.hoTen} - ${STAFF.vaiTro === 'lanhdao' ? 'Lãnh đạo' : STAFF.phongBan}]`;
     }
     async function liveLoad() {
-      const u = stationUrl(); if (!u) return;
-      try { const d = await stationGet(u, 'list'); if (d && d.ok && Array.isArray(d.items)) LIVE = new Map(d.items.map(g => [str(g.maHoSo), stationOps(g)])); }
-      catch (e) { LIVE = null; }
+      const u = stationUrl(); if (!u || !STAFF) return;
+      try {
+        let d = await stationPost(u, { action: 'list', username: STAFF.username, password: STAFF.password });
+        if (d && !d.ok && /không hợp lệ/i.test(str(d.message))) d = await stationGet(u, 'list');   // Trạm bản cũ
+        if (d && d.ok && Array.isArray(d.items)) LIVE = new Map(d.items.map(g => [str(g.maHoSo), stationOps(g)]));
+      } catch (e) { LIVE = null; }
       if (state.activeItemId) renderWorkstation();
     }
     function staffCan(it) {
-      if (!STAFF || it.is_confidential || catIsMat(it.category)) return false;
+      if (!STAFF || STAFF.vaiTro === 'lanhdao' || it.is_confidential || catIsMat(it.category)) return false;   // Mốc 121: Lãnh đạo chỉ xem
       const fd = fold(it.monitoring_dept || ''), fp = fold(STAFF.phongBan || '');
       const deptOk = !!fp && !!fd && (fd.includes(fp) || fp.includes(fd));
       const all = fold('Tất cả'), cds = str(STAFF.chuyenDe).split(/[,;]/).map(x => fold(x.trim())).filter(Boolean);
@@ -4433,31 +4481,16 @@
       if (t.scrollHeight <= t.clientHeight + 2) { t.classList.remove('m-clamped'); return; }
       t.insertAdjacentHTML('afterend', '<button type="button" class="m-more" data-act="m-more">Xem thêm ▼</button>');
     }
-    function staffLogin() {
-      if (!stationUrl()) return toast('Bản Theo dõi này chưa kết nối Trạm ý kiến.', true);
-      openModal(modalShell('🔑 Đăng nhập Cán bộ',
-        `<p class="field-hint" style="margin-top:0">Dùng tài khoản do văn phòng cấp để cập nhật ý kiến tham mưu cho hồ sơ thuộc phòng ban / chuyên đề được giao.</p>
-         <div class="form-field"><label>Tên đăng nhập</label><input type="text" id="sf-user" autocomplete="username"></div>
-         <div class="form-field" style="margin-top:8px"><label>Mật khẩu</label><input type="password" id="sf-pass" autocomplete="current-password"></div>
-         <div class="field-hint" id="sf-msg"></div>`,
-        '<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button><button class="btn-action btn-primary" type="button" data-act="staff-do">🔑 Đăng nhập</button>', true));
-      ['#sf-user', '#sf-pass'].forEach(q => $(q).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); staffDo(); } }));
-    }
-    async function staffDo() {
-      const un = $('#sf-user').value.trim(), pw = $('#sf-pass').value, m = $('#sf-msg');
-      if (!un || !pw) { m.textContent = 'Hãy nhập tên đăng nhập và mật khẩu.'; return; }
-      m.textContent = 'Đang đăng nhập...';
+    /* ===== Mốc 121: bắt buộc đăng nhập ở Bản Theo dõi; gói công khai mã hóa AES-GCM 256-bit ===== */
+    function staffOut() {   // Đăng xuất: xóa phiên (sessionStorage) và dữ liệu trong bộ nhớ, tải lại để về màn hình đăng nhập
       try {
-        const d = await stationPost(stationUrl(), { action: 'login', username: un, password: pw });
-        if (!d || !d.ok || !d.user) { m.textContent = '⚠ ' + str(d && d.message || 'Đăng nhập không thành công.'); return; }
-        STAFF = { username: str(d.user.username), password: pw, hoTen: str(d.user.hoTen), phongBan: str(d.user.phongBan), chuyenDe: str(d.user.chuyenDe) };
-        try { sessionStorage.setItem(STAFF_KEY, JSON.stringify(STAFF)); } catch (e) { /* bỏ qua */ }
-        closeModal(); toast('Đã đăng nhập: ' + STAFF.hoTen); viewerScope();
-      } catch (e) { m.textContent = '⚠ ' + e.message; }
-    }
-    function staffOut() {
-      STAFF = null; try { sessionStorage.removeItem(STAFF_KEY); } catch (e) { /* bỏ qua */ }
-      toast('Đã đăng xuất.'); viewerScope();
+        sessionStorage.removeItem(STAFF_KEY);
+        const t = sessionStorage.getItem(VIEWER_PACK_KEY); let enc = false; try { enc = isPackEnv(JSON.parse(t)); } catch (e) { /* bỏ qua */ }
+        if (t && !enc) sessionStorage.removeItem(VIEWER_PACK_KEY);
+      } catch (e) { /* bỏ qua */ }
+      STAFF = null; LIVE = null; VIEWER_FULL = null; state.items = []; state.sessions = []; state.activeItemId = null;
+      document.body.classList.add('v-locked'); $('#vlogin').classList.remove('hidden');
+      location.reload();
     }
     function staffEdit() {
       const it = itemById(state.activeItemId); if (!it || !STAFF || !staffCan(it)) return;
@@ -5450,7 +5483,7 @@ QUY TẮC TỪNG TRƯỜNG:
       const R = { errors: [], shape: '', mode, newSessions: [], sessionUpdates: [], adds: [], overs: [], dup: 0, bad: 0, tlAdded: 0, matPlain: 0, sched: 0, dirMoved: 0, total: 0, preview: [], noSession: 0, conflict: 0, conf: 0, toConf: 0, needTarget: false, sessionIds: new Set(), sessionInfo: null };
       let d, sh;
       const xinfo = {};
-      try { d = extractJSON(text, xinfo); if (isPublicPack(d)) throw new Error('Đây là Bản Theo dõi Chỉ đạo (data_public.json), dùng để xem chứ không dùng để nạp vào dữ liệu làm việc. Muốn xem gói này: mở ứng dụng ở màn hình khóa và bấm "🌐 Mở Bản Theo dõi Chỉ đạo". Muốn nạp dữ liệu: chọn file JSON trích xuất từ văn bản, hoặc file sao lưu qua ♻️ Khôi phục dữ liệu.'); if (d && d.sealed) throw new Error('Đây là gói chuyển máy đã mã hóa. Hãy dùng ♻️ Khôi phục dữ liệu (chọn Gộp hoặc Thay thế) để nhập mật khẩu giải mã.'); sh = detectShape(d); } catch (e) { R.errors.push(e.message); return R; }
+      try { d = extractJSON(text, xinfo); if (isPublicPack(d) || isPackEnv(d)) throw new Error('Đây là Bản Theo dõi Chỉ đạo (data_public.json), dùng để xem chứ không dùng để nạp vào dữ liệu làm việc. Muốn xem gói này: mở ứng dụng ở màn hình khóa và bấm "🌐 Mở Bản Theo dõi Chỉ đạo". Muốn nạp dữ liệu: chọn file JSON trích xuất từ văn bản, hoặc file sao lưu qua ♻️ Khôi phục dữ liệu.'); if (d && d.sealed) throw new Error('Đây là gói chuyển máy đã mã hóa. Hãy dùng ♻️ Khôi phục dữ liệu (chọn Gộp hoặc Thay thế) để nhập mật khẩu giải mã.'); sh = detectShape(d); } catch (e) { R.errors.push(e.message); return R; }
       R.shape = sh.shape; R.total = sh.ri.length; R.salvaged = !!xinfo.salvaged;
       const smap = new Map(state.sessions.map(s => [s.session_id, s]));
       let fixedSid = '';
@@ -6062,6 +6095,7 @@ QUY TẮC TỪNG TRƯỜNG:
         try { d = JSON.parse(rd.result); } catch (e) { return toast('File không phải JSON hợp lệ.', true); }
         if (Array.isArray(d) && !d.length) d = { sessions: [], items: [] };   // file rỗng [] = bộ dữ liệu trống hợp lệ
         if (!d || !Array.isArray(d.sessions) || !Array.isArray(d.items)) return toast('Không phải file sao lưu của phần mềm (thiếu "sessions" hoặc "items").', true);
+        if (isPackEnv(d)) return toast('Đây là Bản Theo dõi đã mã hóa (data_public.json): mở bằng đuôi ?mode=viewer và đăng nhập để xem, không dùng để khôi phục.', true);
         if (isPublicPack(d)) return publicPackFound(rd.result, d);   // Bản Theo dõi Chỉ đạo: không khôi phục vào dữ liệu làm việc
         if (d.sealed) return sealAsk(d, file.name, title);   // gói chuyển máy mã hóa: hỏi mật khẩu giải mã trước
         showRestore(d, file.name, title);
@@ -6588,17 +6622,22 @@ QUY TẮC TỪNG TRƯỜNG:
       openModal(modalShell('☁️ Xuất Bản Theo dõi Chỉ đạo',
         `<p>Gói <b>${PUBLIC_FILE}</b> gồm <b>${pub}</b> hồ sơ đã đánh dấu <b>🌐 Công khai</b>. Không đưa vào gói: <b>${conf}</b> hồ sơ MẬT và <b>${state.items.length - pub - conf}</b> hồ sơ nội bộ không công khai (kể cả hồ sơ thuộc chuyên đề 🔒 Nội bộ / Mật).</p>
          <p class="field-hint">Mỗi hồ sơ chỉ giữ: thông tin văn bản, nội dung tóm tắt và chỉ đạo, tiến độ, hạn, cơ quan chủ trì / phối hợp, link Google Drive (nhật ký diễn biến vẫn nằm trong gói nhưng Bản Theo dõi không hiển thị). <b>Có thêm</b>: 💡 Vấn đề cần chú ý / Tham gia ý kiến (nội dung bạn ghi ở khung này sẽ hiện cho Lãnh đạo; hồ sơ MẬT và chuyên đề Nội bộ / Mật không bao giờ vào gói). <b>Đã bỏ</b>: KPI, chuyên viên phụ trách, trọng tâm, đường dẫn ổ đĩa, tên file đính kèm, ghi chú nội bộ trong nhật ký.</p>
-         <div class="cm-sub">Cách đưa cho Lãnh đạo:</div>
+         ${str(lsGet(PACK_KEY_LS)) ? '<p class="field-hint">🔐 Gói sẽ được <b>mã hóa AES-GCM 256-bit</b> bằng khóa đã lưu ở 🔗 Kết nối Trạm ý kiến Phòng ban; người mở phải đăng nhập mới giải mã được.</p>' : '<p class="modal-warn">⚠ Gói chưa mã hóa: ai tải được file trên GitHub đều đọc được. Mở 🔗 Kết nối Trạm ý kiến Phòng ban để bật khóa mã hóa.</p>'}<div class="cm-sub">Cách đưa cho Lãnh đạo:</div>
          <ol class="gd-ol"><li><b>Qua web nội bộ</b>: đặt <code>${PUBLIC_FILE}</code> cạnh file ứng dụng trên máy chủ, gửi đường dẫn có đuôi <code>?mode=viewer</code>; mỗi lần xuất bản lại chỉ cần chép đè file.</li>
          <li><b>Gửi file</b>: gửi kèm file ứng dụng và <code>${PUBLIC_FILE}</code>; Lãnh đạo bấm đúp file ứng dụng, ở màn hình khóa bấm <b>🌐 Mở Bản Theo dõi Chỉ đạo</b>, rồi bấm <b>📂 Mở Bản Theo dõi</b> và chọn file <code>${PUBLIC_FILE}</code> (không cần mã PIN).</li></ol>
          ${pub ? '' : '<p class="modal-warn">Chưa có hồ sơ nào được đánh dấu Công khai. Bấm "🌐 Công khai cho Lãnh đạo" trên phiếu, hoặc tích ô trong form Thêm / Sửa hồ sơ.</p>'}`,
         `<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button>${pub ? '<button class="btn-action btn-primary" type="button" data-act="public-export-go">☁️ Xuất bản gói</button>' : ''}`, true));
     }
-    function publicExportGo() {
+    async function publicExportGo() {
       const p = publicPack(); if (!p.items.length) return;
-      download(PUBLIC_FILE, 'application/json;charset=utf-8', JSON.stringify(p, null, 2));
-      audit('Xuất Bản Theo dõi Chỉ đạo', `${p.items.length} hồ sơ công khai`); closeModal();
-      toast(`Đã xuất bản ${PUBLIC_FILE}: ${p.items.length} hồ sơ công khai (không có hồ sơ MẬT).`);
+      const key = str(lsGet(PACK_KEY_LS)); let out = p;
+      if (key) {
+        if (!cryptoOK()) return toast('Không mã hóa được ở địa chỉ này (cần https hoặc mở trực tiếp file). Mở ứng dụng bằng file trên máy rồi xuất bản.', true);
+        try { out = await packEncrypt(p, key, stationUrl()); } catch (e) { return toast('Mã hóa không thành công: ' + str(e && e.message), true); }
+      }
+      download(PUBLIC_FILE, 'application/json;charset=utf-8', JSON.stringify(out, null, 2));
+      audit('Xuất Bản Theo dõi Chỉ đạo', `${p.items.length} hồ sơ công khai${key ? ' (đã mã hóa)' : ' (CHƯA mã hóa)'}`); closeModal();
+      toast(`Đã xuất bản ${PUBLIC_FILE}: ${p.items.length} hồ sơ công khai (không có hồ sơ MẬT)${key ? ', đã mã hóa AES-GCM' : ', chưa mã hóa'}.`);
     }
     // Khôi phục / nạp nhầm Bản Theo dõi ở chế độ quản trị: không ghi vào dữ liệu làm việc, mở chế độ Lãnh đạo thay vì đó.
     let PUBLIC_PENDING = '';
@@ -6617,26 +6656,106 @@ QUY TẮC TỪNG TRƯỜNG:
     // Chế độ Lãnh đạo: dữ liệu CHỈ lấy từ Bản Theo dõi (không đọc dữ liệu làm việc trong trình duyệt), lọc lại Công khai + không MẬT, không ghi gì.
     let VIEWER_INFO = null;
     let VIEWER_FULL = null;
-    function loadPublicPack(d, src) {
+    function loadPublicPack(d, src, station) {
       if (!isPublicPack(d) || !Array.isArray(d.sessions) || !Array.isArray(d.items)) return false;
       const n = normalizeAll(d.sessions, d.items.filter(i => i && i.public === true && i.is_confidential !== true));
       state.sessions = n.sessions; state.items = n.items.filter(i => i.public && !i.is_confidential); guestScrub();
-      VIEWER_INFO = { src, at: str(d.system_info.exported_at).slice(0, 10), count: state.items.length, station: str(d.system_info.station_url) };
+      VIEWER_INFO = { src, at: str(d.system_info.exported_at).slice(0, 10), count: state.items.length, station: str(station || d.system_info.station_url) };
       VIEWER_FULL = { sessions: state.sessions.slice(), items: state.items.slice() };   // Mốc 120: bản đầy đủ để lọc theo cán bộ rồi khôi phục khi đăng xuất
       return true;
     }
-    async function viewerBoot() {
-      try { const t = sessionStorage.getItem(VIEWER_PACK_KEY); if (t && loadPublicPack(JSON.parse(t), 'file')) return true; } catch (e) { /* bỏ qua */ }
-      if (/^https?:$/.test(location.protocol)) {
-        try { const r = await fetch(PUBLIC_FILE, { cache: 'no-store' }); if (r.ok && loadPublicPack(await r.json(), PUBLIC_FILE)) return true; } catch (e) { /* không có gói cạnh ứng dụng */ }
-      }
-      return false;
+    /* --- Mã hóa gói: PBKDF2-SHA256 (200.000 vòng) -> AES-GCM 256-bit; phong bì { encrypted, iv, salt, ciphertext, station_url } --- */
+    const PACK_KEY_LS = 'HSQL_PACK_KEY', PACK_ITER = 200000;
+    const isPackEnv = d => !!(d && d.encrypted === true && typeof d.salt === 'string' && typeof d.iv === 'string' && typeof d.ciphertext === 'string');
+    async function packDerive(pass, salt, iter) {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     }
+    async function packEncrypt(obj, pass, station) {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await packDerive(pass, salt, PACK_ITER), new TextEncoder().encode(JSON.stringify(obj)));
+      return { encrypted: true, v: 1, alg: 'AES-GCM-256', kdf: 'PBKDF2-SHA256', iter: PACK_ITER, salt: b64e(salt), iv: b64e(iv), ciphertext: b64e(new Uint8Array(ct)), station_url: station || '', exported_at: str(obj.system_info && obj.system_info.exported_at) };
+    }
+    async function packDecrypt(env, pass) {
+      const iter = Math.min(Math.max(Number(env.iter) || PACK_ITER, 1000), 1000000);
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(env.iv) }, await packDerive(pass, b64d(env.salt), iter), b64d(env.ciphertext));
+      return JSON.parse(new TextDecoder().decode(pt));
+    }
+
+    /* --- Cổng đăng nhập: chưa đăng nhập thì không nạp, không hiển thị bất kỳ hồ sơ nào --- */
+    let VG = { raw: null, src: '' }, VG_TRIED = false, VG_LOCAL = false;
+    const VG_MSG = {
+      nokey: 'Trạm chưa có khóa giải mã gói. Hãy báo văn phòng (Admin) dán khóa vào tab CauHinh của bảng tính Trạm.',
+      nocrypto: 'Trình duyệt không giải mã được ở địa chỉ này (cần đường dẫn https hoặc mở trực tiếp file).',
+      badkey: 'Không giải mã được gói: khóa trên Trạm không khớp khóa lúc xuất bản. Hãy báo văn phòng xuất bản lại hoặc sửa khóa.',
+      bad: 'Gói dữ liệu bị hỏng hoặc không đúng định dạng.', noraw: 'Chưa có gói dữ liệu.'
+    };
+    const vgStation = () => str(VG.raw && (VG.raw.station_url || (VG.raw.system_info && VG.raw.system_info.station_url)));
+    async function viewerBoot() {
+      try { const t = sessionStorage.getItem(VIEWER_PACK_KEY); if (t) { const d = JSON.parse(t); if (isPackEnv(d) || isPublicPack(d)) VG = { raw: d, src: 'file' }; } } catch (e) { /* bỏ qua */ }
+      if (!VG.raw && /^https?:$/.test(location.protocol)) {
+        try { const r = await fetch(PUBLIC_FILE, { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (isPackEnv(d) || isPublicPack(d)) VG = { raw: d, src: PUBLIC_FILE }; } } catch (e) { /* không có gói cạnh ứng dụng */ }
+      }
+      if (STAFF && VG.raw && !VG_TRIED) {   // còn phiên trong tab này: mở lại không hỏi mật khẩu
+        VG_TRIED = true;
+        const r = await vgOpen(STAFF); if (r === 'ok') return;
+        STAFF = null; try { sessionStorage.removeItem(STAFF_KEY); } catch (e) { /* bỏ qua */ }
+      }
+      vgShowForm();
+    }
+    function vgShowForm(msg) {
+      document.body.classList.add('v-locked'); const root = $('#vlogin'); root.classList.remove('hidden');
+      const raw = VG.raw, st = vgStation(), showForm = on => root.querySelectorAll('.vl-form').forEach(e => e.classList.toggle('hidden', !on));
+      $('#vl-pick').classList.add('hidden'); $('#vl-err').textContent = '';
+      if (!raw) {
+        showForm(false); $('#vl-pick').classList.remove('hidden');
+        $('#vl-msg').textContent = /^https?:$/.test(location.protocol) ? 'Chưa tải được gói dữ liệu. Hãy thử lại sau hoặc báo văn phòng.' : 'Chọn file data_public.json do văn phòng gửi để bắt đầu.';
+        return;
+      }
+      if (!st || !stationOk(st)) {
+        if (VG.src === 'file' && !isPackEnv(raw)) { vgLocal(); return; }   // gói thô do chính chủ mở từ file, chưa có Trạm: chỉ xem tại máy
+        showForm(false); $('#vl-msg').textContent = 'Bản Theo dõi này chưa kết nối Trạm đăng nhập nên chưa mở được. Hãy báo văn phòng (Admin) xuất bản lại sau khi kết nối Trạm ý kiến.';
+        return;
+      }
+      showForm(true); $('#vl-msg').textContent = 'Nhập tên đăng nhập và mật khẩu do văn phòng cấp.'; $('#vl-err').textContent = msg || '';
+      setTimeout(() => { const u = $('#vl-user'); if (u) u.focus(); }, 30);
+    }
+    function vgLocal() {
+      loadPublicPack(VG.raw, 'file', ''); VG_LOCAL = true;
+      document.body.classList.remove('v-locked'); $('#vlogin').classList.add('hidden'); viewerShow();
+    }
+    async function vgOpen(sess) {
+      const raw = VG.raw; if (!raw) return 'noraw';
+      let pack = raw;
+      if (isPackEnv(raw)) {
+        if (!sess.khoa) return 'nokey';
+        if (!cryptoOK()) return 'nocrypto';
+        try { pack = await packDecrypt(raw, sess.khoa); } catch (e) { return 'badkey'; }
+      }
+      if (!loadPublicPack(pack, VG.src, vgStation())) return 'bad';
+      STAFF = sess; try { sessionStorage.setItem(STAFF_KEY, JSON.stringify(STAFF)); } catch (e) { /* bỏ qua */ }
+      document.body.classList.remove('v-locked'); $('#vlogin').classList.add('hidden');
+      viewerShow(); return 'ok';
+    }
+    async function vgLogin() {
+      const un = $('#vl-user').value.trim(), pw = $('#vl-pass').value, err = $('#vl-err'), btn = $('#vl-ok');
+      if (!un || !pw) { err.textContent = 'Hãy nhập tên đăng nhập và mật khẩu.'; return; }
+      err.textContent = 'Đang đăng nhập...'; btn.disabled = true;
+      try {
+        const d = await stationPost(vgStation(), { action: 'login', username: un, password: pw });
+        if (!d || !d.ok || !d.user) { err.textContent = '⚠ ' + str(d && d.message || 'Đăng nhập không thành công.'); return; }
+        const sess = { username: str(d.user.username), password: pw, hoTen: str(d.user.hoTen), phongBan: str(d.user.phongBan), chuyenDe: str(d.user.chuyenDe), vaiTro: d.user.vaiTro === 'lanhdao' ? 'lanhdao' : 'canbo', khoa: str(d.khoa) };
+        const r = await vgOpen(sess);
+        if (r === 'ok') { $('#vl-pass').value = ''; err.textContent = ''; return; }
+        err.textContent = '⚠ ' + (VG_MSG[r] || VG_MSG.bad);
+      } catch (e) { err.textContent = '⚠ ' + e.message; } finally { btn.disabled = false; }
+    }
+
     /* Mốc 120: cán bộ đăng nhập chỉ thấy hồ sơ thuộc phạm vi được giao (staffCan); đăng xuất thì trở lại toàn bộ hồ sơ công khai */
     function viewerCapture() { if (VIEWER && !VIEWER_FULL) VIEWER_FULL = { sessions: state.sessions.slice(), items: state.items.slice() }; }
     function scopeData() {
       if (!VIEWER || !VIEWER_FULL) return;
-      const its = STAFF ? VIEWER_FULL.items.filter(staffCan) : VIEWER_FULL.items.slice(), sids = new Set(its.map(i => i.session_id));
+      const its = STAFF && STAFF.vaiTro !== 'lanhdao' ? VIEWER_FULL.items.filter(staffCan) : VIEWER_FULL.items.slice(), sids = new Set(its.map(i => i.session_id));
       state.items = its; state.sessions = VIEWER_FULL.sessions.filter(x => sids.has(x.session_id));
     }
     function viewerScope() {
@@ -6656,10 +6775,9 @@ QUY TẮC TỪNG TRƯỜNG:
       rd.onerror = () => toast('Không đọc được file.', true);
       rd.onload = () => {
         let d; try { d = JSON.parse(rd.result); } catch (e) { return toast('File không phải JSON hợp lệ.', true); }
-        if (!isPublicPack(d)) return toast('Đây không phải Bản Theo dõi Chỉ đạo (data_public.json). Chế độ Lãnh đạo chỉ mở được gói đã xuất bản.', true);
-        if (!loadPublicPack(d, 'file')) return toast('Bản Theo dõi bị hỏng.', true);
-        try { sessionStorage.setItem(VIEWER_PACK_KEY, rd.result); } catch (e) { /* gói lớn: chỉ xem trong lần mở này */ }
-        viewerShow(); toast(`Đã mở Bản Theo dõi: ${state.items.length} hồ sơ.`);
+        if (!isPackEnv(d) && !isPublicPack(d)) return toast('Đây không phải Bản Theo dõi Chỉ đạo (data_public.json).', true);
+        VG = { raw: d, src: 'file' }; try { sessionStorage.setItem(VIEWER_PACK_KEY, rd.result); } catch (e) { /* gói lớn: chỉ dùng trong lần mở này */ }
+        vgShowForm();
       };
       rd.readAsText(file, 'utf-8');
     }
@@ -6688,7 +6806,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'toggle-dash': () => { state.view = state.view === 'dash' ? 'list' : 'dash'; applyView(); },
       'dash-open': el => openFromDash(el.dataset.id),
       'toggle-sess': el => { const k = el.dataset.key; state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k); saveUI(); renderItemsList(); },
-      'part-more': partMore, 'm-back': () => { document.body.classList.remove('m-detail'); setTimeout(() => window.scrollTo(0, M_SCROLL || 0), 0); }, 'm-more': el => { const t = el.previousElementSibling; if (!t) return; const on = t.classList.toggle('m-clamped'); el.textContent = on ? 'Xem thêm ▼' : 'Thu gọn ▲'; }, 'station-open': openStation, 'station-test': stationTest, 'station-save': stationSave, 'station-pull': stationPull, 'station-pull-go': stationPullGo, 'staff-login': staffLogin, 'staff-do': staffDo, 'staff-logout': staffOut, 'staff-edit': staffEdit, 'staff-send': staffSend, 'part-edit': partEdit, 'part-save': partSave, 'part-cancel': partCancel, 'part-pick': partPick, 'toggle-sum': () => { const id = state.activeItemId; state.sumOpen.has(id) ? state.sumOpen.delete(id) : state.sumOpen.add(id); applySummary(); },
+      'part-more': partMore, 'st-keygen': stKeyGen, 'st-keycopy': stKeyCopy, 'st-keycheck': stKeyCheck, 'm-back': () => { document.body.classList.remove('m-detail'); setTimeout(() => window.scrollTo(0, M_SCROLL || 0), 0); }, 'm-more': el => { const t = el.previousElementSibling; if (!t) return; const on = t.classList.toggle('m-clamped'); el.textContent = on ? 'Xem thêm ▼' : 'Thu gọn ▲'; }, 'station-open': openStation, 'station-test': stationTest, 'station-save': stationSave, 'station-pull': stationPull, 'station-pull-go': stationPullGo, 'staff-logout': staffOut, 'vl-login': vgLogin, 'staff-edit': staffEdit, 'staff-send': staffSend, 'part-edit': partEdit, 'part-save': partSave, 'part-cancel': partCancel, 'part-pick': partPick, 'toggle-sum': () => { const id = state.activeItemId; state.sumOpen.has(id) ? state.sumOpen.delete(id) : state.sumOpen.add(id); applySummary(); },
       'fs-settings': () => { syncTotal = 0; openFsSettings(); },
       'fs-pick': async () => {
         const inp = $('#fs-base'); if (inp) applyBase(inp.value);
@@ -7035,6 +7153,7 @@ QUY TẮC TỪNG TRƯỜNG:
         <li><b>Menu ⚙️ Dữ liệu &amp; Công cụ</b> chia 2 cột: bên trái <b>Báo cáo &amp; Nghiệp vụ</b> (KPI, In danh sách, Xuất CSV), <b>Danh mục hệ thống</b> (Chuyên đề, Hình thức nguồn), <b>Hỗ trợ &amp; Phát triển</b> (Hướng dẫn, Ghi chú để hoàn thiện); bên phải <b>Dữ liệu &amp; Đồng bộ</b> (Nạp JSON, Nhập Excel, Xuất bản Bản Theo dõi, Sao lưu, Khôi phục, ô Loại trừ hồ sơ MẬT) và <b>Bảo mật &amp; Quản trị</b> (Đổi PIN, Mật khẩu hồ sơ MẬT, Nhật ký thao tác, Thoát quyền Admin). Nút đỏ <b>🧹 Xóa trắng</b> nằm riêng ở đáy menu, có kẻ ngang ngăn cách.</li>
         <li><b>Phiếu chi tiết</b> chia 2 cột, mỗi cột 3 khung. <b>Trái</b> (nội dung, tham mưu): 📑 Tóm tắt nội dung / Bối cảnh → <b>💡 Vấn đề cần chú ý / Tham gia ý kiến</b> (ghi điểm vướng mắc, lưu ý pháp lý, đề xuất tham mưu của cá nhân; bấm <b>＋ Thêm nội dung</b> / <b>✏️ Sửa</b>; có khi in phiếu, <b>không</b> đưa vào Bản Theo dõi Chỉ đạo; hồ sơ MẬT không dùng khung này) → ⚖️ Nội dung chỉ đạo / Giao việc. <b>Phải</b> (thực hiện, lưu trữ): 📊 Theo dõi thực hiện (phía dưới đường kẻ đứt là 🗓️ Lịch báo cáo: đặt lịch, kỳ kế tiếp, ✅ Đã gửi kỳ này, mục KPI) → 📁 Thư mục &amp; File đính kèm (chưa kết nối thư mục gốc thì hiện đường dẫn tương đối chuẩn) → 🗓️ Nhật ký diễn biến (＋ Thêm mốc). Khung dài (Tóm tắt, Vấn đề cần chú ý, Chỉ đạo, Nhật ký diễn biến) có nút <b>⤢ Mở rộng</b>: hiện to giữa màn hình để đọc và sửa thoải mái (mọi nút vẫn dùng được); bấm <b>⤡ Thu nhỏ</b>, bấm vào nền tối hoặc nhấn <b>Esc</b> để thu về. Cửa sổ đủ cao (từ khoảng 920 px) thì cả phiếu <b>vừa một màn hình, không phải cuộn trang</b>, khung nào dài hơn thì cuộn bên trong khung; cửa sổ thấp hơn thì phiếu cuộn như thường. <b>Dòng cuối phiếu:</b> <b>Nguồn căn cứ</b> tự lấy từ tên nguồn (kỳ họp / đợt văn bản), số và ngày văn bản của mục, số thứ tự mục (VD "Giấy mời số 1999/GM-VP ngày 16/11/2026 … · văn bản số 16436/STC-TCĐT ngày 13/11/2026 · mục 2"), dùng cho cả hồ sơ nạp JSON, nhập tay và nhập Excel; <b>Mã định danh</b> lấy từ mã <code>id</code> trong file JSON (mã nguồn theo ngày + số thứ tự mục), <b>không phụ thuộc tên file</b> bạn đặt.</li>
         <li><b>Trạm ý kiến Phòng ban</b> (menu ⚙️): <b>🔗 Kết nối Trạm ý kiến Phòng ban</b> để dán địa chỉ Web App Google Apps Script; <b>🔄 Hút ý kiến từ Trạm Phòng ban</b> để xem trước và gộp ý kiến của cán bộ vào khung 💡 Vấn đề cần chú ý. Cán bộ đăng nhập ở Chế độ Theo dõi (🔑 Đăng nhập Cán bộ), bấm ✏️ Cập nhật để sửa cả 3 phần (Tóm tắt, Vấn đề cần chú ý, Nội dung chỉ đạo) của hồ sơ thuộc phòng ban / chuyên đề được giao; hút về có bảng xem trước. Chỉ dùng cho nội dung không mật.</li>
+        <li><b>Đăng nhập bắt buộc và mã hóa gói</b>: mở link Chế độ Theo dõi phải đăng nhập (Lãnh đạo xem toàn bộ, chỉ xem; cán bộ chỉ thấy hồ sơ của phòng mình). Để mã hóa file <code>data_public.json</code>, vào 🔗 Kết nối Trạm ý kiến Phòng ban, bấm <b>🎲 Tạo khóa ngẫu nhiên</b>, <b>Lưu</b>, dán đúng khóa vào tab <code>CauHinh</code> của bảng tính Trạm, <b>Kiểm tra khóa trên Trạm</b>, rồi xuất bản lại gói. Nút <b>🚪 Đăng xuất</b> xóa phiên.</li>
         <li><b>Cán bộ đăng nhập</b> chỉ thấy hồ sơ thuộc phòng ban / chuyên đề được giao (số đếm và Tổng quan theo phạm vi đó); đăng xuất thì trở lại toàn bộ hồ sơ công khai. Trên điện thoại, Bản Theo dõi hiện danh sách trước, chạm một hồ sơ để xem phiếu, bấm <b>← Quay lại danh sách</b> để về.</li>
         <li><b>Sửa nhanh cơ quan phối hợp</b>: bấm <b>✏️ Sửa</b> cạnh các thẻ nhãn, nhập các đơn vị cách nhau dấu phẩy (có gợi ý từ cơ quan đã có), bấm <b>Lưu</b> hoặc Enter; Esc để thoát. Trong chế độ Lãnh đạo không có nút này.</li>
         <li><b>Khung 📊 Theo dõi thực hiện</b> xếp từ cơ quan đến cá nhân: Tiến độ | Hạn → <b>Cơ quan / Đơn vị chủ trì</b> | Lãnh đạo chỉ đạo → <b>Cơ quan / Đơn vị phối hợp</b> (thẻ nhãn nhỏ, hơn 3 đơn vị thì gập lại, bấm <b>+n đơn vị</b> để xem đủ) → Phòng ban theo dõi | Chuyên viên phụ trách. Các ô này sửa nhanh ngay trong khung và tự lưu. Lãnh đạo xem thấy cơ quan chủ trì, phối hợp nhưng không thấy chuyên viên phụ trách.</li>
@@ -7141,7 +7260,8 @@ QUY TẮC TỪNG TRƯỜNG:
     if (GUEST) { guestScrub(); $('#guest-badge').classList.remove('hidden'); }
     if (VIEWER) {
       $('#guest-badge').textContent = '👁️ Chế độ Theo dõi'; $('#guest-badge').title = 'Chế độ Theo dõi: chỉ xem các hồ sơ được công khai';
-      $('#viewer-exit').classList.remove('hidden'); viewerCapture(); if (STAFF) scopeData(); staffUi(); liveLoad();
+      document.body.classList.add('v-locked'); $('#vlogin').classList.remove('hidden'); staffUi();   // Mốc 121: chưa đăng nhập thì khóa giao diện
+      ['#vl-user', '#vl-pass'].forEach(q => $(q).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); vgLogin(); } }));
       $('#search-box').placeholder = 'Tìm số văn bản, nội dung, đơn vị...';
     }
     openLatestSession();
@@ -7153,7 +7273,7 @@ QUY TẮC TỪNG TRƯỜNG:
     applySide();
     initFs();
     autoLoadShared(wasEmpty);
-    if (VIEWER) viewerBoot().then(ok => { if (ok) viewerShow(); else renderStorageNote(); });
+    if (VIEWER) viewerBoot();
     // Khách mở qua web nội bộ có máy chủ tài liệu (Chay_Web_NoiBo.bat): tự bật chế độ tải tài liệu, ẩn nút chọn thư mục.
     if (GUEST && !VIEWER && /^https?:$/.test(location.protocol)) {
       fetch('api/ping', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
