@@ -759,6 +759,20 @@
     .imp-modes label:has(input:checked) { border-color: var(--primary); background: var(--primary-light); }
     .imp-modes small { display: block; font-weight: 400; color: #64748B; font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
     .imp-target { margin-top: 10px; }
+    .imp-ptype { margin-left: auto; margin-right: 8px; max-width: 270px; font-size: 12px; padding: 4px 6px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; }
+    .modal-head .imp-ptype + .imp-prompt-btn { margin-left: 0; }
+    .modal.imp-modal .modal-head { flex-wrap: wrap; row-gap: 6px; }
+    .modal.imp-modal .modal-head > :first-child { white-space: nowrap; flex: 1 1 calc(100% - 60px); }
+    .modal.imp-modal .modal-head .modal-x { order: 1; }
+    .modal.imp-modal .modal-head .imp-ptype { order: 2; flex: 1 1 220px; max-width: none; margin: 0; }
+    .modal.imp-modal .modal-head .imp-prompt-btn { order: 3; margin: 0; }
+    .modal.imp-modal .modal-head .modal-x { margin-left: auto; }
+    @media (max-width: 700px) { .modal.imp-modal .modal-head .imp-ptype { display: none; } }
+    .imp-krow { margin: 0 0 8px; } .imp-krow select, .imp-row select, .imp-agrow select { width: 100%; box-sizing: border-box; }
+    .imp-agrow { margin: 6px 0; font-size: 12.5px; }
+    .imp-rows { margin-top: 8px; font-size: 12.5px; }
+    .imp-row { border: 1px solid #E2E8F0; background: #fff; border-radius: 8px; padding: 6px 8px; margin-top: 6px; }
+    .imp-row select { margin-top: 4px; font-size: 12px; } .imp-row-n { color: #64748B; font-size: 11.5px; margin-top: 2px; }
     .imp-help p { margin: 6px 0; line-height: 1.5; }
     .imp-help code { background: #F1F5F9; padding: 0 4px; border-radius: 3px; font-size: 11.5px; }
     @media (max-width: 700px) { .imp-modes { grid-template-columns: 1fr; } }
@@ -1891,6 +1905,53 @@
     .sd-list { margin: 0 0 8px; padding-left: 20px; font-size: 12.5px; line-height: 1.55; color: #334155; max-height: 190px; overflow-y: auto; }
     .sd-list .sd-no { color: #64748B; font-size: 11.5px; margin-right: 4px; }
     .sd-list .sd-more { list-style: none; margin-left: -20px; color: #64748B; font-style: italic; }
+    /* ===== Mốc 125: bản Nội bộ ẩn mọi chức năng mạng; bản Online có nút tin Zalo ===== */
+    body.ed-noibo [data-act="station-open"], body.ed-noibo [data-act="station-pull"], body.ed-noibo [data-act="public-export"], body.ed-noibo [data-act="lock-viewer"],
+    body.ed-noibo [data-act="toggle-public"], body.ed-noibo [data-act="viewer-open"], body.ed-noibo .pb-pub, body.ed-noibo #q-pub-lbl, body.ed-noibo .form-field:has(#q-drive), body.ed-noibo .doc-drive, body.ed-noibo [data-nav-value="PUBLIC"] { display: none !important; }
+    body.ed-online #viewer-exit { display: none !important; }
+    .pill-badge.pb-ready { background: #DCFCE7; color: #166534; }
+    .zalo-btn, .sh-zalo { border: 1px solid #93C5FD; background: #EFF6FF; color: #1D4ED8; font-weight: 600; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.3; }
+    .zalo-btn { font-size: 12px; padding: 3px 11px; margin-left: auto; }
+    .sh-zalo { flex: none; margin-left: 6px; font-size: 11px; padding: 2px 8px; text-transform: none; letter-spacing: 0; }
+    .zalo-btn:hover, .sh-zalo:hover { background: #DBEAFE; }
+    @media (max-width: 767px) { html body.viewer .zalo-btn { font-size: 11px; padding: 2px 9px; } html body.viewer .sh-zalo { font-size: 10.5px; padding: 4px 8px; } }
+
+    /* ===== Mốc 126: màu nhận diện 3 khối cơ quan cho thẻ nhóm cuộc họp và nút lọc ===== */
+    .sg-tu, .tg-tu { --ag-line: #b91c1c; --ag-bg: #fffafa; --ag-edge: #fecaca; --ag-pill: #fee2e2; --ag-ink: #991b1b; }
+    .sg-du, .tg-du { --ag-line: #b45309; --ag-bg: #fffdf7; --ag-edge: #fde68a; --ag-pill: #fef3c7; --ag-ink: #92400e; }
+    .sg-ub, .tg-ub { --ag-line: #1d4ed8; --ag-bg: #f8fbff; --ag-edge: #bfdbfe; --ag-pill: #dbeafe; --ag-ink: #1e40af; }
+    /* Tiêu đề chiếm trọn hàng trên; nhãn khối và các nút nằm hàng dưới nên không ép chữ */
+    html body .session-sticky-header { flex-wrap: wrap; row-gap: 5px; transition: box-shadow .15s, transform .1s, filter .15s; }
+    html body .session-sticky-header .sh-title { flex: 1 1 calc(100% - 24px); overflow-wrap: break-word; }
+    html body .session-sticky-header .sh-meta { margin-left: 18px; padding: 2px 8px; border-radius: 6px; background: #F1F5F9; line-height: 1.5; }
+    html body .session-sticky-header .sh-del, html body .session-sticky-header .sh-zalo { margin-left: auto; }
+    html body .session-sticky-header:is(.sg-tu, .sg-du, .sg-ub) { background: var(--ag-bg); border: 1px solid var(--ag-edge); border-left: 4px solid var(--ag-line); }
+    html body .session-sticky-header:is(.sg-tu, .sg-du, .sg-ub) .sh-meta { background: var(--ag-pill); color: var(--ag-ink); }
+    html body .session-sticky-header:hover { box-shadow: 0 2px 8px rgba(15, 23, 42, .13); }
+    html body .session-sticky-header:active { transform: scale(.99); filter: brightness(.97); }
+    html body header .tab-btn:is(.tg-tu, .tg-du, .tg-ub).active { background: var(--ag-pill); color: var(--ag-ink); border-color: var(--ag-line); box-shadow: inset 0 -3px 0 var(--ag-line); }
+    /* ===== Mốc 127: tài liệu đính kèm Drive ===== */
+    .att-admin { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+    .att-zone { border: 2px dashed #7DD3FC; border-radius: 8px; background: #F0F9FF; color: #075985; font-size: 12px; font-weight: 600; text-align: center; padding: 9px 8px; cursor: pointer; line-height: 1.35; overflow-wrap: anywhere; }
+    .att-zone:hover, .att-zone:focus-visible, .att-admin.over .att-zone { background: #E0F2FE; border-color: #0284C7; outline: none; }
+    .att-zone.busy { cursor: progress; border-style: solid; }
+    .att-warn { font-size: 11px; color: #92400E; line-height: 1.3; }
+    .att-hint { font-size: 11.5px; color: #64748B; line-height: 1.35; }
+    .att-err { font-size: 11.5px; color: #B91C1C; line-height: 1.35; }
+    .att-view { border: 1px solid #E2E8F0; border-radius: 10px; background: #fff; padding: 7px 10px; }
+    html body.viewer .sheet-main .sm-fill > .att-view { flex: 0 0 auto; min-height: 0; overflow: visible; }
+    html body.viewer .sheet-main .sm-fill > .att-view.hidden { display: none; }
+    .att-title { font-size: 12px; font-weight: 700; color: #1E3A5F; margin-bottom: 2px; }
+    .att-list { max-height: 118px; overflow-y: auto; }
+    .att-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; min-width: 0; border-top: 1px solid #F1F5F9; }
+    .att-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: #0F172A; }
+    .att-size { flex: none; font-size: 11px; color: #64748B; white-space: nowrap; }
+    .att-btn { flex: none; border: 1px solid #BAE6FD; background: #F0F9FF; color: #075985; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.3; padding: 2px 7px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .att-btn:hover { background: #E0F2FE; }
+    .att-admin .att-row { flex-wrap: wrap; }
+    .att-admin .att-name { flex-basis: 60%; }
+    body.ed-noibo .att-admin, body.ed-noibo .att-view { display: none !important; }
+    @media print { .att-admin, .att-view { display: none !important; } }
   </style>
 </head>
 <body>
@@ -2047,17 +2108,20 @@
     document.body.classList.toggle('dev', DEV);
     const FEAT_WORK = true;   // true ở biến thể "Sổ công việc": lịch báo cáo định kỳ, lãnh đạo, trọng tâm, in danh sách
     document.body.classList.toggle('work', FEAT_WORK);
+    const EDITION = 'full';   // Mốc 125: 'full' = đủ chức năng; 'noibo' = máy nội bộ không Internet; 'online' = Trạm cập nhật nghiệp vụ (chỉ đọc gói công khai). build.py đổi giá trị này
+    document.body.classList.add('ed-' + EDITION);
+    const NET_ACTIONS = new Set(['st-keygen', 'st-keycopy', 'st-keycheck', 'station-open', 'station-test', 'station-save', 'station-pull', 'station-pull-go', 'public-export', 'public-export-go', 'toggle-public', 'viewer-open', 'viewer-pick', 'lock-viewer', 'vl-login', 'drive-edit', 'drive-save', 'drive-copy', 'att-pick', 'att-del', 'att-del-ok', 'att-retry']);   // các thao tác cần mạng ngoài: bản nội bộ chặn hết
     // Chế độ Lãnh đạo (?mode=viewer): giao diện tra cứu tinh gọn, dữ liệu chỉ từ gói data_public.json; kế thừa mọi lớp chặn ghi của chế độ Khách.
-    const VIEWER = (() => { try { return new URLSearchParams(location.search).get('mode') === 'viewer'; } catch (e) { return false; } })();
+    const VIEWER = EDITION === 'online' || (EDITION !== 'noibo' && (() => { try { return new URLSearchParams(location.search).get('mode') === 'viewer'; } catch (e) { return false; } })());
     const GUEST = VIEWER || (() => { try { const q = new URLSearchParams(location.search); return q.get('view') === 'guest' || q.get('role') === 'viewer'; } catch (e) { return false; } })();
     document.body.classList.toggle('guest', GUEST);
     document.body.classList.toggle('viewer', VIEWER);
     // Lớp phòng thủ thứ hai: dù nút bị ẩn, mọi thao tác ghi đều bị chặn ở chế độ Khách.
-    const GUEST_BLOCK = new Set(['st-keygen', 'st-keycopy', 'st-keycheck', 'station-open', 'station-test', 'station-save', 'station-pull', 'station-pull-go', 'part-edit', 'part-save', 'part-pick', 'quick', 'quick-save', 'edit', 'edit-directive', 'edit-summary', 'summary-save', 'edit-attn', 'attn-save', 'directive-save', 'delete', 'delete-ok', 'tl-add', 'tl-save', 'tl-edit', 'tl-del', 'tl-del-ok',
+    const GUEST_BLOCK = new Set(['att-pick', 'att-del', 'att-del-ok', 'att-retry', 'st-keygen', 'st-keycopy', 'st-keycheck', 'station-open', 'station-test', 'station-save', 'station-pull', 'station-pull-go', 'part-edit', 'part-save', 'part-pick', 'quick', 'quick-save', 'edit', 'edit-directive', 'edit-summary', 'summary-save', 'edit-attn', 'attn-save', 'directive-save', 'delete', 'delete-ok', 'tl-add', 'tl-save', 'tl-edit', 'tl-del', 'tl-del-ok',
       'restore', 'restore-replace', 'restore-merge', 'import-open', 'import-ok', 'import-prompt', 'load-sample', 'wipe-open', 'wipe-backup', 'wipe-do', 'backup', 'export-go', 'seal-ok', 'restore-inet', 'inet-ok',
       'rename-dept', 'rename-save', 'toggle-public', 'public-export', 'public-export-go', 'viewer-open', 'path-auto', 'cat-manage', 'cat-apply', 'cat-alias-del', 'mtype-manage', 'mtype-save', 'src-edit', 'src-save', 'doc-del', 'doc-del-ok', 'attach-remove', 'pin-change', 'pin-change-ok', 'audit-open', 'audit-download', 'audit-clear', 'sess-del', 'sess-del-go', 'note-img-add', 'note-img-del', 'note-import', 'drive-edit', 'drive-save', 'drive-cancel', 'pin-ok', 'logout', 'lock-login', 'sched-sent', 'sched-sent-ok', 'sched-edit', 'sched-save', 'sched-clear', 'sched-confirm', 'sched-row-add', 'sched-row-del', 'toggle-priority', 'xl-open', 'xl-apply', 'notes-open', 'note-save', 'note-cancel', 'note-toggle', 'note-edit', 'note-del', 'note-export-doc', 'note-export-json', 'kpi-open', 'kpi-item', 'kpi-item-ok', 'kpi-plus', 'kpi-minus', 'kpi-del', 'kpi-cat', 'kpi-cat-add', 'kpi-cat-del', 'kpi-cat-save', 'kpi-back', 'kpi-doc', 'kpi-sent', 'kpi-sent-ok', 'kpi-unsent', 'kpi-reopen', 'kpi-auto', 'kpi-auto-apply', 'kpi-unprov', 'vault-show', 'vault-hide', 'vault-lock', 'vault-ok', 'vault-cancel', 'vault-form-unlock', 'vault-reveal', 'vault-admin', 'vault-change']);
 
-    const APP_VERSION = 'socongviec-3.29.0 (nền 5.54.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
+    const APP_VERSION = 'socongviec-3.33.0 (nền 5.58.0)';   // lấy từ _dev/src/version.json lúc dựng, không sửa tay ở đây
     const SCHEMA = 5;                        // cấu trúc dữ liệu: 4 = source_* / delivery_type; 5 = thêm timeline (Nhật ký diễn biến)
     const PRE_KEY43 = 'SOCONGVIEC_V1_PRE_V43';  // bản dữ liệu nguyên vẹn trước khi gỡ Mã vụ việc (chỉ lưu khi đã có hồ sơ mang mã)
     const PRE_KEY42 = 'SOCONGVIEC_V1_PRE_V42';  // bản dữ liệu nguyên vẹn trước khi thêm Mã vụ việc (4.2)
@@ -2515,7 +2579,7 @@
       fixAgency();
       const c = new Map(); state.items.forEach(i => c.set(i.agency_type, (c.get(i.agency_type) || 0) + 1));
       if (stdTabs()) STD_AG.forEach(k => { if (!c.has(k)) c.set(k, 0); });
-      const btn = (v, text, title) => `<button class="tab-btn${v === state.agency ? ' active' : ''}" data-act="tab" data-v="${esc(v)}" title="${esc(title)}">${text}</button>`;
+      const btn = (v, text, title) => `<button class="tab-btn${v === 'ALL' ? '' : ' tg-' + agTone(v).cls.slice(6)}${v === state.agency ? ' active' : ''}" data-act="tab" data-v="${esc(v)}" title="${esc(title)}">${text}</button>`;
       let h = btn('ALL', `Tất cả (${state.items.length})`, 'Tất cả các khối cơ quan');
       [...c.keys()].sort(agOrder).forEach(k => { h += btn(k, `${agTone(k).ico} ${esc(agTab(k))} (${c.get(k)})`, agLabel(k)); });
       $('#filter-tabs').innerHTML = h;
@@ -2596,7 +2660,7 @@
         dept.set(i.monitoring_dept, (dept.get(i.monitoring_dept) || 0) + 1);
         cat.set(i.category, (cat.get(i.category) || 0) + 1);
       });
-      if (!(VIEWER && STAFF && STAFF.vaiTro !== 'lanhdao')) h += secHead('S:dept', 'Phòng ban theo dõi');   // Mốc 120: cán bộ chỉ xem phòng mình nên ẩn nhóm này
+      if (!(VIEWER && STAFF && STAFF.vaiTro !== 'lanhdao' && !staffFull())) h += secHead('S:dept', 'Phòng ban theo dõi');   // Mốc 120: cán bộ chỉ xem phòng mình nên ẩn nhóm này
       if (!(VIEWER && STAFF && STAFF.vaiTro !== 'lanhdao') && secOpen('S:dept')) {
         [...dept.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi')).forEach(([d, n]) => {
           h += `<div class="tree-item${isActiveNav('DEPT', d)}" ${navAttr('DEPT', d)}><span class="lbl">${esc(d || '(Chưa phân)')}</span><span class="edit-pen" tabindex="0" role="button" data-act="rename-dept" data-dept="${esc(d)}" title="Đổi tên phòng này (cập nhật tất cả hồ sơ liên quan)">✏️</span><span class="tree-badge">${n}</span></div>`;
@@ -2711,7 +2775,7 @@
 
     function renderStorageNote() {
       const n = $('#storage-note'); if (!n) return;
-      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = '🌐 Bản Theo dõi Chỉ đạo · ' + esc(APP_VERSION) + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${STAFF ? state.items.length : VIEWER_INFO.count} hồ sơ${STAFF ? ' (phạm vi của bạn)' : ''}` : '<br>Chưa mở Bản Theo dõi.'); return; }
+      if (VIEWER) { n.className = 'storage-note'; n.innerHTML = (EDITION === 'online' ? '🌐 Trạm cập nhật nghiệp vụ · ' : '🌐 Bản Theo dõi Chỉ đạo · ') + esc(APP_VERSION) + (VIEWER_INFO ? `<br>Xuất bản ngày <b>${esc(fmtDate(VIEWER_INFO.at))}</b> · ${STAFF ? state.items.length : VIEWER_INFO.count} hồ sơ${STAFF ? ' (phạm vi của bạn)' : ''}` : '<br>Chưa mở Bản Theo dõi.'); return; }
       if (GUEST) { n.className = 'storage-note'; n.innerHTML = '👁️ Chế độ tra cứu (chỉ xem)<br>Dữ liệu do quản trị viên cung cấp.'; return; }
       const last = lsGet(BACKUP_KEY);
       const stale = state.items.length > 0 && (!last || (Date.now() - Date.parse(last)) > 7 * 86400000);
@@ -2744,10 +2808,10 @@
           cur = it.session_id;
           const s = sessById(cur), key = 'L:' + cur;
           folded = VIEWER ? !V_OPEN.has(key) : state.collapsed.has(key);
-          h += `<div class="session-sticky-header" data-act="toggle-sess" data-key="${esc(key)}" role="button" aria-expanded="${!folded}" title="${folded ? 'Bấm để xổ danh sách' : 'Bấm để thu gọn danh sách'}">
+          h += `<div class="session-sticky-header sg-${agTone(it.agency_type).cls.slice(6)}" data-act="toggle-sess" data-key="${esc(key)}" role="button" aria-expanded="${!folded}" title="${folded ? 'Bấm để xổ danh sách' : 'Bấm để thu gọn danh sách'}">
             <span class="sh-arrow">${folded ? '▸' : '▾'}</span>
             <span class="sh-title">${isDocSession(s) ? '📜 ' : ''}${esc(s ? (FEAT_WORK ? (s.source_title || s.source_type) : s.source_type + ' — ' + fmtDate(s.source_date)) : cur)}${s && s.is_ad_hoc && !isDocSession(s) ? ' ⚡' : ''}</span>
-            <span class="sh-meta">${agShort(it.agency_type)} · ${perSess[cur]}</span><button type="button" class="sh-del" data-act="sess-del" data-sid="${esc(cur)}" title="Xóa cả nguồn này kèm tất cả hồ sơ thuộc nguồn (cần mã PIN, tự tải file sao lưu trước)" aria-label="Xóa cả nguồn">🗑️</button></div>`;
+            <span class="sh-meta">${agShort(it.agency_type)} · ${perSess[cur]}</span><button type="button" class="sh-del" data-act="sess-del" data-sid="${esc(cur)}" title="Xóa cả nguồn này kèm tất cả hồ sơ thuộc nguồn (cần mã PIN, tự tải file sao lưu trước)" aria-label="Xóa cả nguồn">🗑️</button>${VIEWER ? `<button type="button" class="sh-zalo" data-act="zalo-sess" data-sid="${esc(cur)}" title="Tạo tin nhắn cho cả kỳ này rồi chép sẵn">📋 Copy gửi Zalo</button>` : ''}</div>`;
         }
         if (folded) return;
         const ag = !showAg ? '' : `<span class="badge-agency ${agTone(it.agency_type).cls}" title="${esc(agLabel(it.agency_type))}">${esc(agShort(it.agency_type))}</span>`;
@@ -2756,7 +2820,7 @@
         const line = [it.reporting_agency, !dupDept && it.monitoring_dept, it.deadline && 'Hạn ' + fmtDate(it.deadline), nFiles && nFiles + ' file'].filter(Boolean).join(' · ');
         h += `<div class="item-card${it.id === state.activeItemId ? ' active' : ''}" data-act="select" data-id="${esc(it.id)}">
           <div class="item-card-header">
-            <div class="badges">${progPill(it)}${it.is_confidential ? '<span class="badge-confidential">🔒 MẬT</span>' : ''}</div>
+            <div class="badges">${progPill(it)}${prepPill(it)}${it.is_confidential ? '<span class="badge-confidential">🔒 MẬT</span>' : ''}</div>
             <span class="card-no">Mục ${it.order}</span>
           </div>
           <div class="item-card-title">${it.priority ? '⭐ ' : ''}${FEAT_WORK && isRecurring(it) ? '🔁 ' : ''}${esc(it.title)}</div>
@@ -2855,12 +2919,13 @@
           ${it.category ? `<span class="pill-badge pb-cat">${esc(it.category)}</span>` : ''}
           ${it.monitoring_dept ? `<span class="pill-badge pb-dept">${esc(it.monitoring_dept)}</span>` : ''}
           ${presPill(it)}
-          ${VIEWER ? progPill(it) + (it.reporting_agency ? `<span class="pill-badge pb-ag2" title="Cơ quan / đơn vị chủ trì">🏢 ${esc(it.reporting_agency)}</span>` : '') + (it.deadline ? `<span class="pill-badge pb-dl" title="Hạn hoàn thành">⏰ Hạn ${esc(fmtDate(it.deadline))}</span>` : '') : ''}
+          ${VIEWER ? prepPill(it) + progPill(it) + (it.reporting_agency ? `<span class="pill-badge pb-ag2" title="Cơ quan / đơn vị chủ trì">🏢 ${esc(it.reporting_agency)}</span>` : '') + (it.deadline ? `<span class="pill-badge pb-dl" title="Hạn hoàn thành">⏰ Hạn ${esc(fmtDate(it.deadline))}</span>` : '') : ''}
           ${it.priority ? '<span class="pill-badge pb-prio">⭐ Trọng tâm</span>' : ''}
           ${FEAT_WORK && isRecurring(it) ? '<span class="pill-badge pb-rec">🔁 Định kỳ</span>' : ''}
           ${conf ? '<span class="pill-badge pb-conf">🔒 Hồ sơ MẬT</span>' : ''}
           ${it.public && !conf && !VIEWER ? '<span class="pill-badge pb-pub">🌐 Công khai</span>' : ''}
           <span class="meta-date">${it.delivery_type === 'VAN_BAN_BAN_HANH' || isDocSession(s) ? 'Ban hành' : 'Họp'} ${esc(fmtDate(it.delivery_type === 'VAN_BAN_BAN_HANH' && it.doc_date ? it.doc_date : s.source_date))}</span>
+          ${VIEWER ? '<button type="button" class="zalo-btn" data-act="zalo-item" title="Tạo tin nhắn tóm tắt kèm đường dẫn tới hồ sơ này rồi chép sẵn">💬 Tạo tin gửi Zalo</button>' : ''}
         </div>
 
         <div class="sheet-grid">
@@ -2880,6 +2945,7 @@
           </div>
           <div class="takeaway-content" id="dir-content">${directiveHtml(it)}</div>
         </div>
+        ${VIEWER ? '<div class="att-view hidden" id="att-view"></div>' : ''}
         </div>
         </div>
         <aside class="sheet-side">
@@ -2911,6 +2977,7 @@
       applySummary();
       renderTimeline();
       if (VIEWER) viewerRender(it);
+      attSync(it);
       if (sheetExpandItem !== it.id) { sheetExpand = ''; sheetExpandItem = it.id; }   // đổi hồ sơ thì thu nhỏ
       applyExpand();
       if (HTTPF || (FS_OK && fsRoot && fsPerm === 'granted')) scanItem(it).then(() => { if (state.activeItemId === it.id) refreshDocBlock(); scheduleUiRefresh(); });
@@ -3155,7 +3222,7 @@
       const nx = nextDueDate(it.schedule); if (!nx) return toast('Không còn kỳ hạn nào chưa gửi.', true);
       openModal(modalShell('✅ Ghi báo cáo đã gửi',
         `<p>Kỳ hạn đang ghi nhận: <b>${esc(fmtDate(nx))}</b></p>
-         <div class="form-field"><label>Số văn bản báo cáo (nếu có)</label><input type="text" id="ss-no" maxlength="200" placeholder="VD: 50-BC/ĐUCA" autocomplete="off"></div>
+         <div class="form-field"><label>Số văn bản báo cáo (nếu có)</label><input type="text" id="ss-no" maxlength="200" placeholder="VD: 50/BC-ABC" autocomplete="off"></div>
          <div class="form-field"><label>Ngày gửi</label><input type="date" id="ss-date" value="${todayISO()}"></div>
          <p class="field-hint" style="margin-top:0">KPI: báo cáo này sẽ <b>tự được tính</b> vào nhiệm vụ <b>${esc((() => { const t = state.kpi.tasks.find(x => x.id === kpiTaskOf(it)); return t ? kpiTaskShort(t, state.kpi.tasks.indexOf(t)) : ''; })())}</b> (đổi ở thẻ Lịch báo cáo).</p>
          <p class="field-hint">Hệ thống ghi một mốc "Báo cáo tiến độ" vào Nhật ký diễn biến rồi tự chuyển sang kỳ hạn tiếp theo.</p>`,
@@ -4385,22 +4452,23 @@
     const STATION_KEY = 'HSQL_STATION_URL', STAFF_KEY = 'HSQL_STAFF', ST_MARK = '── Ý kiến Trạm phòng ban ──', MK_SUM = '── Cập nhật tóm tắt từ Trạm phòng ban ──', MK_DIR = '── Đề xuất chỉ đạo từ Trạm phòng ban ──';
     const stationOk = u => /^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+\/|macros\/)s\/[A-Za-z0-9_-]+\/exec$/.test(u)
       || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/\S*$/.test(u));   // địa chỉ máy nhà chỉ khi chính trang đang chạy ở máy nhà (thử nghiệm)
-    const stationUrl = () => { const u = VIEWER ? str(VIEWER_INFO && VIEWER_INFO.station) : str(lsGet(STATION_KEY)); return stationOk(u) ? u : ''; };
+    const stationUrl = () => { if (EDITION === 'noibo') return ''; const u = VIEWER ? str(VIEWER_INFO && VIEWER_INFO.station) : str(lsGet(STATION_KEY)); return stationOk(u) ? u : ''; };
     const cleanOp = x => str(x).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 4000);
     function splitSec(t, mk) { t = str(t); const i = t.indexOf(mk); return i < 0 ? { own: t.trim(), station: '' } : { own: t.slice(0, i).trim(), station: t.slice(i + mk.length).trim() }; }
     const splitAttn = t => splitSec(t, ST_MARK);
-    async function stationReq(url, opts, action) {
-      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+    async function stationReq(url, opts, action, ms) {
+      if (EDITION === 'noibo') throw new Error('Bản nội bộ không kết nối mạng.');
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 20000);
       try {
         const r = await fetch(action ? url + '?action=' + action : url, Object.assign({ signal: ctl.signal }, opts || {}));
         if (!r.ok) throw new Error('Máy chủ trả mã ' + r.status + '.');
         return await r.json();
       } catch (e) {
-        throw new Error(e && e.name === 'AbortError' ? 'Quá thời gian chờ (20 giây).' : (e instanceof TypeError ? 'Không kết nối được tới Trạm cập nhật nghiệp vụ (kiểm tra mạng và địa chỉ Web App).' : str(e && e.message)));
+        throw new Error(e && e.name === 'AbortError' ? 'Quá thời gian chờ (' + Math.round((ms || 20000) / 1000) + ' giây).' : (e instanceof TypeError ? 'Không kết nối được tới Trạm cập nhật nghiệp vụ (kiểm tra mạng và địa chỉ Web App).' : str(e && e.message)));
       } finally { clearTimeout(tm); }
     }
     const stationGet = (url, action) => stationReq(url, null, action);
-    const stationPost = (url, payload) => stationReq(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const stationPost = (url, payload, ms) => stationReq(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }, '', ms);
     // Mỗi ý kiến có 3 phần: ts = tóm tắt, yk = vấn đề cần chú ý / ý kiến tham mưu, cd = nội dung chỉ đạo (Trạm bản cũ chỉ có noiDung = yk)
     const stationOps = g => (Array.isArray(g && g.opinions) ? g.opinions : []).map(o => ({ pb: cleanOp(o.phongBan).slice(0, 120), ng: cleanOp(o.nguoi).slice(0, 120), tg: cleanOp(o.thoiGian).slice(0, 30), ts: cleanOp(o.tomTat), yk: cleanOp(o.yKien !== undefined ? o.yKien : o.noiDung), cd: cleanOp(o.chiDao) })).filter(o => o.ts.trim() || o.yk.trim() || o.cd.trim());
 
@@ -4416,6 +4484,8 @@
          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn-action btn-outline" type="button" data-act="st-keygen">🎲 Tạo khóa ngẫu nhiên</button><button class="btn-action btn-outline" type="button" data-act="st-keycopy">📋 Sao chép khóa</button><button class="btn-action btn-outline" type="button" data-act="st-keycheck">Kiểm tra khóa trên Trạm</button></div>
          <div class="field-hint" id="st-keymsg"></div>
          <p class="field-hint"><b>Bật mã hóa:</b> (1) bấm Tạo khóa ngẫu nhiên, (2) bấm Lưu, (3) dán <b>đúng khóa này</b> vào bảng tính Trạm, tab <code>CauHinh</code>, ô cột B của dòng <code>KhoaGiaiMa</code> (tab tự có sau lần gọi đầu của mã Trạm bản 3), (4) bấm Kiểm tra khóa trên Trạm, (5) xuất bản lại gói công khai. Khóa này lưu trên máy bạn và chỉ trả cho người đăng nhập đúng tài khoản. Để trống khóa thì gói <b>không</b> mã hóa.</p>
+         <div class="form-field" style="margin-top:12px"><label>🗝️ Khóa quản trị tải tài liệu (dòng <code>KhoaQuanTri</code> trong tab <code>CauHinh</code>)</label><input type="password" id="st-admin" value="${esc(str(lsGet(ADMIN_KEY_LS)))}" placeholder="Chỉ cần khi muốn kéo thả tài liệu lên Drive" autocomplete="off" spellcheck="false"></div>
+         <div class="field-hint" id="st-adminmsg">Khóa này khác khóa gói ở trên, chỉ lưu trên máy bạn. Không gửi cho ai.</div>
          <p class="field-hint">Địa chỉ Trạm được ghi kèm trong <code>${PUBLIC_FILE}</code> (không mã hóa) để màn hình đăng nhập biết gọi về đâu. Chỉ dùng cho nội dung <b>không mật</b>.</p>`,
         '<button class="btn-action btn-outline" type="button" data-act="modal-close">Đóng</button><button class="btn-action btn-outline" type="button" data-act="station-test">Kiểm tra kết nối</button><button class="btn-action btn-primary" type="button" data-act="station-save">💾 Lưu</button>', false));
     }
@@ -4444,7 +4514,10 @@
       const u = $('#st-url').value.trim(), k = $('#st-key').value.trim();
       if (u && !stationOk(u)) { $('#st-msg').textContent = '⚠ Địa chỉ phải có dạng https://script.google.com/macros/s/…/exec'; return; }
       if (k && (k.length < 16 || /\s/.test(k))) { $('#st-keymsg').textContent = '⚠ Khóa phải từ 16 ký tự trở lên và không có khoảng trắng (nên bấm Tạo khóa ngẫu nhiên).'; return; }
-      lsSet(STATION_KEY, u); lsSet(PACK_KEY_LS, k);
+      const ak = $('#st-admin').value.trim();
+      if (ak && (ak.length < 16 || /\s/.test(ak) || ak === k)) { $('#st-adminmsg').textContent = '⚠ Sao chép đúng ô KhoaQuanTri (từ 16 ký tự, không khoảng trắng, khác khóa gói).'; return; }
+      lsSet(STATION_KEY, u); lsSet(PACK_KEY_LS, k); lsSet(ADMIN_KEY_LS, ak); ATT.clear();
+      setTimeout(() => { const cur = itemById(state.activeItemId); if (cur) renderWorkstation(); }, 0);
       audit('Cấu hình Trạm cập nhật nghiệp vụ', (u ? 'Đã lưu địa chỉ Web App' : 'Đã xóa địa chỉ') + (k ? '; bật khóa mã hóa gói' : '; không mã hóa gói'));
       closeModal(); toast(u ? 'Đã lưu kết nối Trạm.' + (k ? ' Nhớ dán khóa vào tab CauHinh rồi xuất bản lại gói.' : ' Xuất bản lại gói công khai để Lãnh đạo / cán bộ thấy.') : 'Đã xóa kết nối Trạm cập nhật nghiệp vụ.');
     }
@@ -4509,7 +4582,7 @@
       $('#staff-badge').classList.toggle('hidden', !STAFF); $('#staff-out').classList.toggle('hidden', !STAFF);
       $('#viewer-exit').classList.toggle('hidden', !!STAFF || !VG_LOCAL);
       document.body.classList.toggle('staff-in', !!STAFF);
-      if (STAFF) $('#staff-badge').textContent = `[${STAFF.hoTen} - ${STAFF.vaiTro === 'lanhdao' ? 'Lãnh đạo' : STAFF.phongBan}]`;
+      if (STAFF) $('#staff-badge').textContent = `[${STAFF.hoTen} - ${STAFF.vaiTro === 'lanhdao' ? 'Lãnh đạo' : staffFull() ? 'Cán bộ theo dõi' : STAFF.phongBan}]`;
     }
     async function liveLoad() {
       const u = stationUrl(); if (!u || !STAFF) return;
@@ -4518,17 +4591,24 @@
         if (d && !d.ok && /không hợp lệ/i.test(str(d.message))) d = await stationGet(u, 'list');   // Trạm bản cũ
         if (d && d.ok && Array.isArray(d.items)) LIVE = new Map(d.items.map(g => [str(g.maHoSo), stationOps(g)]));
       } catch (e) { LIVE = null; }
+      if (VIEWER) renderItemsList();
       if (state.activeItemId) renderWorkstation();
     }
+    // Mốc 125: PhongBan ghi "Đơn vị theo dõi" / "Tất cả", hoặc ChuyenDeDuocGiao ghi "Tất cả" -> xem và cập nhật toàn bộ gói công khai
+    const staffFull = () => !!STAFF && ([fold('Tất cả'), fold('Đơn vị theo dõi')].includes(fold(str(STAFF.phongBan).trim())) || str(STAFF.chuyenDe).split(/[,;]/).some(x => fold(x.trim()) === fold('Tất cả')));
     function staffCan(it) {
       if (!STAFF || STAFF.vaiTro === 'lanhdao' || it.is_confidential || catIsMat(it.category)) return false;   // Mốc 121: Lãnh đạo chỉ xem
+      if (staffFull()) return true;
       const fd = fold(it.monitoring_dept || ''), fp = fold(STAFF.phongBan || '');
       const deptOk = !!fp && !!fd && (fd.includes(fp) || fp.includes(fd));
-      const all = fold('Tất cả'), cds = str(STAFF.chuyenDe).split(/[,;]/).map(x => fold(x.trim())).filter(Boolean);
-      const catOk = cds.some(c => c !== all && fold(it.category || '').includes(c));
-      return cds.includes(all) ? deptOk : (deptOk || catOk);
+      const cds = str(STAFF.chuyenDe).split(/[,;]/).map(x => fold(x.trim())).filter(Boolean);
+      return deptOk || cds.some(c => fold(it.category || '').includes(c));
     }
-    function opsList(ops, key) { return ops.filter(o => o[key].trim()).map(o => `<div class="op-row"><div class="op-meta"><b>${esc(o.pb)}</b> · ${esc(o.ng)} · ${esc(o.tg)}</div><div class="op-text">${esc(o[key])}</div></div>`).join(''); }
+    const opsUnit = pb => fold(pb) === fold('Tất cả') ? 'Cán bộ theo dõi' : pb;
+    function opsList(ops, key) { return ops.filter(o => o[key].trim()).map(o => `<div class="op-row"><div class="op-meta"><b>${esc(opsUnit(o.pb))}</b> · ${esc(o.ng)} · ${esc(o.tg)}</div><div class="op-text">${esc(o[key])}</div></div>`).join(''); }
+    // Mốc 125: hồ sơ đã có cập nhật của Cán bộ theo dõi (trên Trạm hoặc đã gộp vào gói) -> nhãn "Đã chuẩn bị nội dung"
+    const prepared = it => !!((LIVE && (LIVE.get(it.id) || []).some(o => (o.ts + o.yk + o.cd).trim())) || splitSec(it.summary, MK_SUM).station || splitSec(it.attention, ST_MARK).station || splitSec(it.directive, MK_DIR).station);
+    const prepPill = it => VIEWER && prepared(it) ? '<span class="pill-badge pb-ready">✅ Đã chuẩn bị nội dung</span>' : '';
     function viewerRender(it) {
       { const mc = $('#m-crumb'), ss = sessById(it.session_id); if (mc) mc.textContent = (ss ? (ss.source_title || ss.source_type) : '') + ' › Mục ' + it.order; }   // Mốc 124: điện thoại: đường dẫn nằm cùng hàng với nút quay lại
       const live = LIVE ? (LIVE.get(it.id) || []) : null, can = !!(STAFF && stationUrl() && staffCan(it));
@@ -4589,7 +4669,7 @@
     async function staffSend() {
       const it = itemById(state.activeItemId), note = $('#sf-note'), box = $('#sf-val'); if (!it || !STAFF || !note || !box) return;
       const key = SF_KEY, val = box.value.trim();
-      if (!staffCan(it)) { note.textContent = '⚠ Hồ sơ này không thuộc phòng ban / chuyên đề được giao.'; return; }
+      if (!staffCan(it)) { note.textContent = '⚠ Hồ sơ này không thuộc phạm vi được giao.'; return; }
       const mine = (LIVE && LIVE.get(it.id) || []).find(o => fold(o.pb) === fold(STAFF.phongBan)) || { ts: '', yk: '', cd: '' };
       if (!val && !mine[key]) { note.textContent = 'Hãy nhập nội dung.'; return; }
       // Gửi kèm giá trị hiện có của 2 trường còn lại (cho Trạm bản cũ) và "chiSua" (Trạm bản 4 chỉ ghi đè đúng trường này, giữ nguyên các trường khác)
@@ -4762,7 +4842,7 @@
                 const fType = `<div class="form-field"><label>Hình thức nguồn</label>${cbxHtml('q-mtype', 'mtype', FEAT_WORK ? 'Công văn chỉ đạo / Điều hành' : 'Họp đột xuất / chuyên đề')}</div>`;
                 const fDate = `<div class="form-field"><label>Ngày phát sinh / ban hành *</label><input type="date" id="q-mdate" value="${todayISO()}"></div>`;
                 return FEAT_WORK
-                  ? `<div class="form-field"><label>Số văn bản</label><input type="text" id="q-mdocno" maxlength="120" placeholder="VD: 607-CV/ĐUCA" autocomplete="off" title="Số văn bản đến / đi; dùng để tìm kiếm nhanh"></div>` + fDate + fAg + fType
+                  ? `<div class="form-field"><label>Số văn bản</label><input type="text" id="q-mdocno" maxlength="120" placeholder="VD: 607/CV-ABC" autocomplete="off" title="Số văn bản đến / đi; dùng để tìm kiếm nhanh"></div>` + fDate + fAg + fType
                   : fAg + fType + fDate + `<div class="form-field"><label>Giờ (nếu có)</label><input type="time" id="q-mtime"></div>`;
               })()}
               <div class="form-field full"><label>Tên đợt / nguồn thu thập (để trống sẽ tự đặt)</label><input type="text" id="q-mtitle" placeholder="VD: Họp đột xuất về phương án ứng phó bão"></div>
@@ -4771,7 +4851,7 @@
           <div class="form-box qb-content">
             <div class="form-box-title">Nội dung hồ sơ ${edit ? '(mục ' + ord + ')' : ''}</div>
             <div class="form-grid">
-              ${FEAT_WORK ? `<div class="form-field q-docrow${noSess && !edit ? ' hidden' : ''}"><label>Số văn bản</label><input type="text" id="q-docno" maxlength="120" placeholder="VD: 607-CV/ĐUCA" autocomplete="off" value="${v.is_confidential ? '' : esc(v.doc_number || '')}" data-ph="VD: 607-CV/ĐUCA"></div>
+              ${FEAT_WORK ? `<div class="form-field q-docrow${noSess && !edit ? ' hidden' : ''}"><label>Số văn bản</label><input type="text" id="q-docno" maxlength="120" placeholder="VD: 607/CV-ABC" autocomplete="off" value="${v.is_confidential ? '' : esc(v.doc_number || '')}" data-ph="VD: 607/CV-ABC"></div>
               <div class="form-field q-docrow${noSess && !edit ? ' hidden' : ''}"><label>Ngày văn bản</label><input type="date" id="q-docdate" value="${v.is_confidential ? '' : esc(v.doc_date || '')}"></div>` : ''}
               <div class="form-field full"><label>Trích yếu hồ sơ / Tiêu đề vụ việc *</label><textarea id="q-title" rows="3">${edit && v.is_confidential && v.secret ? '' : esc(v.title)}</textarea></div>
               <div class="form-field full"><label>Tóm tắt nội dung / Bối cảnh vụ việc</label><textarea id="q-sum" rows="2" data-ph="Trích yếu nội dung, bối cảnh vụ việc do cơ quan báo cáo chuẩn bị">${v.is_confidential ? '' : esc(v.summary)}</textarea>
@@ -5220,14 +5300,124 @@
     // Mốc 104: khối Thư mục & File đính kèm = phần trên (lưu trữ cục bộ) + phần dưới (Tài liệu trực tuyến / Google Drive, gắn và mở link ngay trên phiếu)
     let driveEditId = null;
     function driveInner(it) {
+      if (EDITION === 'noibo') return '';
       const link = it.is_confidential ? '' : cleanUrl(it.drive_link);
       const open = `<a class="drive-open" href="${esc(link)}" target="_blank" rel="noopener noreferrer" title="${esc(link)}">🌐 Mở tài liệu Google Drive</a>`;
       if (VIEWER) return link ? `<div class="drv-row">${open}</div>` : '';   // chế độ Lãnh đạo: chỉ nút Mở (nếu có link)
-      const title = '<div class="drv-title">🌐 Tài liệu trực tuyến (Google Drive)</div>';
+      const title = '<div class="drv-title">🌐 Tài liệu trực tuyến (Google Drive)</div>' + (GUEST ? '' : `<div class="att-admin" id="att-admin" data-id="${esc(it.id)}">${attAdminHtml(it)}</div>`);
       if (it.is_confidential) return title + '<div class="drv-empty">🔒 Hồ sơ MẬT không lưu link Internet.</div>';
       if (driveEditId === it.id && !GUEST) return title + `<div class="drv-edit"><input type="url" id="drv-in" value="${esc(link)}" maxlength="1000" placeholder="https://drive.google.com/..." autocomplete="off"><button type="button" class="sheet-btn pas-green" data-act="drive-save">💾 Lưu</button><button type="button" class="sheet-btn pas-slate" data-act="drive-cancel">Hủy</button></div><div class="drv-err hidden" id="drv-err" role="alert"></div><div class="field-hint">Dán link chia sẻ Google Drive (bắt đầu bằng https://). Để trống rồi Lưu để gỡ link. Nên đặt quyền "Bị hạn chế"; hồ sơ MẬT không gắn link.</div>`;
       if (!link) return title + '<div class="drv-row drv-row-empty"><span class="drv-empty">Chưa gắn link Google Drive</span>' + (GUEST ? '' : '<button type="button" class="sheet-btn pas-blue drv-act" data-act="drive-edit">＋ Gắn link Drive</button>') + '</div>';
       return title + `<div class="drv-row">${open}<button type="button" class="drv-ico" data-act="drive-edit" title="Sửa link">✏️</button><button type="button" class="drv-ico" data-act="drive-copy" title="Copy link">📋</button></div>`;
+    }
+    /* ===== Mốc 127: tài liệu đính kèm trên Google Drive (chỉ tài liệu KHÔNG MẬT; không có ở bản Nội bộ) ===== */
+    const ADMIN_KEY_LS = 'HSQL_ADMIN_KEY', ATT_MAX = 15 * 1024 * 1024, ATT_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'gif', 'webp'];
+    const ATT = new Map();   // mã hồ sơ -> { files, err, at }
+    let ATT_BUSY = null, ATT_DEL = null;   // đang tải lên: { id, text }
+    const ATT_NOTE = new Map();   // thông báo lỗi tải lên theo hồ sơ
+    const attAllowed = it => !it.is_confidential && !catIsMat(it.category);
+    const attAuth = () => VIEWER ? (STAFF ? { username: STAFF.username, password: STAFF.password } : null) : (!GUEST && str(lsGet(ADMIN_KEY_LS)) ? { adminKey: str(lsGet(ADMIN_KEY_LS)) } : null);
+    const attReady = () => EDITION !== 'noibo' && !!stationUrl() && !!attAuth();
+    const attLink = u => { u = cleanUrl(u); return /^https:\/\/(drive|docs)\.google\.com\//i.test(u) ? u : ''; };
+    function attRows(it, files) {
+      return files.map(f => {
+        const v = attLink(f.linkXem), d = attLink(f.linkTai);
+        return `<div class="att-row"><span class="att-name" title="${esc(str(f.tenFile))}">${esc(str(f.tenFile))}</span><span class="att-size">${esc(fmtSize(Number(f.dungLuong) || 0))}</span>`
+          + (v ? `<a class="att-btn" href="${esc(v)}" target="_blank" rel="noopener noreferrer">👁️ Xem</a>` : '')
+          + (d ? `<a class="att-btn" href="${esc(d)}" target="_blank" rel="noopener noreferrer">⬇️ Tải về</a>` : '')
+          + (GUEST ? '' : `<button type="button" class="att-btn att-x" data-act="att-del" data-fid="${esc(str(f.fileId))}" title="Xóa tài liệu này" aria-label="Xóa tài liệu">🗑️ Xóa</button>`) + '</div>';
+      }).join('');
+    }
+    function attAdminHtml(it) {
+      if (EDITION === 'noibo' || GUEST) return '';
+      const rec = ATT.get(it.id), files = rec && rec.files || [];
+      if (!attReady()) return attAllowed(it) ? '<div class="att-hint">Muốn kéo thả tài liệu lên Drive: ⚙️ → <b>Kết nối Trạm cập nhật nghiệp vụ</b>, nhập địa chỉ Web App và <b>Khóa quản trị</b>. <button type="button" class="att-btn" data-act="station-open">Kết nối</button></div>' : '';
+      let h = '';
+      if (!attAllowed(it)) {
+        if (files.length) h += '<div class="att-err">⚠ Hồ sơ này nay là MẬT / Nội bộ nhưng vẫn còn file trên Drive. Hãy xóa các file bên dưới.</div>';
+        else if (!it.is_confidential) h += '<div class="att-hint">🔒 Chuyên đề Nội bộ / Mật: không tải tài liệu lên Drive.</div>';
+      } else {
+        h += ATT_BUSY ? `<div class="att-zone busy" role="status">⏳ ${esc(ATT_BUSY.text)}</div>`
+          : '<div class="att-zone" id="att-drop" data-act="att-pick" role="button" tabindex="0">📎 Kéo thả file tài liệu không mật vào đây hoặc bấm chọn file</div>';
+        h += '<div class="att-warn">⚠ Chỉ tải tài liệu không mật. Ai có đường link đều xem được. Tối đa 15 MB mỗi file.</div>'
+          + `<input type="file" id="att-file" class="hidden" multiple accept="${ATT_EXT.map(x => '.' + x).join(',')}">`;
+      }
+      if (ATT_NOTE.get(it.id)) h += `<div class="att-err">${esc(ATT_NOTE.get(it.id))}</div>`;
+      if (rec && rec.err) h += `<div class="att-err">${esc(rec.err)} <button type="button" class="att-btn" data-act="att-retry">Thử lại</button></div>`;
+      else if (!rec) h += '<div class="att-hint">Đang lấy danh sách tài liệu...</div>';
+      if (files.length) h += `<div class="att-list">${attRows(it, files)}</div>`;
+      return h;
+    }
+    function attRender(id) {
+      const it = itemById(state.activeItemId); if (!it || it.id !== id) return;
+      const a = $('#att-admin'); if (a) a.innerHTML = attAdminHtml(it);
+      const v = $('#att-view');
+      if (v) {
+        const files = (VIEWER && ATT.get(id) || {}).files || [];
+        v.classList.toggle('hidden', !files.length);
+        v.innerHTML = files.length ? `<div class="att-title">📎 Tài liệu đính kèm (${files.length})</div><div class="att-list">${attRows(it, files)}</div>` : '';
+      }
+    }
+    async function attLoad(it, force) {
+      if (!attReady()) return;
+      const old = ATT.get(it.id);
+      if (!force && old && (old.loading || Date.now() - old.at < 60000)) return;
+      const rec = { files: old ? old.files : [], at: Date.now(), loading: true };
+      ATT.set(it.id, rec);
+      const body = Object.assign({ action: 'list_files', maHoSo: it.id }, attAuth());
+      if (!VIEWER) { body.phongTheoDoi = str(it.monitoring_dept); body.chuyenDe = str(it.category); }
+      try {
+        const d = await stationPost(stationUrl(), body);
+        if (!d || !d.ok || !Array.isArray(d.files)) rec.err = /không hợp lệ/i.test(str(d && d.message)) ? 'Trạm chưa cập nhật Code.gs bản 6.' : str(d && d.message || 'Không lấy được danh sách tài liệu.');
+        else rec.files = d.files;
+      } catch (e) { rec.err = e.message; }
+      rec.loading = false; rec.at = Date.now(); attRender(it.id);
+    }
+    function attSync(it) { if (EDITION === 'noibo') return; attRender(it.id); attLoad(it); }
+    const attRead = f => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(str(r.result).split(',')[1] || ''); r.onerror = () => bad(new Error('Không đọc được file.')); r.readAsDataURL(f); });
+    async function attUpload(list) {
+      const it = itemById(state.activeItemId), files = Array.from(list || []);
+      if (!it || !files.length || GUEST) return;
+      if (!attReady()) return toast('Chưa kết nối Trạm hoặc chưa nhập Khóa quản trị.', true);
+      if (!attAllowed(it)) return toast('Hồ sơ MẬT / Nội bộ: không tải tài liệu lên Drive.', true);
+      if (ATT_BUSY) return toast('Đang tải lên, vui lòng chờ xong rồi thả tiếp.', true);
+      const s = sessById(it.session_id) || {}, url = stationUrl(), auth = attAuth(), bad = [];
+      const id = it.id; let done = 0;
+      ATT_NOTE.delete(id);
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i], ext = (f.name.split('.').pop() || '').toLowerCase();
+        if (!ATT_EXT.includes(ext)) { bad.push(f.name + ': không phải PDF, Word, Excel, PowerPoint hoặc ảnh.'); continue; }
+        if (f.size > ATT_MAX) { bad.push(f.name + ': lớn hơn 15 MB, hãy tải lên Drive rồi dán link vào ô phía dưới.'); continue; }
+        if (!f.size) { bad.push(f.name + ': file rỗng.'); continue; }
+        ATT_BUSY = { id, text: `Đang tạo thư mục & lưu file... (${i + 1}/${files.length}) ${f.name}` }; attRender(state.activeItemId);
+        try {
+          const d = await stationPost(url, Object.assign({ action: 'upload_file', maHoSo: id, khoi: agTab(it.agency_type), tenKyHop: [s.source_title || s.source_type, s.source_date].filter(Boolean).join(' '), tenFile: f.name, mimeType: f.type || 'application/octet-stream', data: await attRead(f), phongTheoDoi: str(it.monitoring_dept), chuyenDe: str(it.category) }, auth), 180000);
+          if (!d || !d.ok) bad.push(f.name + ': ' + (/không hợp lệ/i.test(str(d && d.message)) && !/Mã hồ sơ/.test(str(d && d.message)) ? 'Trạm chưa cập nhật Code.gs bản 6.' : str(d && d.message || 'không tải lên được.')));
+          else { done++; audit('Tải tài liệu lên Drive', f.name.slice(0, 80)); if (d.canhBao) bad.push(f.name + ': ' + str(d.canhBao)); }
+        } catch (e) { bad.push(f.name + ': ' + e.message + ' Kiểm tra lại danh sách trước khi thả lại để tránh trùng.'); }
+      }
+      ATT_BUSY = null;
+      if (bad.length) ATT_NOTE.set(id, '⚠ ' + bad.join(' '));
+      if (done) toast(`Đã lưu ${done} tài liệu lên Drive.`);
+      const cur = itemById(state.activeItemId);
+      ATT.delete(id); if (cur) attSync(cur);
+    }
+    function attDelAsk(el) {
+      const it = itemById(state.activeItemId), rec = it && ATT.get(it.id), f = rec && rec.files.find(x => str(x.fileId) === el.dataset.fid);
+      if (!f || GUEST) return;
+      ATT_DEL = { id: it.id, fileId: str(f.fileId), name: str(f.tenFile) };
+      openModal(modalShell('🗑️ Xóa tài liệu đính kèm', `<p>Gỡ <b>${esc(ATT_DEL.name)}</b> khỏi hồ sơ này?</p><label><input type="checkbox" id="att-trash" checked> Chuyển cả file trên Google Drive vào Thùng rác</label><p class="field-hint">Bỏ chọn thì file vẫn còn trên Drive nhưng được tắt chia sẻ bằng đường link.</p><div class="field-hint" id="att-delmsg"></div>`,
+        '<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button><button class="btn-action btn-primary" type="button" data-act="att-del-ok">Xóa</button>', false));
+    }
+    async function attDelOk() {
+      const d0 = ATT_DEL, m = $('#att-delmsg'); if (!d0 || !m || !attReady() || GUEST) return;
+      m.textContent = 'Đang xóa...';
+      try {
+        const d = await stationPost(stationUrl(), Object.assign({ action: 'delete_file', maHoSo: d0.id, fileId: d0.fileId, xoaDrive: $('#att-trash').checked }, attAuth()), 60000);
+        if (!d || !d.ok) { m.textContent = '⚠ ' + str(d && d.message || 'Không xóa được.'); return; }
+        closeModal(); audit('Xóa tài liệu đính kèm', d0.name.slice(0, 80)); toast('Đã xóa tài liệu.');
+        ATT_DEL = null; ATT.delete(d0.id); const cur = itemById(state.activeItemId); if (cur) attSync(cur);
+      } catch (e) { m.textContent = '⚠ ' + e.message; }
     }
     function docInner(it) {
       if (VIEWER) { const d = driveInner(it); return d ? `<div class="doc-drive" id="doc-drive">${d}</div>` : ''; }
@@ -5434,7 +5624,7 @@ PHẠM VI MỘT LẦN TRÍCH XUẤT (RẤT QUAN TRỌNG):
 - Nhiều tài liệu khác nhau thì trích xuất từng tài liệu thành từng JSON riêng, không gộp chung.
 
 BẢO MẬT:
-- Chỉ trích xuất tài liệu KHÔNG MẬT. Luôn ghi "is_confidential": false. Không đưa tài liệu MẬT vào công cụ này.
+- Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ. Luôn ghi "is_confidential": false.
 - Không bịa thông tin: trường nào tài liệu không nêu thì để rỗng "" (hoặc [] với mảng).
 
 QUY TẮC TỪNG TRƯỜNG:
@@ -5443,12 +5633,12 @@ QUY TẮC TỪNG TRƯỜNG:
    - agency_type: "THANH_UY", "UBND" hoặc tên cơ quan ban hành khác viết đầy đủ (VD "Ban Tuyên giáo Thành ủy", "Văn phòng Chính phủ"); cùng một cơ quan luôn viết một cách.
    - agency_name: tên đầy đủ cơ quan.
    - source_type (Hình thức nguồn): chọn 1 trong: "Công văn chỉ đạo / Điều hành", "Thông báo kết luận", "Kế hoạch / Chương trình", "Báo cáo / Tờ trình", "Quyết định / Chỉ thị", "Họp giao ban định kỳ", "Họp đột xuất / chuyên đề".
-   - source_title: tên ngắn của nguồn (VD "Kế hoạch số 99-KH/ĐUCA ngày 29/6/2026 về tuyên truyền ...").
+   - source_title: tên ngắn của nguồn (VD "Kế hoạch số 99/KH-CQA ngày 29/6/2026 về tuyên truyền ...").
    - source_date: ngày họp hoặc ngày ký văn bản, dạng YYYY-MM-DD.
    - source_time: giờ họp dạng HH:MM (VD "08:30") nếu là cuộc họp; không có thì "".
 2. Mỗi phần tử (new_items):
    - title: trích yếu đủ nghĩa của nội dung / nhiệm vụ; giữ đủ các ý chính của trích yếu gốc (tên dự án, địa danh, đối tượng), không lược bỏ.
-   - doc_number: số, ký hiệu văn bản đúng như tài liệu (VD "607-CV/ĐUCA", "2145/QĐ-UBND"); cuộc họp không có thì "".
+   - doc_number: số, ký hiệu văn bản đúng như tài liệu (VD "607/CV-CQA", "2145/QĐ-UBND"); cuộc họp không có thì "".
    - doc_date: ngày văn bản, dạng YYYY-MM-DD.
    - delivery_type: cuộc họp có trình bày "TRINH_BAY"; gửi tài liệu không trình bày "KHONG_TRINH_BAY"; văn bản ban hành "VAN_BAN_BAN_HANH".
    - reporting_agency: đơn vị chủ trì thực hiện / tham mưu / báo cáo.
@@ -5470,10 +5660,10 @@ QUY TẮC TỪNG TRƯỜNG:
 {
   "new_session": {
     "session_id": "CV_607_2026",
-    "agency_type": "Đảng ủy Công an thành phố",
-    "agency_name": "Đảng ủy Công an thành phố",
+    "agency_type": "Cơ quan A",
+    "agency_name": "Cơ quan A",
     "source_type": "Công văn chỉ đạo / Điều hành",
-    "source_title": "Công văn số 607-CV/ĐUCA ngày 11/9/2026 về ...",
+    "source_title": "Công văn số 607/CV-CQA ngày 11/9/2026 về ...",
     "source_date": "2026-09-11",
     "source_time": "",
     "is_ad_hoc": true
@@ -5483,7 +5673,7 @@ QUY TẮC TỪNG TRƯỜNG:
       "id": "CV_607_2026_01",
       "order": 1,
       "title": "...",
-      "doc_number": "607-CV/ĐUCA",
+      "doc_number": "607/CV-CQA",
       "doc_date": "2026-09-11",
       "delivery_type": "VAN_BAN_BAN_HANH",
       "reporting_agency": "...",
@@ -5502,13 +5692,167 @@ QUY TẮC TỪNG TRƯỜNG:
     }
   ]
 }`;
-    function copyText(text, okMsg) {
+    const IMPORT_PROMPT_KL = `Bạn là chuyên viên tổng hợp văn phòng. Hãy đọc kỹ Thông báo kết luận / văn bản chỉ đạo tôi đã đưa vào và trích xuất thành MỘT khối JSON đúng cấu trúc dưới đây để cập nhật vào phần mềm theo dõi văn bản và công việc.
+
+BẢO MẬT:
+- Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ. Luôn ghi "is_confidential": false.
+- Không bịa thông tin: trường nào văn bản không nêu thì để rỗng "" (hoặc [] với mảng).
+
+CÁCH TRÍCH XUẤT:
+- "conclusion": thông tin chung của văn bản: doc_number (số, ký hiệu), doc_date (ngày ban hành, YYYY-MM-DD), agency_name (cơ quan ban hành, viết đầy đủ), leader (người kết luận, ghi "Đ/c" + tên gọi), summary (tóm tắt 1-3 câu).
+- "new_items": mỗi nội dung chỉ đạo / giao việc là 1 phần tử, gồm:
+  + match_id: nếu nội dung này ứng với một hồ sơ trong DANH SÁCH HỒ SƠ ĐANG THEO DÕI ở cuối câu lệnh thì chép ĐÚNG mã của hồ sơ đó; không chắc chắn thì để "". Không tự đặt mã. Mỗi mã chỉ dùng một lần; nhiều ý chỉ đạo cho cùng một hồ sơ thì gộp vào một phần tử.
+  + title: trích yếu đủ nghĩa của nội dung được chỉ đạo.
+  + directive: nội dung kết luận, chỉ đạo, giao việc (ai làm gì, thời hạn).
+  + reporting_agency: đơn vị chủ trì; participating_agencies: mảng đơn vị phối hợp.
+  + deadline: hạn hoàn thành dạng YYYY-MM-DD nếu nêu cụ thể, không có thì "".
+  + report_schedule: chép nguyên văn câu về thời hạn báo cáo định kỳ nếu có.
+  + category: chuyên đề lĩnh vực, CHỈ CHỌN 1 trong danh sách sau, không tự đặt tên mới, không ghép hai lĩnh vực: "Công tác Đảng", "Tuyên truyền", "Nội chính", "An ninh trật tự", "Đất đai", "Tài chính - Ngân sách", "Đầu tư công", "Xây dựng - Đô thị", "Công Thương", "Nông nghiệp - Môi trường", "Khu công nghiệp", "Văn hóa - Xã hội", "Y tế - Giáo dục", "Đối ngoại", "Cải cách hành chính", "Khác". Nội dung liên quan nhiều lĩnh vực thì chọn lĩnh vực chính (VD giá đất, đấu giá đất, thu tiền sử dụng đất chọn "Đất đai").
+- Tối đa 8 phần tử mỗi lần trả lời; nếu còn, ghi dòng CÒN TIẾP ngoài khối JSON và trả tiếp khi tôi nhắn "tiếp tục" (giữ nguyên "conclusion").
+
+ĐỊNH DẠNG ĐẦU RA: CHỈ TRẢ VỀ JSON THUẦN, KHÔNG GIẢI THÍCH, KHÔNG CHÈN SỐ TRÍCH DẪN NGUỒN VÀO BÊN TRONG JSON.
+
+{
+  "loai": "ket_luan",
+  "conclusion": { "doc_number": "45/TB-CQA", "doc_date": "2026-09-15", "agency_name": "Cơ quan A", "leader": "", "summary": "..." },
+  "new_items": [
+    { "match_id": "", "title": "...", "directive": "...", "reporting_agency": "...", "participating_agencies": [], "deadline": "", "report_schedule": "", "category": "...", "is_confidential": false }
+  ]
+}
+
+DANH SÁCH HỒ SƠ ĐANG THEO DÕI (mã | tiêu đề):
+{{DANH_SACH}}`;
+    const IMPORT_PROMPT_VB = `Bạn là chuyên viên tổng hợp văn phòng. Hãy đọc kỹ 01 văn bản tôi đã đưa vào (Báo cáo, Công văn, Quyết định, Tờ trình, Kế hoạch...) và trích xuất thành MỘT khối JSON đúng cấu trúc dưới đây: 01 thông tin nguồn (chính văn bản đó) và ĐÚNG 01 hồ sơ nội dung.
+
+BẢO MẬT:
+- Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ. Luôn ghi "is_confidential": false.
+- Không bịa thông tin: trường nào văn bản không nêu thì để rỗng "" (hoặc [] với mảng).
+
+QUY TẮC:
+- session_id: không dấu, chỉ chữ, số, gạch dưới, gồm viết tắt cơ quan + số văn bản + ngày ký (VD "CV_CQA_607_20260911"); "id" của hồ sơ = session_id + "_01".
+- agency_name: tên đầy đủ cơ quan ban hành đúng như văn bản.
+- agency_type: chỉ ghi "THANH_UY" nếu cơ quan ban hành là Thành ủy, "DANG_UY_UBND" nếu là Đảng ủy UBND thành phố, "UBND" nếu là UBND thành phố; mọi cơ quan khác (Bộ, Văn phòng Chính phủ, sở, ngành...) ghi đúng tên cơ quan đó.
+- source_type: chọn 1: "Công văn chỉ đạo / Điều hành", "Thông báo kết luận", "Kế hoạch / Chương trình", "Báo cáo / Tờ trình", "Quyết định / Chỉ thị".
+- source_title: "<số ký hiệu> - <trích yếu ngắn>".
+- title: trích yếu đầy đủ; doc_number, doc_date (YYYY-MM-DD).
+- summary: tóm tắt nội dung 1-3 câu.
+- attention: vấn đề cần chú ý / đề xuất, không có thì "".
+- directive: nội dung chỉ đạo, giao việc nếu có, không có thì "".
+- reporting_agency: cơ quan chủ trì; participating_agencies: mảng đơn vị phối hợp; leader; deadline (YYYY-MM-DD hoặc "").
+- category: chuyên đề lĩnh vực, CHỈ CHỌN 1 trong danh sách sau, không tự đặt tên mới, không ghép hai lĩnh vực: "Công tác Đảng", "Tuyên truyền", "Nội chính", "An ninh trật tự", "Đất đai", "Tài chính - Ngân sách", "Đầu tư công", "Xây dựng - Đô thị", "Công Thương", "Nông nghiệp - Môi trường", "Khu công nghiệp", "Văn hóa - Xã hội", "Y tế - Giáo dục", "Đối ngoại", "Cải cách hành chính", "Khác". Nội dung liên quan nhiều lĩnh vực thì chọn lĩnh vực chính (VD giá đất, đấu giá đất, thu tiền sử dụng đất chọn "Đất đai").
+
+ĐỊNH DẠNG ĐẦU RA: CHỈ TRẢ VỀ JSON THUẦN, KHÔNG GIẢI THÍCH, KHÔNG CHÈN SỐ TRÍCH DẪN NGUỒN VÀO BÊN TRONG JSON.
+
+{
+  "new_session": { "session_id": "CV_CQA_607_20260911", "agency_type": "Cơ quan A", "agency_name": "Cơ quan A", "source_type": "Công văn chỉ đạo / Điều hành", "source_title": "607/CV-CQA - ...", "source_date": "2026-09-11", "is_ad_hoc": true },
+  "new_items": [
+    { "id": "CV_CQA_607_20260911_01", "order": 1, "title": "...", "doc_number": "607/CV-CQA", "doc_date": "2026-09-11", "delivery_type": "VAN_BAN_BAN_HANH", "reporting_agency": "...", "participating_agencies": [], "leader": "", "category": "...", "is_confidential": false, "summary": "...", "attention": "", "directive": "", "deadline": "", "progress_status": "Đang xử lý", "timeline": [] }
+  ]
+}`;
+    /* ---------- Mốc 128: ba mẫu trích xuất, khớp kết luận vào hồ sơ cũ, văn bản lẻ ---------- */
+    let impUI = { map: {}, ag: '', modeTouched: false, targetTouched: false, ptype: 'hop', ksTouched: false, isKl: false };
+    const impReset = () => { impUI.map = {}; impUI.ag = ''; impUI.targetTouched = false; };
+    const impHidden = it => !!it.is_confidential || catIsMat(it.category);   // Mật / Nội bộ: không bao giờ vào câu lệnh
+    function impCurSession() {
+      if (state.nav.type === 'SESSION' && sessById(state.nav.value)) return state.nav.value;
+      const a = state.activeItemId && itemById(state.activeItemId); if (a && sessById(a.session_id)) return a.session_id;
+      const s = sortedSessions()[0]; return s ? s.session_id : '';
+    }
+    function impListFor(sid) {
+      const all = state.items.filter(i => i.session_id === sid).sort((a, b) => a.order - b.order);
+      const ok = all.filter(i => !impHidden(i));
+      return { ok, skipped: all.length - ok.length };
+    }
+    function impPromptText(type, sid) {
+      if (type === 'vb') return IMPORT_PROMPT_VB;
+      if (type !== 'kl') return IMPORT_PROMPT;
+      const l = impListFor(sid).ok.map(i => i.id + ' | ' + i.title.replace(/\s+/g, ' ').slice(0, 300));
+      return IMPORT_PROMPT_KL.replace('{{DANH_SACH}}', () => (l.length ? l.join('\n') : '(không có hồ sơ nào: để "match_id" rỗng)'));
+    }
+    function impCopyPrompt() {
+      const sel = $('#imp-ksess'), sid = sel ? sel.value : '';
+      const msg = impUI.ptype === 'kl' ? `Đã sao chép câu lệnh Thông báo kết luận, kèm ${impListFor(sid).ok.length} hồ sơ. Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ.`
+        : 'Đã sao chép mẫu trích xuất chuẩn. Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ.';
+      copyText(impPromptText(impUI.ptype, sid), msg);
+    }
+    function impKInfo() {
+      const row = $('#imp-krow'); if (!row) return;
+      row.classList.toggle('hidden', impUI.ptype !== 'kl' && !impUI.isKl);
+      const l = impListFor($('#imp-ksess').value);
+      $('#imp-kinfo').textContent = `Câu lệnh sẽ kèm mã và tiêu đề của ${l.ok.length} hồ sơ` + (l.skipped ? `, đã loại ${l.skipped} hồ sơ Mật / Nội bộ.` : '.');
+    }
+    const impTok = s => new Set(fold(s).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length > 1));
+    function impSim(a, b) {
+      const x = impTok(a), y = impTok(b); if (!x.size || !y.size) return 0;
+      let n = 0; x.forEach(w => { if (y.has(w)) n++; });
+      return n / (x.size + y.size - n);
+    }
+    // Chỉ xếp vào một trong 3 khối khi tên cơ quan rõ ràng và số hiệu không mâu thuẫn; cơ quan khác giữ nguyên tên.
+    function impGuessAgency(name, type, docNo) {
+      const nm = str(name).trim().replace(/\s+/g, ' ');
+      const f = fold(nm).replace(/\s+da nang$/, '');
+      const byName = /^dang uy (ubnd|uy ban nhan dan)( thanh pho| tp)?$/.test(f) ? 'DANG_UY_UBND'
+        : (/^(ban thuong vu )?thanh uy$/.test(f) ? 'THANH_UY' : (/^(ubnd|uy ban nhan dan)( thanh pho| tp)$|^ubnd$/.test(f) ? 'UBND' : ''));
+      const no = fold(docNo).toUpperCase();
+      const byNo = /\/TU$/.test(no) ? 'THANH_UY' : (/(^|[\/-])UBND($|-)/.test(no) ? 'UBND' : (/(^|[\/-])DU(UB|UBND)?$/.test(no) ? 'DANG_UY_UBND' : ''));
+      if (byName) return byNo && byNo !== byName ? 'Chưa rõ cơ quan' : byName;
+      if (nm) return nm.slice(0, 120);
+      const ty = str(type).trim();
+      if (STD_AG.includes(ty)) return byNo === ty ? ty : 'Chưa rõ cơ quan';
+      return ty ? ty.slice(0, 120) : 'Chưa rõ cơ quan';
+    }
+    function impSourceType(docNo) {
+      const n = fold(docNo);
+      return /(^|[\/-])(bc|ttr)($|[\/-])/.test(n) ? 'Báo cáo / Tờ trình' : (/(^|[\/-])(qd|ct)($|[\/-])/.test(n) ? 'Quyết định / Chỉ thị'
+        : (/(^|[\/-])(tb|kl)($|[\/-])/.test(n) ? 'Thông báo kết luận' : (/(^|[\/-])kh($|[\/-])/.test(n) ? 'Kế hoạch / Chương trình' : 'Công văn chỉ đạo / Điều hành')));
+    }
+    // Nguồn riêng cho một văn bản lẻ: tên "<Số hiệu> - <Trích yếu ngắn>"; đã có nguồn cùng tên và ngày thì dùng lại.
+    function impDocSource(info, smap) {
+      const no = str(info.doc_number).trim(), tt = str(info.title).trim().replace(/\s+/g, ' ');
+      const name = [no, tt.length > 70 ? tt.slice(0, 70).trim() + '…' : tt].filter(Boolean).join(' - ') || 'Văn bản lẻ';
+      const date = toISO(info.doc_date) || todayISO();
+      const old = state.sessions.find(s => s.source_title === name && s.source_date === date);
+      if (old) return { session: old, isNew: false };
+      const base = 'VB_' + (fold(no || tt).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 30) || 'le') + '_' + date.replace(/-/g, '');
+      let sid = base, n = 2; while (smap.has(sid)) sid = base + '_' + n++;
+      const ag = impUI.ag || impGuessAgency(info.agency_name, info.agency_type, no);
+      return { session: normalizeSession({ session_id: sid, agency_type: ag, agency_name: str(info.agency_name).trim(), source_type: impSourceType(no), source_title: name, source_date: date, is_ad_hoc: true }), isNew: true };
+    }
+    // Chuẩn bị trường ghi vào hồ sơ CŨ: ô thiếu / null / rỗng không bao giờ xóa dữ liệu đang có.
+    function impMergeFields(ex, f, concl) {
+      Object.keys(f).forEach(k => {
+        const v = f[k];
+        if (v === null || v === undefined || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length)) delete f[k];
+      });
+      if ('drive_link' in f && !cleanUrl(f.drive_link)) delete f.drive_link;
+      if (ex.is_confidential) delete f.is_confidential;   // JSON ngoài không được bỏ dấu MẬT (sẽ mất nội dung đã mã hóa)
+      if (f.directive_pending === true && (ex.is_confidential || ex.directive.trim())) delete f.directive_pending;   // đã có chỉ đạo thì không quay về "Chờ kết luận"
+      if (ex.progress_status === 'Đã hoàn thành') delete f.progress_status;
+      if (concl) {   // Thông báo kết luận: chỉ bổ sung phần chỉ đạo, không sửa tiêu đề / số hiệu / chuyên đề của hồ sơ gốc
+        const keep = {};
+        ['directive', 'directive_pending', 'deadline', 'timeline'].forEach(k => { if (k in f) keep[k] = f[k]; });
+        ['leader', 'reporting_agency', 'monitoring_dept', 'summary'].forEach(k => { if (k in f && !str(ex[k]).trim()) keep[k] = f[k]; });
+        if (f.participating_agencies) keep.participating_agencies = [...new Set(ex.participating_agencies.concat(f.participating_agencies))];
+        if (f.schedule && !ex.schedule) { keep.schedule = f.schedule; if (f.recurring) keep.recurring = true; }
+        if (keep.directive && ex.progress_status === 'Chờ họp') keep.progress_status = 'Đang xử lý';
+        f = keep;
+      }
+      if (f.directive && ex.directive.trim() && ex.directive.trim() !== str(f.directive).trim()) {
+        f.timeline = (Array.isArray(f.timeline) ? f.timeline : []).concat([{ date: '', kind: 'Ghi chú', text: 'Nội dung chỉ đạo trước khi cập nhật: ' + ex.directive.trim() }]);
+      }
+      return f;
+    }
+    const impConclEntry = (c, directive) => {
+      const head = 'Thông báo kết luận' + (str(c.doc_number).trim() ? ' số ' + str(c.doc_number).trim() : '') + (toISO(c.doc_date) ? ' ngày ' + fmtDate(toISO(c.doc_date)) : '');
+      return { date: toISO(c.doc_date) || todayISO(), kind: 'Kết luận', text: head + (str(directive).trim() ? ': ' + str(directive).trim() : '') };
+    };
+    function copyText(text, okMsg, onFail) {
       const done = () => toast(okMsg);
       const fb = () => {
         const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* bỏ qua */ }
-        ta.remove(); ok ? done() : toast('Không sao chép được. Hãy bôi đen nội dung trong hộp "Xem mẫu trích xuất chuẩn" và sao chép thủ công.', true);
+        ta.remove(); ok ? done() : onFail ? onFail() : toast('Không sao chép được. Hãy bôi đen nội dung trong hộp "Xem mẫu trích xuất chuẩn" và sao chép thủ công.', true);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb); else fb();
     }
@@ -5568,11 +5912,15 @@ QUY TẮC TỪNG TRƯỜNG:
     }
     // Dựng kế hoạch nạp (chưa ghi gì vào dữ liệu).
     function buildImport(text, mode, targetSid) {
+      const meetSid = ($('#imp-ksess') || {}).value || '';
       const R = { errors: [], shape: '', mode, newSessions: [], sessionUpdates: [], adds: [], overs: [], dup: 0, bad: 0, tlAdded: 0, matPlain: 0, sched: 0, dirMoved: 0, total: 0, preview: [], noSession: 0, conflict: 0, conf: 0, toConf: 0, needTarget: false, sessionIds: new Set(), sessionInfo: null };
       let d, sh;
       const xinfo = {};
       try { d = extractJSON(text, xinfo); if (isPublicPack(d) || isPackEnv(d)) throw new Error('Đây là Bản Theo dõi Chỉ đạo (data_public.json), dùng để xem chứ không dùng để nạp vào dữ liệu làm việc. Muốn xem gói này: mở ứng dụng ở màn hình khóa và bấm "🌐 Mở Bản Theo dõi Chỉ đạo". Muốn nạp dữ liệu: chọn file JSON trích xuất từ văn bản, hoặc file sao lưu qua ♻️ Khôi phục dữ liệu.'); if (d && d.sealed) throw new Error('Đây là gói chuyển máy đã mã hóa. Hãy dùng ♻️ Khôi phục dữ liệu (chọn Gộp hoặc Thay thế) để nhập mật khẩu giải mã.'); sh = detectShape(d); } catch (e) { R.errors.push(e.message); return R; }
       R.shape = sh.shape; R.total = sh.ri.length; R.salvaged = !!xinfo.salvaged;
+      const obj = d && !Array.isArray(d) && typeof d === 'object' ? d : null;
+      const concl = obj && !sh.rs && (obj.loai === 'ket_luan' || (obj.conclusion && typeof obj.conclusion === 'object')) ? (obj.conclusion || {}) : null;
+      R.concl = !!concl; R.useMap = !!concl || mode === 'overwrite'; R.rows = []; R.newDest = false;
       const smap = new Map(state.sessions.map(s => [s.session_id, s]));
       let fixedSid = '';
 
@@ -5580,14 +5928,23 @@ QUY TẮC TỪNG TRƯỜNG:
         const rs = sh.rs;
         if (typeof rs !== 'object' || Array.isArray(rs)) { R.errors.push('"new_session" phải là một đối tượng.'); return R; }
         const date = toISO(alias(rs, 'source_date', 'meeting_date'));
+        const docSrc = !!str(rs.source_type) && isDocSource(rs.source_type) && sh.ri.length === 1;
         let type = resolveAgency(rs.agency_type);
         if (!type) { const hint = fold(str(rs.agency_name) + ' ' + str(alias(rs, 'source_type', 'meeting_type'))); type = /thanh uy|thuong vu|\bbtv\b/.test(hint) ? 'THANH_UY' : (/ubnd|uy ban|giao ban/.test(hint) ? 'UBND' : resolveAgency(rs.agency_name)); }
         type = autoDangUy(type, rs);   // Mốc 123
+        if (docSrc) type = impGuessAgency(rs.agency_name, rs.agency_type, (sh.ri[0] || {}).doc_number);   // Mốc 128
         let sid = str(rs.session_id).trim().replace(/[^A-Za-z0-9_\-]/g, '_');
         const gen = !sid && date && type;
         if (gen) sid = agPrefix(type) + '_' + date.replace(/-/g, '');
+        // Mốc 128: hai văn bản khác nhau trùng mã nguồn thì không ghép chung
+        if (docSrc && sid && smap.has(sid) && date && smap.get(sid).source_date !== date) {
+          const old = sid; sid = sid + '_' + date.replace(/-/g, '');
+          sh.ri = sh.ri.map(r => Object.assign({}, r, { id: str(r.id).indexOf(old) === 0 ? sid + str(r.id).slice(old.length) : r.id }));
+        }
         const existing = sid ? smap.get(sid) : null;
+        if (!existing && impUI.ag) type = impUI.ag;
         if (!existing) {
+          R.agPick = type;
           if (!date) R.errors.push('"source_date" không hợp lệ hoặc thiếu (cần dạng YYYY-MM-DD hoặc dd/mm/yyyy).');
           if (!type) R.errors.push('Thiếu "agency_type" (THANH_UY, UBND hoặc tên cơ quan khác như "Bộ Kế hoạch và Đầu tư").');
           if (!sid && !R.errors.length) R.errors.push('Không xác định được mã kỳ họp.');
@@ -5595,7 +5952,7 @@ QUY TẮC TỪNG TRƯỜNG:
           const ns = normalizeSession(Object.assign({}, rs, { session_id: sid, agency_type: type, source_date: date, is_ad_hoc: rs.is_ad_hoc === true }));
           R.newSessions.push(ns); smap.set(sid, ns); R.sessionInfo = { session: ns, isNew: true, updated: false };
         } else {
-          if (type && existing.agency_type !== type && !(STD_AG.includes(type) && STD_AG.includes(existing.agency_type) && /^(THANH_UY|DANG_UY_UBND)$/.test(type + '') && /^(THANH_UY|DANG_UY_UBND)$/.test(existing.agency_type))) { R.errors.push(`Mã kỳ họp "${sid}" đã tồn tại nhưng thuộc khối khác.`); return R; }
+          if (!docSrc && type && existing.agency_type !== type && !(STD_AG.includes(type) && STD_AG.includes(existing.agency_type) && /^(THANH_UY|DANG_UY_UBND)$/.test(type + '') && /^(THANH_UY|DANG_UY_UBND)$/.test(existing.agency_type))) { R.errors.push(`Mã kỳ họp "${sid}" đã tồn tại nhưng thuộc khối khác.`); return R; }
           if (str(alias(rs, 'source_date', 'meeting_date')).trim() && !date) { R.errors.push('"source_date" không hợp lệ (cần dạng YYYY-MM-DD hoặc dd/mm/yyyy).'); return R; }
           let updated = false;
           if (mode === 'overwrite') {
@@ -5618,18 +5975,47 @@ QUY TẮC TỪNG TRƯỜNG:
       const taken = new Set(state.items.map(i => i.id));
       const maxOrder = {};
       const getMax = sid => (sid in maxOrder ? maxOrder[sid] : (maxOrder[sid] = state.items.reduce((m, i) => i.session_id === sid ? Math.max(m, i.order) : m, 0)));
-      sh.ri.forEach(r => {
+      // Mốc 128: đối tượng đơn {...} không thuộc nguồn nào -> nguồn riêng (vẫn đổi được sang kỳ họp có sẵn)
+      const lone = !concl && !sh.rs && sh.shape === 'single' && sh.ri.length === 1 && sh.ri[0] && !itemById(str(sh.ri[0].id).trim()) && !smap.has(str(sh.ri[0].session_id).trim());
+      const useTarget = impUI.targetTouched && targetSid !== '__new__' && smap.has(targetSid);
+      const used = new Set();
+      sh.ri.forEach((r, idx) => {
         if (!r || typeof r !== 'object' || Array.isArray(r)) { R.bad++; return; }
-        const idRaw = str(r.id).trim();
-        const ex = idRaw ? itemById(idRaw) : null;
+        let idRaw = str(concl ? r.match_id : r.id).trim();
+        let ex = idRaw ? itemById(idRaw) : null;
+        let forced = false, how = ex ? 'theo mã' : '';
+        if (!ex && !concl && !sh.rs && sh.shape === 'single' && str(r.title).trim()) {   // dán lại cùng một văn bản lẻ: nhận ra hồ sơ đã có
+          const same = state.items.find(i => fold(i.title) === fold(r.title).trim() && fold(i.doc_number) === fold(r.doc_number).trim());
+          if (same) { ex = same; idRaw = same.id; how = 'trùng số hiệu và tiêu đề'; }
+        }
+        if (R.useMap) {
+          if (ex && impHidden(ex) && concl) { ex = null; how = ''; }
+          if (!ex) {   // gợi ý theo số hiệu / tiêu đề; người dùng kiểm tra và đổi được
+            const no = fold(concl ? '' : str(r.doc_number)).trim();
+            const pool = state.items.filter(i => !impHidden(i) && !used.has(i.id) && (!concl || i.session_id === meetSid));
+            let best = null;
+            pool.forEach(i => { const s = impSim(r.title, i.title), same = no && fold(i.doc_number).trim() === no; if ((concl ? s >= 0.45 : same && s >= 0.5) && (!best || s > best.s)) best = { i, s }; });
+            if (best) { ex = best.i; how = 'gợi ý theo tiêu đề, hãy kiểm tra'; }
+          }
+          if (idx in impUI.map) { ex = impUI.map[idx] ? itemById(impUI.map[idx]) : null; how = 'bạn chọn'; forced = true; }
+          if (ex) used.add(ex.id);
+          R.rows.push({ idx, title: str(r.title).trim() || (ex && ex.title) || '(không có tiêu đề)', target: ex ? ex.id : '', how, deadline: toISO(r.deadline), hasDir: !!str(r.directive).trim() });
+          if (!ex && (forced || concl) && idRaw && itemById(idRaw)) idRaw = '';
+          if (ex) idRaw = ex.id;
+          if (concl && !ex) idRaw = '';
+        }
         const pv = k => { if (R.preview.length < 5) R.preview.push({ t: str(r.title).trim() || (ex && ex.title) || '(không có tiêu đề)', k }); };   // danh sách xem trước 5 mục đầu
         if (ex) {   // mục đã có
           if (mode !== 'overwrite') { pv('dup'); R.dup++; return; }
           const sidRaw = str(r.session_id).trim();
-          if (fixedSid && fixedSid !== ex.session_id) { R.conflict++; return; }
-          if (sidRaw && sidRaw !== ex.session_id) { R.conflict++; return; }
-          const f = importFields(r), newTl = Array.isArray(f.timeline) ? f.timeline : null; delete f.timeline;
+          if (!forced && !concl && fixedSid && fixedSid !== ex.session_id) { R.conflict++; return; }
+          if (!forced && !concl && sidRaw && sidRaw !== ex.session_id) { R.conflict++; return; }
+          let f = importFields(r);
           if (f.__dirMoved) R.dirMoved++; delete f.__dirMoved;
+          delete f.match_id;
+          f = impMergeFields(ex, f, concl);
+          if (concl) f.timeline = (f.timeline || []).concat([impConclEntry(concl, r.directive)]);
+          const newTl = Array.isArray(f.timeline) ? f.timeline : null; delete f.timeline;
           const merged = normalizeItem(Object.assign({}, ex, f, { id: ex.id, session_id: ex.session_id }), smap);
           if (newTl) { const mg = mergeTimeline(merged.timeline, normTimeline(newTl, merged.is_confidential)); merged.timeline = mg.list; R.tlAdded += mg.added; }   // gộp mốc mới, không xóa mốc cũ
           if (!ex.is_confidential && merged.is_confidential) R.toConf++;
@@ -5639,6 +6025,19 @@ QUY TẮC TỪNG TRƯỜNG:
         // mục mới: cần tiêu đề và kỳ họp
         if (!str(r.title).trim()) { R.bad++; return; }
         let sid = fixedSid;
+        if ((concl || lone) && !sid) {
+          R.needTarget = true; R.newDest = true;
+          if (concl ? targetSid !== '__new__' && smap.has(targetSid) : useTarget) sid = targetSid;
+          else {
+            const c = concl || {};
+            const src = impDocSource(concl ? { doc_number: c.doc_number, doc_date: c.doc_date, agency_name: c.agency_name, title: c.summary || r.title }
+              : { doc_number: r.doc_number, doc_date: r.doc_date, agency_name: r.agency_name || r.issuing_agency, agency_type: r.agency_type, title: r.title }, smap);
+            sid = src.session.session_id;
+            if (src.isNew) { R.newSessions.push(src.session); smap.set(sid, src.session); R.agPick = src.session.agency_type; }
+            R.sessionInfo = { session: src.session, isNew: src.isNew, updated: false }; fixedSid = sid;
+          }
+          if (concl) { r = Object.assign({}, r, { doc_number: r.doc_number || concl.doc_number, doc_date: r.doc_date || concl.doc_date, leader: r.leader || concl.leader, delivery_type: 'VAN_BAN_BAN_HANH' }); delete r.match_id; r.timeline = [impConclEntry(concl, r.directive)]; }
+        }
         if (!sid) {
           const sidRaw = str(r.session_id).trim();
           if (sidRaw) { if (!smap.has(sidRaw)) { R.noSession++; return; } sid = sidRaw; }
@@ -5646,7 +6045,8 @@ QUY TẮC TỪNG TRƯỜNG:
         }
         let o = Number(r.order); if (!(o > 0)) o = getMax(sid) + 1;
         maxOrder[sid] = Math.max(getMax(sid), o);
-        const id = idRaw || `${sid}_${pad(o)}`;
+        let id = idRaw && !(lone || concl) ? idRaw : `${sid}_${pad(o)}`;
+        if (taken.has(id) && (forced || concl)) { let n = o; do { n++; id = `${sid}_${pad(n)}`; } while (taken.has(id)); o = n; maxOrder[sid] = n; }
         if (taken.has(id)) { pv('dup'); R.dup++; return; }
         taken.add(id);
         const f = importFields(r); if (f.__dirMoved) R.dirMoved++; delete f.__dirMoved;
@@ -5659,6 +6059,8 @@ QUY TẮC TỪNG TRƯỜNG:
         R.tlAdded += it.timeline.length; R.adds.push(it); R.sessionIds.add(sid);
       });
       if (R.sessionInfo) R.sessionIds.add(R.sessionInfo.session.session_id);
+      const tg = R.rows.map(x => x.target).filter(Boolean);
+      if (new Set(tg).size !== tg.length) R.errors.push('Hai mục đang cùng ghép vào một hồ sơ. Hãy đổi hồ sơ đích hoặc chọn "Tạo mới" cho một mục.');
       if (R.newSessions.length && !R.adds.length) R.errors.push('Kỳ họp mới cần có ít nhất một hồ sơ hợp lệ (mỗi hồ sơ cần có "title").');
       else if (!R.adds.length && !R.overs.length && !R.sessionUpdates.length) {
         R.errors.push(R.dup ? 'Tất cả mục trong file đã có trên máy này nên không có gì mới để thêm. Muốn cập nhật các mục đó (VD thêm mốc diễn biến, kết luận mới), chọn "🔄 Cập nhật & Bổ sung vào hồ sơ đã có".'
@@ -5670,10 +6072,14 @@ QUY TẮC TỪNG TRƯỜNG:
     let importPlan = null;
     function importMode() { const r = document.querySelector('input[name=imp-mode]:checked'); return r ? r.value : 'add'; }
     function openImport() {
-      const sorted = sortedSessions();
+      impReset(); impUI.modeTouched = false; impUI.ptype = 'hop'; impUI.ksTouched = false; impUI.isKl = false;
+      const sorted = sortedSessions(), ksid = impCurSession();
+      const sLabel = s => `${esc(fmtDate(s.source_date))} — ${esc((s.source_title || s.source_type).slice(0, 80))} (${esc(agShort(s.agency_type))})`;
       const cur = state.nav.type === 'SESSION' && sessById(state.nav.value) ? state.nav.value : (sorted[0] ? sorted[0].session_id : '');
       const html = modalShell('📥 Nạp dữ liệu (JSON)',
-        `<div class="imp-drop" id="imp-drop">
+        `<div class="form-field imp-krow hidden" id="imp-krow"><label>Thông báo kết luận này thuộc kỳ họp / nguồn nào?</label>
+           <select id="imp-ksess">${sorted.map(s => `<option value="${esc(s.session_id)}"${s.session_id === ksid ? ' selected' : ''}>${sLabel(s)}</option>`).join('')}</select><div class="field-hint" id="imp-kinfo"></div></div>
+         <div class="imp-drop" id="imp-drop">
            <div class="imp-filebar"><label class="btn-action btn-outline" for="imp-file">📁 Chọn file .json từ máy</label><input type="file" id="imp-file" accept=".json,application/json,text/plain" class="hidden"><span class="imp-fname" id="imp-fname"></span><span class="imp-dhint">hoặc kéo thả file .json vào khung này</span></div>
            <textarea id="imp-text" class="imp-text" rows="4" spellcheck="false" placeholder="Hoặc dán nội dung JSON vào đây (Ctrl+V). Kết quả xem trước hiện ngay bên dưới."></textarea>
          </div>
@@ -5684,10 +6090,30 @@ QUY TẮC TỪNG TRƯỜNG:
          <div class="form-field imp-target hidden" id="imp-target-row"><label>Kỳ họp đích (cho các mục không nêu rõ kỳ họp)</label>
            <select id="imp-target">${sorted.map(s => `<option value="${esc(s.session_id)}"${s.session_id === cur ? ' selected' : ''}>${esc(fmtDate(s.source_date))} — ${esc(s.source_type)} (${esc(agShort(s.agency_type))})</option>`).join('')}</select></div>
          <div id="imp-preview" class="imp-preview"></div>
-         <div class="field-hint imp-how">Lấy file: bấm <b>📋 Sao chép câu lệnh</b> ở góc trên → dán vào Gemini / NotebookLM cùng văn bản không mật → lưu kết quả thành file .json → chọn file ở đây. Chi tiết xem trong Hướng dẫn sử dụng.</div>`,
+         <div class="field-hint imp-how">Lấy file: chọn loại văn bản rồi bấm <b>📋 Sao chép câu lệnh</b> ở góc trên → dán vào Gemini / NotebookLM cùng văn bản không thuộc danh mục Mật và Nội bộ → lưu kết quả thành file .json → chọn file ở đây. Chi tiết xem trong Hướng dẫn sử dụng.</div>`,
         `<button class="btn-action btn-outline" type="button" data-act="modal-close">Hủy</button><button class="btn-action btn-primary" type="button" id="imp-ok" data-act="import-ok" disabled>Xác nhận nạp</button>`, false, 'imp-modal');
-      openModal(html.replace('<button class="modal-x"', '<button type="button" class="btn-action btn-outline imp-prompt-btn" data-act="import-prompt" title="Sao chép câu lệnh chuẩn để dán vào Gemini / NotebookLM cùng văn bản cần trích xuất">📋 Sao chép câu lệnh trích xuất (Gemini / NotebookLM)</button><button class="modal-x"'));
+      openModal(html.replace('<button class="modal-x"', '<select id="imp-ptype" class="imp-ptype" aria-label="Loại văn bản cần trích xuất"><option value="hop">Kỳ họp / Giấy mời họp (nhiều mục)</option><option value="kl">Thông báo kết luận / Chỉ đạo</option><option value="vb">Văn bản lẻ (Báo cáo / Công văn / Quyết định)</option></select><button type="button" class="btn-action btn-outline imp-prompt-btn" data-act="import-prompt" title="Sao chép câu lệnh chuẩn để dán vào Gemini / NotebookLM cùng văn bản cần trích xuất">📋 Sao chép câu lệnh trích xuất (Gemini / NotebookLM)</button><button class="modal-x"'));
       updateImportPreview();
+    }
+    const meetingExists = () => !!sessById(($('#imp-ksess') || {}).value);
+    function impAgHtml(cur) {
+      const keys = [...new Set([cur].concat(STD_AG, agencyKeys()))];
+      return `<div class="imp-agrow"><label>Khối / cơ quan ban hành của nguồn mới:</label> <select id="imp-ag">${keys.map(k => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(agName(k))}</option>`).join('')}</select></div>`;
+    }
+    function impRowsHtml(R) {
+      if (!R.useMap || !R.rows.length) return '';
+      const msid = ($('#imp-ksess') || {}).value;
+      const opt = (i, cur) => `<option value="${esc(i.id)}"${i.id === cur ? ' selected' : ''}>${esc(i.order + '. ' + i.title.slice(0, 90))}</option>`;
+      return '<div class="imp-rows"><b>Mỗi mục trong file sẽ ghi vào đâu:</b>' + R.rows.map(x => {
+        const sid = R.concl ? msid : ((itemById(x.target) || {}).session_id || '');
+        const same = state.items.filter(i => i.session_id === sid && (!impHidden(i) || i.id === x.target));
+        const near = state.items.filter(i => i.session_id !== sid && !impHidden(i)).map(i => ({ i, s: impSim(x.title, i.title) })).filter(o => o.s >= 0.3 || o.i.id === x.target).sort((a, b) => b.s - a.s).slice(0, 8).map(o => o.i);
+        const ex = x.target && itemById(x.target);
+        const note = ex ? [x.how, x.hasDir && 'ghi Chỉ đạo' + (ex.directive.trim() ? ' (nội dung cũ được giữ trong Nhật ký)' : ''), x.deadline && x.deadline !== ex.deadline && 'Hạn: ' + (fmtDate(ex.deadline) || 'chưa có') + ' → ' + fmtDate(x.deadline)].filter(Boolean).join(' · ') : 'sẽ tạo hồ sơ mới';
+        return `<div class="imp-row"><div class="imp-row-t"><span class="imp-tag ${ex ? 't-upd">Ghép vào' : 't-new">Tạo mới'}</span> ${esc(x.title.slice(0, 140))}</div>
+          <select class="imp-map" data-idx="${x.idx}" aria-label="Hồ sơ đích"><option value="">➕ Tạo mới</option>${same.length ? `<optgroup label="Nguồn đang chọn">${same.map(i => opt(i, x.target)).join('')}</optgroup>` : ''}${near.length ? `<optgroup label="Hồ sơ khác có tiêu đề gần giống">${near.map(i => opt(i, x.target)).join('')}</optgroup>` : ''}</select>
+          <div class="imp-row-n">${esc(note)}</div></div>`;
+      }).join('') + '</div>';
     }
     function loadImportFile(file, extra) {
       if (!file) return;
@@ -5695,17 +6121,30 @@ QUY TẮC TỪNG TRƯỜNG:
       if (file.size > 8 * 1048576) return toast('File quá lớn (tối đa 8 MB).', true);
       const rd = new FileReader();
       rd.onerror = () => toast('Không đọc được file.', true);
-      rd.onload = () => { const ta = $('#imp-text'); if (!ta) return; ta.value = String(rd.result).replace(/^﻿/, ''); const n = $('#imp-fname'); if (n) n.textContent = '📄 ' + file.name; updateImportPreview(); };
+      rd.onload = () => { const ta = $('#imp-text'); if (!ta) return; ta.value = String(rd.result).replace(/^﻿/, ''); impReset(); const n = $('#imp-fname'); if (n) n.textContent = '📄 ' + file.name; updateImportPreview(); };
       rd.readAsText(file, 'utf-8');
     }
     function updateImportPreview() {
       const ta = $('#imp-text'), box = $('#imp-preview'), ok = $('#imp-ok'); if (!ta || !box) return;
       const row = $('#imp-target-row');
+      if (!impUI.modeTouched && /"(loai)"\s*:\s*"ket_luan"|"conclusion"\s*:\s*\{/.test(ta.value)) { const o = document.querySelector('input[name=imp-mode][value=overwrite]'); if (o) o.checked = true; }
+      impUI.isKl = /"loai"\s*:\s*"ket_luan"|"conclusion"\s*:\s*\{/.test(ta.value);
+      if (impUI.isKl && !impUI.ksTouched && $('#imp-ksess')) {   // file kết luận: tự chọn đúng kỳ theo mã hồ sơ trong file
+        const ids = (ta.value.match(/"match_id"\s*:\s*"[^"]+"/g) || []).map(x => itemById(x.split('"')[3])).filter(Boolean);
+        if (ids.length) $('#imp-ksess').value = ids[0].session_id;
+      }
+      impKInfo();
       if (!ta.value.trim()) { importPlan = null; box.innerHTML = ''; ok.disabled = true; ok.textContent = 'Xác nhận nạp'; if (row) row.classList.add('hidden'); return; }
       const mode = importMode(), tsel = $('#imp-target');
       const R = importPlan = buildImport(ta.value, mode, tsel ? tsel.value : '');
       if (row) row.classList.toggle('hidden', !R.needTarget);
-      if (R.errors.length) { box.innerHTML = `<div class="imp-err"><b>🚫 Chưa nạp được</b>${R.errors.map(e => '<div>' + esc(e) + '</div>').join('')}</div>`; ok.disabled = true; ok.textContent = 'Xác nhận nạp'; return; }
+      if (tsel) {   // văn bản lẻ / kết luận: cho chọn thêm "nguồn riêng"
+        let opt = tsel.querySelector('option[value=__new__]');
+        if (R.newDest && !opt) { opt = new Option('➕ Nguồn riêng theo văn bản này', '__new__'); tsel.insertBefore(opt, tsel.firstChild); }
+        if (R.newDest && !impUI.targetTouched) tsel.value = R.concl && meetingExists() ? $('#imp-ksess').value : '__new__';
+        if (R.newDest && !impUI.targetTouched && tsel.value !== R.dest) { R.dest = tsel.value; const R2 = buildImport(ta.value, mode, tsel.value); if (!R2.errors.length) Object.assign(R, R2); }
+      }
+      if (R.errors.length) { box.innerHTML = `<div class="imp-err"><b>🚫 Chưa nạp được</b>${R.errors.map(e => '<div>' + esc(e) + '</div>').join('')}</div>${impRowsHtml(R)}`; ok.disabled = true; ok.textContent = 'Xác nhận nạp'; return; }
       const base = fsBase(), si = R.sessionInfo;
       const short = t => esc(t.length > 80 ? t.slice(0, 80) + '…' : t);
       const srcS = si ? si.session : (sessById([...R.sessionIds][0]) || null);
@@ -5720,7 +6159,8 @@ QUY TẮC TỪNG TRƯỜNG:
       const card = cutNote + `<div class="imp-card-head">✔ Sẵn sàng nạp · ${esc(SHAPE_LABEL[R.shape])}</div>`
         + (srcS ? `<div class="imp-src"><b>${esc(srcS.source_title || srcS.source_type)}</b><div class="imp-src-sub">${esc(fmtDate((si && si.updated && R.sessionUpdates[0].fields.source_date) || srcS.source_date))} · ${esc(agShort(srcS.agency_type))}${si ? (si.isNew ? ' · nguồn mới' : (si.updated ? ' · nguồn đã có, sẽ cập nhật thông tin' : ' · nguồn đã có trên máy')) : ''}</div></div>` : '')
         + `<div class="imp-stats"><div class="imp-stat"><b>${R.total}</b><span>hồ sơ trong file</span></div><div class="imp-stat st-new"><b>${nNew}</b><span>mới</span></div><div class="imp-stat st-old"><b>${nOld}</b><span>${mode === 'overwrite' ? 'đã có trên máy, sẽ cập nhật' : 'đã có trên máy, bỏ qua'}</span></div></div>`
-        + (R.preview.length ? `<ol class="imp-list">${R.preview.map(p => `<li>${tag[p.k]} ${short(p.t)}</li>`).join('')}${R.total > R.preview.length ? `<li class="imp-more">… và ${R.total - R.preview.length} hồ sơ khác</li>` : ''}</ol>` : '');
+        + (R.agPick ? impAgHtml(R.agPick) : '') + impRowsHtml(R)
+        + (!R.useMap && R.preview.length ? `<ol class="imp-list">${R.preview.map(p => `<li>${tag[p.k]} ${short(p.t)}</li>`).join('')}${R.total > R.preview.length ? `<li class="imp-more">… và ${R.total - R.preview.length} hồ sơ khác</li>` : ''}</ol>` : '');
       if (R.tlAdded) lines.push(`<div>🗓️ Thêm <b>${R.tlAdded}</b> mốc vào Nhật ký diễn biến</div>`);
       if (R.dirMoved) lines.push(`<div class="imp-note">📌 ${R.dirMoved} mục đang "Chờ kết luận" nhưng có nội dung yêu cầu (VD chuẩn bị báo cáo, tài liệu trước cuộc họp): nội dung này được ghi thành mốc <b>Đôn đốc</b> trong Nhật ký diễn biến; ô Chỉ đạo để dành cho kết luận chính thức.</div>`);
       if (R.sched) lines.push(`<div>⏰ <b>${R.sched}</b> mục có lịch báo cáo nhận diện từ chữ (đánh dấu "Tự nhận diện, cần xác nhận")</div>`);
@@ -6731,6 +7171,7 @@ QUY TẮC TỪNG TRƯỜNG:
     // Khôi phục / nạp nhầm Bản Theo dõi ở chế độ quản trị: không ghi vào dữ liệu làm việc, mở chế độ Lãnh đạo thay vì đó.
     let PUBLIC_PENDING = '';
     function publicPackFound(text, d) {
+      if (EDITION === 'noibo') return toast('Đây là gói dữ liệu web. Bản nội bộ không mở và không nạp loại file này.', true);
       PUBLIC_PENDING = text;
       openModal(modalShell('🌐 Đây là Bản Theo dõi Chỉ đạo',
         `<p>File chứa <b>${d.items.length}</b> hồ sơ công khai, xuất ngày <b>${esc(fmtDate(str(d.system_info.exported_at).slice(0, 10)))}</b>. Gói này <b>không dùng để Khôi phục / Thay thế</b> dữ liệu làm việc (sẽ làm mất các thông tin nội bộ đã lược bỏ). Có thể <b>🌐 Nạp &amp; Gộp từ máy Internet</b> (chỉ thêm hồ sơ mới, mốc diễn biến mới, điền trường trống) hoặc mở ở chế độ Lãnh đạo.</p>`,
@@ -6856,7 +7297,7 @@ QUY TẮC TỪNG TRƯỜNG:
       viewerOpenGroup(); document.body.classList.remove('m-detail');
       refresh(); staffUi();
     }
-    function viewerShow() { viewerCapture(); openLatestSession(); state.nav = { type: 'ALL', value: '' }; state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; viewerOpenGroup(); if (STAFF) scopeData(); state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; refresh(); staffUi(); liveLoad(); }
+    function viewerShow() { viewerCapture(); openLatestSession(); state.nav = { type: 'ALL', value: '' }; state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; viewerOpenGroup(); if (STAFF) scopeData(); state.activeItemId = state.items.length ? getFilteredItems()[0].id : null; refresh(); staffUi(); openDeep(); liveLoad(); }
     // Mốc 123: Bản Theo dõi mở trang / đăng nhập xong thì THU GỌN tất cả các nhóm đợt họp / văn bản; bấm thanh tiêu đề nhóm nào mới xổ nhóm đó.
     function viewerOpenGroup() { if (!VIEWER) return; V_OPEN.clear(); const all = (VIEWER_FULL ? VIEWER_FULL.sessions : []).concat(state.sessions); all.forEach(x => state.collapsed.add('L:' + x.session_id)); }
     function viewerPick() { const f = $('#file-public'); if (f) { f.value = ''; f.click(); } }
@@ -6872,8 +7313,43 @@ QUY TẮC TỪNG TRƯỜNG:
       rd.readAsText(file, 'utf-8');
     }
 
+    /* ===== Mốc 125: chia sẻ nhanh qua Zalo (chỉ chép chữ vào bộ nhớ tạm, ứng dụng không gửi gì đi) và đường dẫn trực tiếp ?id= ===== */
+    const zCut = (t, n) => { t = str(t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+    const zSess = s => s ? (s.source_title || (str(s.source_type) + ' ' + fmtDate(s.source_date)).trim()) : '';
+    const deepUrl = id => location.href.split(/[?#]/)[0].replace(/index\.html$/i, '') + (EDITION === 'online' ? '?' : '?mode=viewer&') + 'id=' + encodeURIComponent(id);
+    function zPart(it, field, mk, key) {
+      const sp = splitSec(it[field], mk), live = (LIVE && LIVE.get(it.id) || []).map(o => o[key].trim()).filter(Boolean).join('; ');
+      return sp.own || live || sp.station;
+    }
+    function zaloCopy(text) {
+      copyText(text, 'Đã chép nội dung — mở Zalo và Dán để gửi ngay', () => openModal(modalShell('💬 Tin gửi Zalo', `<p class="field-hint" style="margin-top:0">Trình duyệt không cho chép tự động. Hãy bấm giữ vào ô dưới, chọn tất cả rồi chép.</p><div class="form-field"><textarea rows="10" readonly>${esc(text)}</textarea></div>`, '<button class="btn-action btn-primary" type="button" data-act="modal-close">Đóng</button>', false)));
+    }
+    function zaloItem() {
+      const it = itemById(state.activeItemId); if (!VIEWER || !it || it.is_confidential) return;
+      zaloCopy([`[${zSess(sessById(it.session_id))} - Mục ${it.order}]`, str(it.title),
+        '• Tóm tắt: ' + (zCut(zPart(it, 'summary', MK_SUM, 'ts'), 400) || '(xem tại đường dẫn bên dưới)'),
+        '• Đề xuất tham gia ý kiến: ' + (zCut(zPart(it, 'attention', ST_MARK, 'yk'), 400) || 'Đề nghị nghiên cứu, tham gia ý kiến.'),
+        '• Xem chi tiết: ' + deepUrl(it.id)].join('\n'));
+    }
+    function zaloSess(el) {
+      const sid = el.dataset.sid, list = state.items.filter(i => i.session_id === sid && !i.is_confidential).sort((a, b) => a.order - b.order); if (!VIEWER || !list.length) return;
+      const rows = list.slice(0, 12).map(i => { const t = zCut(zPart(i, 'summary', MK_SUM, 'ts'), 120); return `Mục ${i.order}: ${zCut(i.title, 160)}` + (t ? `\n   Tóm tắt: ${t}` : ''); });
+      if (list.length > 12) rows.push(`… và ${list.length - 12} mục khác (xem tại đường dẫn).`);
+      zaloCopy([`[${zSess(sessById(sid))}] (${list.length} mục)`].concat(rows, ['• Đề xuất tham gia ý kiến: Đề nghị nghiên cứu, tham gia ý kiến các mục thuộc phạm vi được giao.', '• Xem chi tiết: ' + deepUrl(sid)]).join('\n'));
+    }
+    const DEEP_ID = (() => { try { return str(new URLSearchParams(location.search).get('id')).slice(0, 160); } catch (e) { return ''; } })();
+    function openDeep() {   // sau khi đăng nhập: mở đúng kỳ và phiếu trong đường dẫn (chỉ trong phạm vi tài khoản được xem)
+      if (!VIEWER || !DEEP_ID) return;
+      const it = itemById(DEEP_ID), sid = it ? it.session_id : (state.sessions.some(s => s.session_id === DEEP_ID) ? DEEP_ID : '');
+      if (!sid) { toast('Hồ sơ trong đường dẫn không có trong phạm vi của tài khoản này hoặc chưa được công khai.', true, 8000); return; }
+      V_OPEN.add('L:' + sid);
+      if (it) ACTIONS.select({ dataset: { id: it.id } }); else renderItemsList();
+      setTimeout(() => { if (mobileViewer() && it) return; const el = it ? document.querySelector('.item-card.active') : document.querySelector(`.session-sticky-header[data-key="L:${CSS.escape(sid)}"]`); if (el) el.scrollIntoView({ block: it ? 'nearest' : 'start' }); }, 60);
+    }
+
     /* ---------- Sự kiện ---------- */
     const ACTIONS = {
+      'zalo-item': zaloItem, 'zalo-sess': zaloSess,
       tab: el => { state.agency = el.dataset.v; refresh(); },
       nav: el => { state.nav = { type: el.dataset.navType, value: el.dataset.navValue }; if (VIEWER && state.nav.type === 'SESSION') V_OPEN.add('L:' + state.nav.value); if (state.view === 'dash') { state.view = 'list'; applyView(); } else refresh(); },
       'pin-ok': pinOk, 'pin-cancel': () => { PIN_PENDING = null; closeModal2(); },
@@ -6923,7 +7399,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'tl-del': el => openDeleteTl(el.dataset.tid),
       'tl-del-ok': deleteTl,
       'import-open': openImport,
-      'import-prompt': () => copyText(IMPORT_PROMPT, 'Đã sao chép mẫu trích xuất chuẩn. Dán cùng tài liệu cần trích xuất vào công cụ xử lý văn bản đơn vị sử dụng.'),
+      'import-prompt': impCopyPrompt,
       'import-ok': confirmImport,
       'doc-del': el => openDeleteDoc(el.dataset.name),
       'doc-dl': el => downloadDoc(el.dataset.name),
@@ -6942,7 +7418,7 @@ QUY TẮC TỪNG TRƯỜNG:
       'rename-save': renameDept,
       delete: openDelete,
       print: () => window.print(),
-      copy: copyPath, 'sess-del': openSessDelete, 'sess-del-go': sessDeleteGo, 'blk-expand': toggleExpand, 'blk-expand-close': () => { sheetExpand = ''; applyExpand(); }, 'drive-edit': driveEdit, 'drive-save': driveSave, 'drive-cancel': driveCancel, 'drive-copy': driveCopy,
+      copy: copyPath, 'sess-del': openSessDelete, 'sess-del-go': sessDeleteGo, 'blk-expand': toggleExpand, 'blk-expand-close': () => { sheetExpand = ''; applyExpand(); }, 'drive-edit': driveEdit, 'drive-save': driveSave, 'drive-cancel': driveCancel, 'drive-copy': driveCopy, 'att-pick': () => { const f = $('#att-file'); if (f) f.click(); }, 'att-del': attDelAsk, 'att-del-ok': attDelOk, 'att-retry': () => { const c = itemById(state.activeItemId); if (c) { ATT.delete(c.id); attSync(c); } },
       backup: openExportBox,
       'export-go': exportGo, 'seal-ok': sealOk, 'seal-cancel': () => { SEAL_PENDING = null; closeModal2(); },
       csv: exportCSV,
@@ -6979,7 +7455,7 @@ QUY TẮC TỪNG TRƯỜNG:
     };
     document.addEventListener('click', e => {
       const el = e.target.closest('[data-act]');
-      if (!el || el.disabled || !ACTIONS[el.dataset.act] || (GUEST && GUEST_BLOCK.has(el.dataset.act))) return;
+      if (!el || el.disabled || !ACTIONS[el.dataset.act] || (GUEST && GUEST_BLOCK.has(el.dataset.act)) || (EDITION === 'noibo' && NET_ACTIONS.has(el.dataset.act))) return;
       const act = el.dataset.act, need = pinNeeded(act);
       if (need) requirePin(need, () => ACTIONS[act](el, e)); else ACTIONS[act](el, e);
     });
@@ -7011,7 +7487,12 @@ QUY TẮC TỪNG TRƯỜNG:
       if (t.id === 'q-session') $('#q-path').placeholder = suggestPath(t.value, nextOrder(t.value));
       if (t.id === 'attach_files') { addFiles(t.files); t.value = ''; }
       if (t.id === 'imp-file') { const f = t.files[0]; t.value = ''; loadImportFile(f); }
-      if (t.name === 'imp-mode' || t.id === 'imp-target') updateImportPreview();
+      if (t.id === 'imp-ptype') { impUI.ptype = t.value; impKInfo(); return; }
+      if (t.id === 'imp-ksess') { impUI.map = {}; impUI.ksTouched = true; impKInfo(); updateImportPreview(); return; }
+      if (t.classList && t.classList.contains('imp-map')) { impUI.map[Number(t.dataset.idx)] = t.value; updateImportPreview(); return; }
+      if (t.id === 'imp-ag') { impUI.ag = t.value; updateImportPreview(); return; }
+      if (t.name === 'imp-mode') { impUI.modeTouched = true; updateImportPreview(); }
+      if (t.id === 'imp-target') { impUI.targetTouched = true; updateImportPreview(); }
       if (GUEST && (t.id === 'attach_quick' || t.id === 'attach_files' || t.id === 'file-restore' || t.id === 'file-sample')) { t.value = ''; return; }
       if (t.id === 'attach_quick') { const fl = Array.from(t.files); t.value = ''; quickAttach(fl); }
       if (t.id === 'q-session' || t.id === 'q-agency' || t.id === 'q-mdate' || t.name === 'q-mode') updateAttachHint();
@@ -7024,20 +7505,23 @@ QUY TẮC TỪNG TRƯỜNG:
       const t = e.target;
       if (t.id === 'q-title') updateAttachHint();
       if (t.id === 'q-mtype' && isDocSource(t.value) && $('#q-pres').value === 'TRINH_BAY') { $('#q-pres').value = 'VAN_BAN_BAN_HANH'; $('#q-pend').checked = false; syncLocks(); }
-      if (t.id === 'imp-text') { clearTimeout(window.__impT); window.__impT = setTimeout(updateImportPreview, 250); }
+      if (t.id === 'imp-text') { impReset(); clearTimeout(window.__impT); window.__impT = setTimeout(updateImportPreview, 250); }
       if (t.id === 'se-title' || t.id === 'se-date' || t.id === 'se-type' || t.id === 'se-agency') { t.classList.remove('field-bad'); $('#se-err').classList.add('hidden'); if (t.id === 'se-agency') syncSrcHint(); }
       if (t.id === 'q-agency') t.classList.remove('field-bad');
       if (t.id === 'r-new') { t.classList.remove('field-bad'); syncRenameHint(); }
       if (t.dataset && t.dataset.track && t.type !== 'date') queueTrack(t);
     });
     // Kéo thả file: luôn chặn hành vi mặc định của trình duyệt (mở file làm mất form); chỉ nhận file khi thả đúng vào ô đính kèm.
+    document.addEventListener('change', e => { if (e.target && e.target.id === 'att-file') { const fl = Array.from(e.target.files || []); e.target.value = ''; attUpload(fl); } });
+    document.addEventListener('keydown', e => { if (e.target && e.target.id === 'att-drop' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); } });
     const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1;
-    document.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); const z = e.target.closest && e.target.closest('#attach_drop, #doc-block, #nt-drop, #imp-drop'); if (z) z.classList.add('over'); });
-    document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('#attach_drop, #doc-block, #nt-drop, #imp-drop'); if (z) z.classList.remove('over'); });
+    document.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); const z = e.target.closest && e.target.closest('#att-admin, #attach_drop, #doc-block, #nt-drop, #imp-drop'); if (z) z.classList.add('over'); });
+    document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('#att-admin, #attach_drop, #doc-block, #nt-drop, #imp-drop'); if (z) z.classList.remove('over'); });
     document.addEventListener('drop', e => {
       if (!hasFiles(e)) return;
       e.preventDefault();
       if (GUEST) return;
+      if (e.target.closest && e.target.closest('#att-admin') && !$('#modal-root').classList.contains('open')) { document.querySelectorAll('#att-admin.over').forEach(x => x.classList.remove('over')); attUpload(e.dataTransfer.files); return; }   // Mốc 127: thả vào vùng Tài liệu trực tuyến thì tải lên Drive
       const z = e.target.closest && e.target.closest('#attach_drop');
       document.querySelectorAll('#attach_drop.over, #doc-block.over, #nt-drop.over, #imp-drop.over').forEach(x => x.classList.remove('over'));
       if (e.target.closest && e.target.closest('#imp-drop')) { const fl = e.dataTransfer.files; if (fl && fl.length) loadImportFile(fl[0], fl.length > 1); return; }   // Mốc 106: thả file .json vào hộp Nạp dữ liệu
@@ -7226,6 +7710,7 @@ QUY TẮC TỪNG TRƯỜNG:
         <li><b>🌐 Nạp &amp; Gộp từ máy Internet:</b> ♻️ Khôi phục dữ liệu → chọn file mang từ máy Internet → bấm <b>🌐 Nạp &amp; Gộp từ máy Internet</b>. Xem bảng trước (thêm mới bao nhiêu, bổ sung mốc bao nhiêu) rồi bấm <b>✅ Xác nhận gộp</b>. Chỉ thêm, không ghi đè; hồ sơ MẬT và chuyên đề 🔒 Nội bộ giữ nguyên.</li>
         <li><b>Thanh 5 bước</b> ở đầu phiếu: Tiếp nhận VB → Ý kiến chỉ đạo → Đang thực hiện → Báo cáo / VB đi → Hoàn thành &amp; KPI. <b style="color:#047857">Xanh</b>: đã xong; <b style="color:#D97706">vàng</b>: đang dừng ở bước này; xám: chưa tới. 📊 Tổng quan có sơ đồ luồng vận hành tổng thể. Dữ liệu lưu bằng <b>IndexedDB</b> (dung lượng lớn, tự chuyển từ bản cũ).</li>
         <li><b>Nhập văn bản bằng công cụ xử lý văn bản trên máy Internet:</b> (chỉ văn bản không mật) 📥 Nạp dữ liệu → <b>📋 Sao chép câu lệnh trích xuất (Gemini / NotebookLM)</b> (nút nhỏ ở góc trên bên phải hộp) → dán vào công cụ xử lý văn bản cùng tài liệu → lưu khối JSON trả về thành file <code>.json</code> → kéo thả file vào hộp 📥 Nạp dữ liệu (hoặc dán JSON) → xem <b>thẻ xem trước</b> → <b>Xác nhận nạp</b>. Chế độ <b>➕ Chỉ thêm mục mới (Khuyên dùng)</b> hoặc <b>🔄 Cập nhật &amp; Bổ sung vào hồ sơ đã có</b> (khi nạp Thông báo kết luận, tiến độ mới cho đợt cũ). <b>Nạp nhầm file, muốn bỏ cả đợt?</b> Ở danh sách hồ sơ, bấm nút <b>🗑️</b> ở cuối dòng tên nguồn (kỳ họp / đợt văn bản): hộp <b>Xóa cả nguồn</b> hiện tên nguồn, số hồ sơ và danh sách tiêu đề; tích ô xác nhận, bấm nút đỏ, nhập mã PIN. Ứng dụng <b>tự tải file sao lưu đầy đủ</b> rồi mới xóa nguồn cùng mọi hồ sơ của nó (muốn lấy lại: ♻️ Khôi phục dữ liệu từ file đó). Tài liệu đính kèm và thư mục trên ổ đĩa không bị xóa. <b>File JSON bị cắt giữa chừng</b> (câu trả lời quá dài): hộp Nạp dữ liệu vẫn <b>đọc phần đã ghi trọn vẹn</b> và báo khung vàng "File bị cắt giữa chừng… đã đọc được N mục đầu (mục cuối: Mục N)"; bạn nạp N mục đó trước, rồi yêu cầu công cụ trích xuất trả tiếp <b>từ mục N+1</b> (hoặc nhắn "tiếp tục"), lưu file mới và nạp thêm: các mục tự ghép vào cùng kỳ họp. Câu lệnh chuẩn hiện chỉ cho trả <b>tối đa 8 mục mỗi lần</b> để ít bị cắt. Giấy mời họp chưa có kết luận: các yêu cầu chuẩn bị báo cáo, tài liệu được ghi thành mốc <b>Đôn đốc</b> trong Nhật ký, ô Chỉ đạo để dành cho kết luận. Chi tiết trong file hướng dẫn nhập dữ liệu <code>HUONG_DAN_NHAP_DU_LIEU_NOTEBOOKLM.html</code> (cùng thư mục, kèm cách đổi tên file tải về); kết nối Google Drive, GitHub Pages: <code>HUONG_DAN_KET_NOI_GITHUB_DRIVE.html</code>.</li>
+        <li><b>Ba loại câu lệnh (Mốc 128):</b> chọn ở ô cạnh nút sao chép: <b>Kỳ họp</b>, <b>Thông báo kết luận</b> (chọn đúng kỳ họp để câu lệnh kèm danh sách hồ sơ; khi nạp, kiểm tra từng dòng "ghép vào" hoặc "tạo mới") và <b>Văn bản lẻ</b>. Ô để trống trong file không xóa dữ liệu cũ. Chỉ dùng với văn bản không thuộc danh mục Mật và Nội bộ.</li>
         <li><b>Ô tìm kiếm:</b> gõ <b>có dấu</b> để tìm chính xác ("mật" không ra "mặt"), <b>không dấu</b> để tìm rộng; nhiều từ thì phải có đủ các từ; đặt trong ngoặc kép để tìm cả cụm.</li>
         <li><b>📊 Tổng quan</b>: thống kê theo đơn vị, tiến độ, việc quá hạn.</li>
         <li><b>📊 KPI cá nhân</b> (menu ⚙️): KPI <b>tự tính từ lịch báo cáo</b>. Mỗi dòng công việc có lịch thì mỗi kỳ hạn là một sản phẩm cần giao; bấm <b>Đã gửi</b> là tính hoàn thành (gửi sau hạn thì đánh dấu chậm). Chọn <b>nhiệm vụ KPI</b> cho từng dòng ở thẻ <b>Lịch báo cáo</b> (ứng dụng chỉ gợi ý). Việc không có lịch thì bấm <b>✔ Ghi nhận KPI</b> hoặc <b>＋</b> trong bảng. Mở <b>⚙️ → 📊 KPI cá nhân</b> xem theo <b>tháng</b> hoặc <b>năm</b> (cộng dồn), ghi bù kỳ cũ, đổi danh mục nhiệm vụ rồi <b>📄 Xuất Word</b> theo mẫu.</li>
@@ -7243,6 +7728,8 @@ QUY TẮC TỪNG TRƯỜNG:
         <li><b>Menu ⚙️ Dữ liệu &amp; Công cụ</b> chia 2 cột: bên trái <b>Báo cáo &amp; Nghiệp vụ</b> (KPI, In danh sách, Xuất CSV), <b>Danh mục hệ thống</b> (Chuyên đề, Hình thức nguồn), <b>Hỗ trợ &amp; Phát triển</b> (Hướng dẫn, Ghi chú để hoàn thiện); bên phải <b>Dữ liệu &amp; Đồng bộ</b> (Nạp JSON, Nhập Excel, Xuất bản Bản Theo dõi, Sao lưu, Khôi phục, ô Loại trừ hồ sơ MẬT) và <b>Bảo mật &amp; Quản trị</b> (Đổi PIN, Mật khẩu hồ sơ MẬT, Nhật ký thao tác, Thoát quyền Admin). Nút đỏ <b>🧹 Xóa trắng</b> nằm riêng ở đáy menu, có kẻ ngang ngăn cách.</li>
         <li><b>Phiếu chi tiết</b> chia 2 cột, mỗi cột 3 khung. <b>Trái</b> (nội dung, tham mưu): 📑 Tóm tắt nội dung / Bối cảnh → <b>💡 Vấn đề cần chú ý / Tham gia ý kiến</b> (ghi điểm vướng mắc, lưu ý pháp lý, đề xuất tham mưu của cá nhân; bấm <b>＋ Thêm nội dung</b> / <b>✏️ Sửa</b>; có khi in phiếu, <b>không</b> đưa vào Bản Theo dõi Chỉ đạo; hồ sơ MẬT không dùng khung này) → ⚖️ Nội dung chỉ đạo / Giao việc. <b>Phải</b> (thực hiện, lưu trữ): 📊 Theo dõi thực hiện (phía dưới đường kẻ đứt là 🗓️ Lịch báo cáo: đặt lịch, kỳ kế tiếp, ✅ Đã gửi kỳ này, mục KPI) → 📁 Thư mục &amp; File đính kèm (chưa kết nối thư mục gốc thì hiện đường dẫn tương đối chuẩn) → 🗓️ Nhật ký diễn biến (＋ Thêm mốc). Khung dài (Tóm tắt, Vấn đề cần chú ý, Chỉ đạo, Nhật ký diễn biến) có nút <b>⤢ Mở rộng</b>: hiện to giữa màn hình để đọc và sửa thoải mái (mọi nút vẫn dùng được); bấm <b>⤡ Thu nhỏ</b>, bấm vào nền tối hoặc nhấn <b>Esc</b> để thu về. Cửa sổ đủ cao (từ khoảng 920 px) thì cả phiếu <b>vừa một màn hình, không phải cuộn trang</b>, khung nào dài hơn thì cuộn bên trong khung; cửa sổ thấp hơn thì phiếu cuộn như thường. <b>Dòng cuối phiếu:</b> <b>Nguồn căn cứ</b> tự lấy từ tên nguồn (kỳ họp / đợt văn bản), số và ngày văn bản của mục, số thứ tự mục (VD "Giấy mời số 1999/GM-VP ngày 16/11/2026 … · văn bản số 16436/STC-TCĐT ngày 13/11/2026 · mục 2"), dùng cho cả hồ sơ nạp JSON, nhập tay và nhập Excel; <b>Mã định danh</b> lấy từ mã <code>id</code> trong file JSON (mã nguồn theo ngày + số thứ tự mục), <b>không phụ thuộc tên file</b> bạn đặt.</li>
         <li><b>Trạm cập nhật nghiệp vụ</b> (menu ⚙️): <b>🔗 Kết nối Trạm cập nhật nghiệp vụ</b> để dán địa chỉ Web App Google Apps Script; <b>🔄 Hút cập nhật từ Trạm nghiệp vụ</b> để xem trước và gộp ý kiến của cán bộ vào khung 💡 Vấn đề cần chú ý. Cán bộ đăng nhập ở Chế độ Theo dõi (🔑 Đăng nhập Cán bộ), bấm ✏️ Cập nhật để sửa cả 3 phần (Tóm tắt, Vấn đề cần chú ý, Nội dung chỉ đạo) của hồ sơ thuộc phòng ban / chuyên đề được giao; hút về có bảng xem trước. Chỉ dùng cho nội dung không mật.</li>
+        <li><b>Tài liệu đính kèm (Mốc 127)</b>: kéo thả file <b>không mật</b> vào mục Tài liệu trực tuyến để lưu lên Google Drive (cần Code.gs bản 6 và Khóa quản trị trong hộp Kết nối Trạm). Chế độ Theo dõi hiện mục <b>📎 Tài liệu đính kèm</b> với nút Xem, Tải về. Ai có đường link đều xem được file.</li>
+        <li><b>Hai bản theo môi trường (Mốc 125)</b>: <code>SoCongViec_NoiBo.html</code> cho máy không Internet; <code>index.html</code> (Trạm cập nhật nghiệp vụ) đưa lên GitHub Pages. Trên Bản Theo dõi có nút <b>💬 Tạo tin gửi Zalo</b> (chép sẵn tin kèm đường dẫn mở thẳng hồ sơ). Tài khoản ghi PhongBan <b>Đơn vị theo dõi</b> / <b>Tất cả</b> hoặc chuyên đề <b>Tất cả</b> được cập nhật toàn bộ gói công khai.</li>
         <li><b>Bản Theo dõi gọn hơn (Mốc 124)</b>: khi đăng nhập, mọi nhóm kỳ họp đều <b>thu gọn</b> (máy tính lẫn điện thoại), bấm thanh tiêu đề mới xổ ra. Khung <b>Theo dõi thực hiện</b> được ẩn; tiến độ, cơ quan chủ trì và hạn nằm ngay trên dòng nhãn dưới tiêu đề. Nhóm thứ ba hiển thị là <b>Đảng ủy UBND</b>. Trên điện thoại, mở một hồ sơ là thấy đủ 3 thẻ gần như không phải cuộn.</li>
         <li><b>Ba nhóm cơ quan (Mốc 123)</b>: thanh lọc có <b>Thành ủy</b>, <b>Đảng ủy UBND</b>, <b>UBND TP</b>. Nguồn thuộc Thành ủy mà tên có "Đảng ủy UBND" được chuyển sang nhóm Đảng ủy UBND (tự động một lần khi mở bản Admin; hoặc bấm ⚙️ &rarr; <b>🔀 Chuyển nhóm Đảng ủy UBND</b>). Ở Chế độ Theo dõi, các nhóm kỳ họp luôn <b>thu gọn</b> khi đăng nhập; bấm thanh tiêu đề nào mới xổ ra.</li>
         <li><b>Cập nhật theo từng thẻ (Mốc 122)</b>: Cán bộ theo dõi bấm <b>✏️ Cập nhật</b> ở thẻ nào thì hộp thoại chỉ có đúng ô của thẻ đó (nạp sẵn nội dung cũ của đơn vị). Gửi lên Trạm chỉ thay phần đó, hai phần còn lại giữ nguyên. Trạm bản 4 có tab <code>NhatKyThaoTac</code> ghi ai đăng nhập, ai cập nhật, khi nào (không ghi mật khẩu và nội dung).</li>
